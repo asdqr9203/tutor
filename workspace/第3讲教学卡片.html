@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 3 讲 · 货币 — 《资本论》精读教学卡片</title>
+<style>
+  :root {
+    --pine: #1f3d33; --pine-deep: #152b23; --parchment: #f2ead6;
+    --ink: #24211b; --ink-soft: #57503f; --ink-faint: #8a7f66;
+    --gold: #a8842c; --gold-bright: #c9a94f; --oxblood: #6e2b25;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --mono: "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: var(--serif); color: var(--ink); overflow: hidden; background: var(--parchment); }
+  .layout { display: flex; height: 100vh; }
+  .toc {
+    width: 300px; flex-shrink: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 18px),
+      linear-gradient(180deg, var(--pine), var(--pine-deep));
+    border-right: 3px solid var(--gold);
+    display: flex; flex-direction: column; padding: 30px 24px; color: #e8dfc6;
+  }
+  .toc .series { font-size: 11px; letter-spacing: .35em; color: var(--gold-bright); }
+  .toc .book { font-size: 15px; letter-spacing: .2em; color: #d8cba0; margin-top: 6px; }
+  .toc .lecture {
+    font-size: 24px; font-weight: 700; margin-top: 14px; line-height: 1.45; color: #f4ecd6;
+    border-top: 1px solid rgba(201,169,79,.5); border-bottom: 1px solid rgba(201,169,79,.5); padding: 14px 0;
+  }
+  .toc .lecture small { display: block; font-size: 12px; color: #b3a67f; font-weight: 400; margin-top: 6px; letter-spacing: .12em; }
+  .toc ol { list-style: none; margin-top: 20px; flex: 1; overflow-y: auto; }
+  .toc li { display: flex; align-items: baseline; gap: 10px; padding: 9px 10px; cursor: pointer; border-radius: 4px; font-size: 13.5px; color: #cfc4a4; transition: background .2s, color .2s; }
+  .toc li .no { font-family: var(--mono); font-size: 11px; color: var(--gold-bright); min-width: 26px; }
+  .toc li:hover { background: rgba(201,169,79,.12); }
+  .toc li.active { background: var(--gold); color: #1c1a12; font-weight: 700; }
+  .toc li.active .no { color: #4d3d10; }
+  .toc .foot { font-size: 11px; color: #9a8f6f; margin-top: 14px; line-height: 1.8; border-top: 1px dashed rgba(201,169,79,.4); padding-top: 10px; }
+  .stage { flex: 1; display: flex; flex-direction: column; position: relative; }
+  .progress { height: 3px; background: rgba(36,33,27,.07); }
+  .progress .bar { height: 100%; width: 0; background: var(--gold); transition: width .5s cubic-bezier(.4,0,.2,1); }
+  .viewport { flex: 1; overflow-y: auto; padding: 40px 48px 24px; scroll-behavior: smooth; }
+  .card { display: none; max-width: 760px; margin: 0 auto; }
+  .card.show { display: block; animation: rise .4s cubic-bezier(.22,1,.36,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 11.5px; letter-spacing: .35em; color: var(--gold); font-weight: 700; }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: rgba(168,132,44,.35); }
+  .card h1 { font-size: 29px; margin: 14px 0 8px; letter-spacing: .02em; line-height: 1.4; }
+  .card .subtitle { color: var(--ink-faint); font-size: 13px; margin-bottom: 30px; letter-spacing: .06em; border-bottom: 1px solid #d8cba6; padding-bottom: 18px; }
+  .card h2 { font-size: 18.5px; margin: 36px 0 14px; padding-left: 12px; line-height: 1.5; border-left: 3px solid var(--gold); }
+  .card p { font-size: 16.5px; line-height: 2.25; margin: 16px 0; text-align: justify; }
+  .card p b { color: var(--pine-deep); }
+  .card ol { margin: 12px 0 16px 26px; }
+  .card li { font-size: 16px; line-height: 2.15; margin: 8px 0; text-align: justify; }
+  .card li b { color: var(--pine-deep); }
+  .quote { margin: 22px 0 22px 4px; padding: 2px 0 2px 24px; border-left: 2px solid var(--gold); }
+  .quote p { font-size: 17px; line-height: 2.3; color: #38331f; margin: 6px 0; text-indent: 0; }
+  .quote p b { color: var(--pine-deep); }
+  .quote .src { font-size: 12px; color: var(--ink-faint); text-align: right; letter-spacing: .08em; margin-top: 6px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .3em; color: var(--oxblood); margin: 30px 0 4px; }
+  .archive { margin: 24px 0; border-top: 2px solid var(--ink); }
+  .archive .dateline { font-family: var(--mono); font-size: 12.5px; color: var(--oxblood); margin: 16px 0 0; font-weight: 700; letter-spacing: .05em; }
+  .archive p { font-size: 15.5px; line-height: 2.1; margin: 4px 0 0; }
+  .archive .end { border-bottom: 1px solid var(--ink); margin-top: 18px; }
+  .versus { display: flex; gap: 28px; margin: 24px 0; padding: 20px 0; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; }
+  .versus .col { flex: 1; }
+  .versus .cap { font-size: 15px; font-weight: 700; color: var(--pine-deep); margin-bottom: 8px; }
+  .versus .col.right .cap { color: var(--oxblood); }
+  .versus p { font-size: 15px; line-height: 2.1; margin: 6px 0; }
+  .seminar { margin-top: 28px; padding: 18px 22px; border: 1px dashed rgba(31,61,51,.45); }
+  .seminar .tag { color: var(--pine); font-weight: 700; letter-spacing: .25em; font-size: 12.5px; }
+  .seminar p { font-size: 15.5px; line-height: 2.15; margin: 8px 0; }
+  .recap { margin-top: 36px; padding-top: 18px; border-top: 2.5px solid var(--pine); }
+  .recap .tag { color: var(--gold); letter-spacing: .3em; font-size: 12px; font-weight: 700; }
+  .recap p { font-size: 16px; line-height: 2.25; margin-top: 10px; }
+  .recap p b { color: var(--pine-deep); }
+  .timeline { margin: 18px 0; }
+  .timeline .row { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px dotted #c9bd9b; font-size: 14.5px; line-height: 1.9; }
+  .timeline .yr { font-family: var(--mono); font-weight: 700; color: var(--oxblood); min-width: 92px; flex-shrink: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th { background: none; color: var(--pine-deep); padding: 8px 12px; text-align: left; font-weight: 700; letter-spacing: .05em; border-bottom: 2px solid var(--pine); }
+  td { padding: 10px 12px; border-bottom: 1px solid #ddd2b4; vertical-align: top; line-height: 1.85; }
+  .hook { margin-top: 32px; font-size: 15.5px; color: var(--ink-soft); border-top: 1px solid #d8cba6; padding-top: 16px; line-height: 2; }
+  .hook b { color: var(--oxblood); }
+  .navbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 48px 20px; border-top: 1px solid #d8cba6; }
+  .navbtn { font-family: var(--serif); font-size: 15px; letter-spacing: .12em; background: none; border: 1.5px solid var(--pine); color: var(--pine); padding: 10px 26px; cursor: pointer; transition: all .25s; }
+  .navbtn:hover:not(:disabled) { background: var(--pine); color: #f2ead6; }
+  .navbtn:disabled { opacity: .3; cursor: default; }
+  .navbtn.next { background: var(--pine); border-color: var(--pine-deep); color: #f2ead6; }
+  .navbtn.next:hover:not(:disabled) { background: var(--pine-deep); }
+  .dots { display: flex; gap: 10px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(36,33,27,.16); cursor: pointer; transition: all .3s; }
+  .dot.on { background: var(--gold); transform: scale(1.4); }
+  .hint-keys { font-size: 11px; color: var(--ink-faint); letter-spacing: .1em; text-align: center; }
+  .toc .home {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 16px 0 2px; padding: 9px 12px; border-radius: 4px;
+    border: 1px dashed rgba(201,169,79,.55); color: #d8cba0; text-decoration: none;
+    font-size: 12.5px; letter-spacing: .12em; transition: all .2s;
+  }
+  .toc .home:hover { background: rgba(201,169,79,.15); color: #f4ecd6; }
+  .teach { margin-top: 28px; padding: 12px 16px; border: 1px dashed #c9bd9b; font-size: 12.5px; color: var(--ink-faint); line-height: 1.95; }
+  .teach .t { color: var(--gold); font-weight: 700; letter-spacing: .18em; margin-right: 6px; }
+  .formula { margin: 22px 0; text-align: center; font-size: 17.5px; padding: 16px 10px; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; letter-spacing: .03em; }
+  .formula b { color: var(--oxblood); }
+  .formula .cap { display: block; font-size: 12px; color: var(--ink-faint); margin-top: 8px; letter-spacing: .1em; }
+  @media (max-width: 900px) {
+    .toc { display: none; } .viewport { padding: 24px 18px; }
+    .versus { flex-direction: column; gap: 14px; } .navbar { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc">
+    <div class="series">KAPITAL · LECTURE 03</div>
+    <div class="book">《资本论》精读 · 上卷</div>
+    <div class="lecture">第 3 讲 · 货币<small>从麻布上衣到金银 · 教学卡片</small></div>
+    <ol id="tocList">
+      <li data-i="0" class="active"><span class="no">导学</span>你钱包里其实没有钱</li>
+      <li data-i="1"><span class="no">一</span>货币不是发明，而是产物</li>
+      <li data-i="2"><span class="no">二</span>货币的五种职能</li>
+      <li data-i="3"><span class="no">三</span>一个可以验算的公式</li>
+      <li data-i="4"><span class="no">四</span>纸币规律与通胀</li>
+      <li data-i="5"><span class="no">五</span>百年之后：金银退位之后</li>
+      <li data-i="6"><span class="no">小结</span>回顾 · 研讨 · 作业</li>
+    </ol>
+    <div class="foot">原典精读卡片 · 共 7 张<br>建议使用 ← → 方向键翻页<br>读本：人民出版社 2004 年版第一卷</div>
+  </nav>
+  <main class="stage">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="viewport" id="viewport">
+
+<!-- 卡片 0 导学 -->
+<section class="card show" id="card-0">
+  <div class="kicker">导 学</div>
+  <h1>你钱包里其实没有钱</h1>
+  <div class="subtitle">第 3 讲 · 货币——从"20 码麻布 = 1 件上衣"到金银 ｜ 原著第 2—3 章 ｜ 建议学时 2.5 小时</div>
+  <p>上一讲结尾，我们看着价值的"镜子"固定在金银身上——货币诞生了。这一讲回答三个问题：这面镜子为什么必然出现？它有哪些职能？最重要的——它的数量服从什么规律？最后一个问题的答案，能让你看懂一百多年来的每一次恶性通胀。</p>
+  <h2>本讲地图</h2>
+  <table>
+    <tr><th style="width:60px">卡片</th><th>论证步骤</th><th style="width:110px">掌握要求</th></tr>
+    <tr><td>一</td><td>货币是交换过程的必然产物；"货币天然是金银"</td><td>精读</td></tr>
+    <tr><td>二</td><td>五种职能：从价值尺度到世界货币</td><td>掌握</td></tr>
+    <tr><td>三</td><td>流通规律：一个可以验算的公式</td><td>掌握</td></tr>
+    <tr><td>四</td><td>纸币规律：通胀的机制</td><td>掌握</td></tr>
+    <tr><td>五</td><td>百年之后：1971 脱钩、恶性通胀、比特币实验</td><td>理解</td></tr>
+  </table>
+  <p>先注意一个已经发生的巨变：你上一次使用纸币是什么时候？"钱"对许多人来说已经变成手机里的一串数字——扫码、转账、余额。而比特币的支持者声称，连这串数字背后的国家信用都可以不要。这些现象把"货币到底是什么"这个古老问题重新摆上了桌面。</p>
+</section>
+
+<!-- 卡片 1 货币起源 -->
+<section class="card" id="card-1">
+  <div class="kicker">第 一 步 · 起 源</div>
+  <h1>货币不是发明，而是产物</h1>
+  <div class="subtitle">第 2 章 · 交换过程</div>
+  <p>先破除一个流传最广的误解：货币不是某个聪明人发明的，也不是人们开会约定的。马克思在第二章指出，货币是<b>交换过程本身的产物</b>。</p>
+  <p>交换的发展制造了它自己的矛盾。直接物物交换要求"双重巧合"：我有麻布想要上衣，你得恰好有上衣又想要麻布。交换越发展，这个矛盾越尖锐。解决的办法不是谁的法令，而是交换过程的自发运动：商品所有者逐渐都把商品先换成某一种大家都乐意接受的商品，再用它去换自己需要的东西。这种商品就被分离出来，成为一般等价物——货币。所以马克思说，"货币结晶是交换过程的必然产物"。</p>
+  <div class="quote">
+    <p>金银天然不是货币，但<b>货币天然是金银</b>。</p>
+    <div class="src">第 2 章</div>
+  </div>
+  <p>金银天生不是货币——在交换发展到一定阶段之前，它们只是普通商品；但货币这个角色天然适合由金银扮演：质地均匀、易于分割、不易腐烂、价值大而体积小。货币是社会关系，金银是自然物质——<b>社会关系恰好选中了最合适的自然物质来充当自己的身体</b>。这句话是"内容"与"形式"关系的标本，也是后面理解纸币和比特币的钥匙。</p>
+  <div class="hook">货币一旦诞生，就在商品世界里扮演角色——<b>不是一个，而是五个。</b></div>
+</section>
+
+<!-- 卡片 2 五种职能 -->
+<section class="card" id="card-2">
+  <div class="kicker">第 二 步 · 职 能</div>
+  <h1>货币的五种职能</h1>
+  <div class="subtitle">第 3 章 · 一个展开的序列</div>
+  <p><b>价值尺度。</b>货币首先是把一切商品的价值表现为同名的量——价格。注意，执行价值尺度的货币只是观念上的：标价牌上的数字不需要真钱摆在旁边。商品在金那里取得了自己的价格形态，就像物体在天平上取得重量形态。</p>
+  <p><b>流通手段。</b>货币使交换从"物物直接交换"变成"商品流通"：商品—货币—商品（W—G—W）。卖和买被货币拆成两个在时空上可以分离的行为——这带来便利，也埋下了可能性的危机种子：有人卖了不买，另一个人的货就砸在手里。马克思在这里第一次提示：<b>危机的可能性已经包含在最简单的商品流通形式之中</b>。</p>
+  <p><b>贮藏手段。</b>当卖了不买，货币就退出流通被贮藏起来。在金属货币时代，贮藏手段像蓄水池，自发调节流通中的货币量。</p>
+  <p><b>支付手段。</b>赊买赊卖使货币在商品让渡之后才出现。债务链条因此结成——它后来将成长为信用制度，也将成为现实危机的传导索。</p>
+  <p><b>世界货币。</b>金银越出国内流通领域，在世界市场上充当一般等价物。在国内流通中货币可以戴各种"地方徽章"（铸币、纸币），在世界市场上它必须脱掉徽章，恢复金银条块的本来面目——这句话请记住，检验专栏要用。</p>
+  <p>五种职能不是并列清单，而是一个展开的序列：前两种是货币之所以为货币的根基，后三种是货币随流通发展生长出的能力。</p>
+  <div class="hook">货币在流通中奔忙——那么，<b>流通中到底需要多少货币？</b>马克思给了一个可以验算的答案。</div>
+</section>
+
+<!-- 卡片 3 流通规律 -->
+<section class="card" id="card-3">
+  <div class="kicker">第 三 步 · 规 律</div>
+  <h1>一个可以验算的公式</h1>
+  <div class="subtitle">第 3 章第 2 节 · 货币流通规律</div>
+  <div class="quote">
+    <p>流通手段量决定于<b>流通商品的价格总额</b>和<b>货币流通的平均速度</b>。</p>
+    <div class="src">第 3 章第 2 节</div>
+  </div>
+  <div class="formula">
+    流通所需货币量 ＝ <b>待实现的商品价格总额</b> ÷ <b>同一货币的流通次数</b>
+    <span class="cap">同一枚货币一年转手十次，就干了十枚货币的活</span>
+  </div>
+  <p>支付手段出现后，公式还要减去赊销的商品价格、加上到期的支付、减去相互抵消的债务，但骨架不变。</p>
+  <p>这个规律值得停下来体会一下它的性质：流通中的货币量不是任意的，而是由商品价格总额和流通速度<b>客观决定</b>的。国家可以发行货币，却不能规定货币"值多少"——这把我们直接引向纸币。</p>
+  <div class="hook">如果国家无视这个客观量，开动印钞机——<b>会发生什么？</b>这正是下一节，也是一百五十年里被反复演示的一幕。</div>
+</section>
+
+<!-- 卡片 4 纸币规律 -->
+<section class="card" id="card-4">
+  <div class="kicker">第 四 步 · 纸 币</div>
+  <h1>纸币规律与通胀的机制</h1>
+  <div class="subtitle">第 3 章第 2 节 · 价值符号</div>
+  <p>货币在执行流通手段职能时，早已不必是真金白银——磨损的铸币尚且照用，于是国家发行的纸币可以代表金属货币流通。纸币能流通，不是国家法令的魔力，而是因为它<b>代表了实际流通所需的金属货币量</b>。由此得到纸币的特有规律：</p>
+  <div class="quote">
+    <p>纸币的发行限于它象征地代表的金（或银）的<b>实际流通的数量</b>。</p>
+    <div class="src">第 3 章第 2 节</div>
+  </div>
+  <p>换句话说：如果流通只需要相当于一亿金币的货币，国家却印了面值两亿的纸币，那么这两亿纸币仍只代表一亿金币，每一元贬值一半。物价上涨，不是因为商人贪心，而是因为符号超过了它所代表的实体。<b>通胀是纸币规律的作用形式</b>——这是马克思在一百五十年前写下的机制。</p>
+  <p>顺带一提，货币还把拜物教推到了顶点：商品拜物教的谜到了货币这里，"变得明显了，耀眼了"——钱似乎天然能生钱、天然能买一切，社会关系的痕迹消失得干干净净。这个主题在下一讲将以"资本"的名义回来。</p>
+  <div class="hook">这套金属货币时代的理论，在 1971 年遭遇了一次大考——<b>美元与黄金脱钩了。理论还活着吗？</b></div>
+</section>
+
+<!-- 卡片 5 百年之后 -->
+<section class="card" id="card-5">
+  <div class="kicker">第 五 步 · 百 年 之 后</div>
+  <h1>金银退位之后，理论还活着吗</h1>
+  <div class="subtitle">一次表面上的挑战，一次反复的应验</div>
+  <div class="archive">
+    <p class="dateline">1923 · 魏玛德国</p>
+    <p>物价以小时为单位上涨，工人领了工资推着独轮车跑步去购物——纸币规律的教科书式演示。</p>
+    <p class="dateline">1971 · 布雷顿森林体系解体</p>
+    <p>美元与黄金脱钩，世界进入纯信用货币时代——纸币彻底斩断与金银的脐带。</p>
+    <p class="dateline">2008前后 · 津巴布韦</p>
+    <p>发行面值一百万亿的钞票，货币体系整体崩溃。</p>
+    <p class="dateline">2009 · 比特币诞生</p>
+    <p>"数字黄金"：总量有限、开采有成本、不依赖国家——在数字世界里重新制造"天然金银"的实验。</p>
+    <p class="dateline">2022 以来 · 全球央行购金潮</p>
+    <p>每到国际支付体系动荡，各国央行重新增持黄金——"世界货币"的幽灵还在金库里。</p>
+    <div class="end"></div>
+  </div>
+  <div class="versus">
+    <div class="col">
+      <div class="cap">受挑战的一面</div>
+      <p>1971 年之后，货币纯粹是国家信用与记账符号——"货币天然是金银"被证伪了吗？挑战者说：金属货币论过时了。</p>
+    </div>
+    <div class="col right">
+      <div class="cap">辩护与应验</div>
+      <p>辩护者提醒：马克思分析的核心不是金银这种物质，而是"货币必须是商品世界选出的价值实体"这一逻辑结构——纸币始终是价值符号。而纸币规律在魏玛、津巴布韦反复应验：凡是把印钞机当财政提款机的政权，都被同一个规律惩罚。</p>
+    </div>
+  </div>
+  <p>至于比特币能否承担价值尺度和流通手段职能，至今波动剧烈、答案未定；但这场实验本身证明，"货币该由什么充当"仍是悬而未决的问题。</p>
+  <div class="hook">到此为止，货币还只是交换的媒介。但在另一类人手里，货币成了起点而不是桥梁——<b>拿钱买，是为了卖得更多。多出来的那部分从哪来？</b>下一讲，总公式的矛盾。</div>
+</section>
+
+<!-- 卡片 6 小结 -->
+<section class="card" id="card-6">
+  <div class="kicker">小 结</div>
+  <h1>回顾 · 研讨 · 作业</h1>
+  <div class="subtitle">第 3 讲 · 货币——从"20 码麻布 = 1 件上衣"到金银</div>
+  <div class="recap">
+    <span class="tag">本 讲 回 顾</span>
+    <p>货币不是发明，而是<b>交换过程的必然产物</b>——"金银天然不是货币，但货币天然是金银"。它有五种职能：价值尺度、流通手段、贮藏手段、支付手段、世界货币。流通所需货币量由商品价格总额与流通速度客观决定；纸币一旦超过它所代表的数量就贬值——<b>通胀是纸币规律的作用形式</b>。1971 年的脱钩提出了真正的挑战，而历次恶性通胀与央行购金潮让这场检验至今没有终审判决。</p>
+  </div>
+  <div class="seminar">
+    <span class="tag">课堂研讨与课后作业</span>
+    <p>研讨：① "钱不是万能的，但没有钱是万万不能的"——用货币职能理论分析这句俗语。② 微信支付消灭了现金，是否改变了货币的本质？③ 辩论：1971 年黄金与美元脱钩，是否证伪了"货币天然是金银"？双方各引原著一句话。</p>
+    <p>作业：精读第 3 章第 2 节；用流通规律公式解释一次你查得到的通胀事件（一百字数据 + 二百字分析）；读书笔记第 3 页。</p>
+  </div>
+  <div class="hook">下讲预告：货币转化为资本——G—W—G′ 的增殖从何而来？以及，全书最重要的一种商品：<b>劳动力</b>。</div>
+</section>
+
+    </div>
+    <div class="navbar">
+      <button class="navbtn prev" id="prevBtn" disabled>← 上一张</button>
+      <div class="dots" id="dots"></div>
+      <button class="navbtn next" id="nextBtn">下一张 →</button>
+    </div>
+    <div class="hint-keys">← → 方向键翻页 · 点击左侧目录跳转</div>
+  </main>
+</div>
+<script>
+(function () {
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const tocItems = Array.from(document.querySelectorAll('#tocList li'));
+  const dotsBox = document.getElementById('dots');
+  const bar = document.getElementById('bar');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const viewport = document.getElementById('viewport');
+  let cur = 0;
+  cards.forEach((_, i) => {
+    const d = document.createElement('span');
+    d.className = 'dot' + (i === 0 ? ' on' : '');
+    d.addEventListener('click', () => go(i));
+    dotsBox.appendChild(d);
+  });
+  const dots = Array.from(dotsBox.children);
+  function go(i) {
+    cur = Math.max(0, Math.min(cards.length - 1, i));
+    cards.forEach((c, k) => c.classList.toggle('show', k === cur));
+    tocItems.forEach((t, k) => t.classList.toggle('active', k === cur));
+    dots.forEach((d, k) => d.classList.toggle('on', k === cur));
+    bar.style.width = ((cur + 1) / cards.length * 100) + '%';
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === cards.length - 1;
+    viewport.scrollTop = 0;
+  }
+  prevBtn.addEventListener('click', () => go(cur - 1));
+  nextBtn.addEventListener('click', () => go(cur + 1));
+  tocItems.forEach(t => t.addEventListener('click', () => go(+t.dataset.i)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+  go(0);
+})();
+</script>
+<script src="/focus-reader/site/bridge.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 2 讲 · 商品 — 《资本论》精读教学卡片</title>
+<style>
+  :root {
+    --pine: #1f3d33; --pine-deep: #152b23; --parchment: #f2ead6;
+    --ink: #24211b; --ink-soft: #57503f; --ink-faint: #8a7f66;
+    --gold: #a8842c; --gold-bright: #c9a94f; --oxblood: #6e2b25;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --mono: "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: var(--serif); color: var(--ink); overflow: hidden; background: var(--parchment); }
+  .layout { display: flex; height: 100vh; }
+  .toc {
+    width: 300px; flex-shrink: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 18px),
+      linear-gradient(180deg, var(--pine), var(--pine-deep));
+    border-right: 3px solid var(--gold);
+    display: flex; flex-direction: column; padding: 30px 24px; color: #e8dfc6;
+  }
+  .toc .series { font-size: 11px; letter-spacing: .35em; color: var(--gold-bright); }
+  .toc .book { font-size: 15px; letter-spacing: .2em; color: #d8cba0; margin-top: 6px; }
+  .toc .lecture {
+    font-size: 24px; font-weight: 700; margin-top: 14px; line-height: 1.45; color: #f4ecd6;
+    border-top: 1px solid rgba(201,169,79,.5); border-bottom: 1px solid rgba(201,169,79,.5); padding: 14px 0;
+  }
+  .toc .lecture small { display: block; font-size: 12px; color: #b3a67f; font-weight: 400; margin-top: 6px; letter-spacing: .12em; }
+  .toc ol { list-style: none; margin-top: 20px; flex: 1; overflow-y: auto; }
+  .toc li { display: flex; align-items: baseline; gap: 10px; padding: 9px 10px; cursor: pointer; border-radius: 4px; font-size: 13.5px; color: #cfc4a4; transition: background .2s, color .2s; }
+  .toc li .no { font-family: var(--mono); font-size: 11px; color: var(--gold-bright); min-width: 26px; }
+  .toc li:hover { background: rgba(201,169,79,.12); }
+  .toc li.active { background: var(--gold); color: #1c1a12; font-weight: 700; }
+  .toc li.active .no { color: #4d3d10; }
+  .toc .foot { font-size: 11px; color: #9a8f6f; margin-top: 14px; line-height: 1.8; border-top: 1px dashed rgba(201,169,79,.4); padding-top: 10px; }
+  .stage { flex: 1; display: flex; flex-direction: column; position: relative; }
+  .progress { height: 3px; background: rgba(36,33,27,.07); }
+  .progress .bar { height: 100%; width: 0; background: var(--gold); transition: width .5s cubic-bezier(.4,0,.2,1); }
+  .viewport { flex: 1; overflow-y: auto; padding: 40px 48px 24px; scroll-behavior: smooth; }
+  .card { display: none; max-width: 760px; margin: 0 auto; }
+  .card.show { display: block; animation: rise .4s cubic-bezier(.22,1,.36,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 11.5px; letter-spacing: .35em; color: var(--gold); font-weight: 700; }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: rgba(168,132,44,.35); }
+  .card h1 { font-size: 29px; margin: 14px 0 8px; letter-spacing: .02em; line-height: 1.4; }
+  .card .subtitle { color: var(--ink-faint); font-size: 13px; margin-bottom: 30px; letter-spacing: .06em; border-bottom: 1px solid #d8cba6; padding-bottom: 18px; }
+  .card h2 { font-size: 18.5px; margin: 36px 0 14px; padding-left: 12px; line-height: 1.5; border-left: 3px solid var(--gold); }
+  .card p { font-size: 16.5px; line-height: 2.25; margin: 16px 0; text-align: justify; }
+  .card p b { color: var(--pine-deep); }
+  .card ol { margin: 12px 0 16px 26px; }
+  .card li { font-size: 16px; line-height: 2.15; margin: 8px 0; text-align: justify; }
+  .card li b { color: var(--pine-deep); }
+  .quote { margin: 22px 0 22px 4px; padding: 2px 0 2px 24px; border-left: 2px solid var(--gold); }
+  .quote p { font-size: 17px; line-height: 2.3; color: #38331f; margin: 6px 0; text-indent: 0; }
+  .quote p b { color: var(--pine-deep); }
+  .quote .src { font-size: 12px; color: var(--ink-faint); text-align: right; letter-spacing: .08em; margin-top: 6px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .3em; color: var(--oxblood); margin: 30px 0 4px; }
+  .archive { margin: 24px 0; border-top: 2px solid var(--ink); }
+  .archive .dateline { font-family: var(--mono); font-size: 12.5px; color: var(--oxblood); margin: 16px 0 0; font-weight: 700; letter-spacing: .05em; }
+  .archive p { font-size: 15.5px; line-height: 2.1; margin: 4px 0 0; }
+  .archive .end { border-bottom: 1px solid var(--ink); margin-top: 18px; }
+  .versus { display: flex; gap: 28px; margin: 24px 0; padding: 20px 0; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; }
+  .versus .col { flex: 1; }
+  .versus .cap { font-size: 15px; font-weight: 700; color: var(--pine-deep); margin-bottom: 8px; }
+  .versus .col.right .cap { color: var(--oxblood); }
+  .versus p { font-size: 15px; line-height: 2.1; margin: 6px 0; }
+  .seminar { margin-top: 28px; padding: 18px 22px; border: 1px dashed rgba(31,61,51,.45); }
+  .seminar .tag { color: var(--pine); font-weight: 700; letter-spacing: .25em; font-size: 12.5px; }
+  .seminar p { font-size: 15.5px; line-height: 2.15; margin: 8px 0; }
+  .recap { margin-top: 36px; padding-top: 18px; border-top: 2.5px solid var(--pine); }
+  .recap .tag { color: var(--gold); letter-spacing: .3em; font-size: 12px; font-weight: 700; }
+  .recap p { font-size: 16px; line-height: 2.25; margin-top: 10px; }
+  .recap p b { color: var(--pine-deep); }
+  .timeline { margin: 18px 0; }
+  .timeline .row { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px dotted #c9bd9b; font-size: 14.5px; line-height: 1.9; }
+  .timeline .yr { font-family: var(--mono); font-weight: 700; color: var(--oxblood); min-width: 92px; flex-shrink: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th { background: none; color: var(--pine-deep); padding: 8px 12px; text-align: left; font-weight: 700; letter-spacing: .05em; border-bottom: 2px solid var(--pine); }
+  td { padding: 10px 12px; border-bottom: 1px solid #ddd2b4; vertical-align: top; line-height: 1.85; }
+  .hook { margin-top: 32px; font-size: 15.5px; color: var(--ink-soft); border-top: 1px solid #d8cba6; padding-top: 16px; line-height: 2; }
+  .hook b { color: var(--oxblood); }
+  .navbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 48px 20px; border-top: 1px solid #d8cba6; }
+  .navbtn { font-family: var(--serif); font-size: 15px; letter-spacing: .12em; background: none; border: 1.5px solid var(--pine); color: var(--pine); padding: 10px 26px; cursor: pointer; transition: all .25s; }
+  .navbtn:hover:not(:disabled) { background: var(--pine); color: #f2ead6; }
+  .navbtn:disabled { opacity: .3; cursor: default; }
+  .navbtn.next { background: var(--pine); border-color: var(--pine-deep); color: #f2ead6; }
+  .navbtn.next:hover:not(:disabled) { background: var(--pine-deep); }
+  .dots { display: flex; gap: 10px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(36,33,27,.16); cursor: pointer; transition: all .3s; }
+  .dot.on { background: var(--gold); transform: scale(1.4); }
+  .hint-keys { font-size: 11px; color: var(--ink-faint); letter-spacing: .1em; text-align: center; }
+  .toc .home {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 16px 0 2px; padding: 9px 12px; border-radius: 4px;
+    border: 1px dashed rgba(201,169,79,.55); color: #d8cba0; text-decoration: none;
+    font-size: 12.5px; letter-spacing: .12em; transition: all .2s;
+  }
+  .toc .home:hover { background: rgba(201,169,79,.15); color: #f4ecd6; }
+  .teach { margin-top: 28px; padding: 12px 16px; border: 1px dashed #c9bd9b; font-size: 12.5px; color: var(--ink-faint); line-height: 1.95; }
+  .teach .t { color: var(--gold); font-weight: 700; letter-spacing: .18em; margin-right: 6px; }
+  .formula { margin: 22px 0; text-align: center; font-size: 17.5px; padding: 16px 10px; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; letter-spacing: .03em; }
+  .formula b { color: var(--oxblood); }
+  .formula .cap { display: block; font-size: 12px; color: var(--ink-faint); margin-top: 8px; letter-spacing: .1em; }
+  @media (max-width: 900px) {
+    .toc { display: none; } .viewport { padding: 24px 18px; }
+    .versus { flex-direction: column; gap: 14px; } .navbar { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc">
+    <div class="series">KAPITAL · LECTURE 02</div>
+    <div class="book">《资本论》精读 · 上卷</div>
+    <div class="lecture">第 2 讲 · 商品<small>资本主义社会的细胞 · 教学卡片</small></div>
+    <ol id="tocList">
+      <li data-i="0" class="active"><span class="no">导学</span>拿起抽象力看这个细胞</li>
+      <li data-i="1"><span class="no">一</span>一双球鞋的两种价格</li>
+      <li data-i="2"><span class="no">二</span>为什么从商品开始</li>
+      <li data-i="3"><span class="no">三</span>一个商品，两重属性</li>
+      <li data-i="4"><span class="no">四</span>枢纽：劳动也有二重性</li>
+      <li data-i="5"><span class="no">五</span>价值只能以物为镜</li>
+      <li data-i="6"><span class="no">六</span>百年之后：拜物教的放大</li>
+      <li data-i="7"><span class="no">小结</span>回顾 · 研讨 · 作业</li>
+    </ol>
+    <div class="foot">原典精读卡片 · 共 8 张<br>建议使用 ← → 方向键翻页<br>读本：人民出版社 2004 年版第一卷</div>
+  </nav>
+  <main class="stage">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="viewport" id="viewport">
+
+<!-- 卡片 0 导学 -->
+<section class="card show" id="card-0">
+  <div class="kicker">导 学</div>
+  <h1>拿起抽象力，看这个细胞</h1>
+  <div class="subtitle">第 2 讲 · 商品——资本主义社会的"细胞" ｜ 原著第 1 章 ｜ 建议学时 2.5 小时</div>
+  <p>上一讲结束时我们记住了马克思的比喻：商品是资本主义经济的"细胞形式"。这一讲就拿起抽象力——这门科学唯一的仪器——来解剖这个细胞。我们将看到，这个看似最简单的物身上藏着两重完全不同的属性；而解开它的钥匙，是马克思自认的重要发现：劳动的二重性。</p>
+  <h2>本讲地图</h2>
+  <table>
+    <tr><th style="width:60px">卡片</th><th>论证步骤</th><th style="width:110px">掌握要求</th></tr>
+    <tr><td>一</td><td>现实回声：一双球鞋的两种价格</td><td>了解</td></tr>
+    <tr><td>二</td><td>全书为什么从商品开始</td><td>理解</td></tr>
+    <tr><td>三</td><td>商品二因素：使用价值与价值</td><td>精读</td></tr>
+    <tr><td>四</td><td>劳动二重性：理解政治经济学的枢纽</td><td>精读</td></tr>
+    <tr><td>五</td><td>价值形式与商品拜物教</td><td>掌握</td></tr>
+    <tr><td>六</td><td>百年之后：消费社会与符号消费</td><td>理解</td></tr>
+  </table>
+  <p>老规矩：第一遍通读建立地图，第二遍对着研讨题自测——能引着原文讲出来，才算学会。</p>
+</section>
+
+<!-- 卡片 1 回声 -->
+<section class="card" id="card-1">
+  <div class="kicker">第 一 步 · 现 实 回 声</div>
+  <h1>一双球鞋的两种价格</h1>
+  <div class="subtitle">出厂价与炒卖价之间，差的是什么</div>
+  <p>先看一件你很可能穿过的东西。一双名牌球鞋，在代工厂的出厂价大约两三百元；贴上商标、进入专卖店，标价一千五百元，限量发售时能在二手市场炒到五千。同一双手工缝制的鞋，同一批工人、同一条流水线，价格却相差十倍。</p>
+  <p>再问一个更日常的问题：为什么有人愿意为一双"炒鞋"支付远超穿着功能的价格？为什么盲盒里的塑料小人能让人整箱整箱地买？拆开这些现象，你会发现它们都指向同一个源头——商品这个看似最简单的物，身上藏着两重完全不同的属性：<b>它能用，同时它值钱</b>。而"值钱"这件事，似乎成了物自己的天性，与生产它的人毫无关系。</p>
+  <p>这正是《资本论》第一章要解剖的东西。本章是全书的入口，也是马克思亲口预警的"最难理解"的部分——我们按第 1 讲的约定，用今天的经验做向导。</p>
+  <div class="hook">在进入解剖之前，先回答一个方法论问题——<b>全书为什么偏偏从商品开始，而不是从资本开始？</b></div>
+</section>
+
+<!-- 卡片 2 为什么从商品 -->
+<section class="card" id="card-2">
+  <div class="kicker">第 二 步 · 起 点</div>
+  <h1>为什么从商品开始</h1>
+  <div class="subtitle">第 1 章第 1 节 · 全书第一句</div>
+  <p>《资本论》的第一句话，是全书最著名的开场之一：</p>
+  <div class="quote">
+    <p>资本主义生产方式占统治地位的社会的财富，表现为"庞大的商品堆积"，单个的商品表现为这种财富的<b>元素形式</b>。因此，我们的研究就从分析商品开始。</p>
+    <div class="src">《资本论》第一卷 · 第 1 章第 1 节</div>
+  </div>
+  <p>这句话里有两个判断。第一个是经验性的：在资本主义社会，财富以商品的形态存在——环顾四周，桌椅、手机、外卖、课程，无不是为交换而生产的东西。第二个是方法论的：既然商品是财富的元素形式、是经济的细胞，那么研究就必须从分析商品开始。这不是随意的选择，而是第 1 讲讲过的"从抽象上升到具体"的第一步：<b>从最简单、最抽象的规定出发</b>。</p>
+  <div class="hook">那么，一个商品里到底能分析出什么？——<b>先把它切开看看。</b></div>
+</section>
+
+<!-- 卡片 3 二因素 -->
+<section class="card" id="card-3">
+  <div class="kicker">第 三 步 · 二 因 素</div>
+  <h1>一个商品，两重属性</h1>
+  <div class="subtitle">使用价值与价值</div>
+  <p>马克思的分析从商品的定义开始："商品首先是一个外界的对象，一个靠自己的属性来满足人的某种需要的物。"一个物因为能满足人的某种需要——不管是胃的需要还是幻想的需要——而具有<b>使用价值</b>。面包充饥，球鞋护脚，网课解惑。使用价值在任何社会都存在，它是财富的物质内容，与社会形态无关：原始人的石器有使用价值，未来社会的物品同样有。</p>
+  <p>但商品不只是有用物，它还要拿去交换。一夸特小麦能换若干鞋油、若干绸缎、若干金子——交换比例千差万别，却能成立，说明这些极不相同的东西里有一种<b>等量的共同物</b>。这个共同物不可能是物的自然属性：小麦的几何、物理、化学属性在交换中全被撇开了。抽掉使用价值，劳动产品只剩下一个属性：它们都是劳动的产品。再把劳动的具体形式也抽掉——不管磨面、缝制还是编程——剩下的只是无差别的人类劳动的凝结。这，就是<b>价值</b>。</p>
+  <p>于是商品显露出它的二重结构：使用价值是物的自然属性，各不相同；价值是物内凝结的人类劳动，只有量的差别。我们平时说的价格，只是价值的表现形式——<b>价值是内容，交换价值是这件内容穿在身上的外衣</b>。</p>
+  <p>回到开场的球鞋：两三百元的出厂价与一千五百元的标价之间，差的那部分不是皮革和橡胶，而是品牌、渠道、营销——也就是说，差的是社会关系。这个直觉先放在这里，本讲最后一节它会以"拜物教"的名义回来。</p>
+  <div class="hook">商品有二重性——那么，<b>生产商品的劳动，是不是也有二重性？</b>这正是马克思自认的重要发现。</div>
+</section>
+
+<!-- 卡片 4 劳动二重性 -->
+<section class="card" id="card-4">
+  <div class="kicker">第 四 步 · 枢 纽</div>
+  <h1>枢纽：劳动也有二重性</h1>
+  <div class="subtitle">具体劳动与抽象劳动 · 第 1 章第 2 节</div>
+  <div class="quote">
+    <p>商品中包含的劳动的这种二重性，是首先由我批判地证明了的。这一点是<b>理解政治经济学的枢纽</b>。</p>
+    <div class="src">第 1 章第 2 节</div>
+  </div>
+  <p>请看一双鞋的生产。鞋匠的劳动是一种<b>具体劳动</b>：它有特定的目的、操作方式、对象和结果，生产的是使用价值。自然界加上具体劳动，是一切使用价值的源泉——这个道理在任何社会都成立。但在交换中，鞋匠的劳动被当作与磨面、种田、编程完全同质的东西来比较：不同种的劳动被还原为人类劳动力的耗费，还原为脑力和体力的支出。这种撇开了具体形式的劳动，叫<b>抽象劳动</b>，它形成价值。</p>
+  <p>于是商品的二重结构有了来源：具体劳动生产使用价值，抽象劳动形成价值。注意，这不是两个劳动，而是同一劳动的两重性——正如使用价值和价值不是两个物，而是同一商品的两重属性。</p>
+  <p>为什么说它是枢纽？古典经济学家早已模模糊糊地说过"劳动创造价值"，却始终说不清：为什么劳动产品会成为商品？为什么劳动会表现为价值？马克思的回答是：劳动本身并不天然表现为价值——只有在产品普遍采取商品形式的社会里，私人劳动才必须通过交换、通过把各种劳动还原为等同的人类劳动，来证明自己被社会承认。<b>抽象劳动不是生理学事实，而是一种社会关系。</b>这是全部分析的地基。</p>
+  <div class="hook">价值是看不见摸不着的——拆开一件上衣的每根纤维，也找不到一个价值原子。<b>那价值如何显现自己？</b>这个问题将把我们引向拜物教。</div>
+</section>
+
+<!-- 卡片 5 价值形式与拜物教 -->
+<section class="card" id="card-5">
+  <div class="kicker">第 五 步 · 显 现 与 幻 影</div>
+  <h1>价值只能以物为镜</h1>
+  <div class="subtitle">价值形式 · 商品拜物教 · 第 1 章第 3、4 节</div>
+  <p>价值只能通过另一个商品的身体显现——这就是价值形式问题，也是第一章最难却最关键的一节。马克思从最古老的形式开始："20 码麻布 = 1 件上衣"。麻布的价值通过上衣的使用价值表现出来：上衣充当镜子，麻布在其中照见自己的价值。在这个等式里，麻布主动表现价值（相对价值形式），上衣充当镜子（等价形式）。</p>
+  <p>价值形式的演进有四个阶段：交换扩大后，一种商品可以同整个商品世界建立等式，是<b>扩大的价值形式</b>；再进一步，所有商品共同选出一面公认的镜子，是<b>一般价值形式</b>；当这面镜子固定在金银身上，<b>货币形式</b>就完成了——那是下一讲的主角。这一节的推演很细，初读不必逐句硬啃，只需记住一个结构性事实：<b>价值只能以物为镜来显现自己</b>。</p>
+  <p>这个看似无害的逻辑后果，直接导致第一章的最后一个发现——商品拜物教：</p>
+  <div class="quote">
+    <p>这只是人们自己的一定的社会关系，但它在人们面前采取了<b>物与物的关系的虚幻形式</b>。</p>
+    <div class="src">第 1 章第 4 节</div>
+  </div>
+  <p>拆开来说：在商品社会里，生产者各自独立地劳动，他们的劳动只有在交换中才表现出社会性——你做的鞋有没有人需要，要到市场上才知道。于是，人与人之间"我的劳动是社会总劳动一部分"的关系，不直接表现出来，只能通过物的交换间接表现；久而久之，它看起来就不像人与人的关系，而像物与物的关系。马克思借用宗教作比：在宗教里，人脑的产物表现为独立于人、并支配人的神像；在商品世界里，人手的产物表现为独立于生产者、并支配生产者的物。</p>
+  <p>球鞋的天价、炒鞋的狂热、盲盒的魔力，本质上都是拜物教的当代版本：品牌的魔力看似是物自身的属性，实际上是全部社会关系凝结在物上的幻影。马克思在一百五十年前就给了这个幻影一个名字。</p>
+  <div class="hook">幻影被命名之后呢？<b>一百五十年来，它是消退了，还是被放得更大？</b>——看本讲的检验专栏。</div>
+</section>
+
+<!-- 卡片 6 百年之后 -->
+<section class="card" id="card-6">
+  <div class="kicker">第 六 步 · 百 年 之 后</div>
+  <h1>拜物教的应验与放大</h1>
+  <div class="subtitle">消费社会：幻影变成了一个产业</div>
+  <div class="archive">
+    <p class="dateline">19 世纪末–20 世纪初 · 广告业兴起</p>
+    <p>商品生产出来之前，"需要"先被生产出来——拜物教开始被工业化地制造。</p>
+    <p class="dateline">1970 · 巴黎</p>
+    <p>鲍德里亚沿着马克思的方向走得更远：当代人消费的早已不是物的使用价值，而是物的"符号价值"——球鞋不是鞋，是身份。</p>
+    <p class="dateline">2010s–2020s · 全球消费现场</p>
+    <p>炒鞋、盲盒、奢侈品 Logo 崇拜、直播间抢购——"物与物的关系的虚幻形式"发展成庞大产业。</p>
+    <div class="end"></div>
+  </div>
+  <div class="versus">
+    <div class="col">
+      <div class="cap">应验的一面</div>
+      <p>拜物教没有随大机器时代结束而消退，反而被广告工业系统性放大。消费社会理论承认马克思诊断的深刻性——甚至认为他"不够彻底"。</p>
+    </div>
+    <div class="col right">
+      <div class="cap">受挑战的一面</div>
+      <p>拜物教理论假设消费者被动受蒙蔽；但大量经验研究表明，消费者对符号游戏心知肚明，并主动参与。一个"看穿幻象却依然投入"的消费者，还是拜物教的信徒吗？</p>
+    </div>
+  </div>
+  <p>这个问题没有标准答案——它留给研讨，也留给你自己的观察。</p>
+  <div class="hook">商品的价值需要一面镜子，当镜子固定在金银身上，货币就诞生了。下一讲：<b>货币是什么？它服从什么规律？</b></div>
+</section>
+
+<!-- 卡片 7 小结 -->
+<section class="card" id="card-7">
+  <div class="kicker">小 结</div>
+  <h1>回顾 · 研讨 · 作业</h1>
+  <div class="subtitle">第 2 讲 · 商品——资本主义社会的"细胞"</div>
+  <div class="recap">
+    <span class="tag">本 讲 回 顾</span>
+    <p>商品是资本主义财富的元素形式，因此研究从它开始。商品有二重结构：<b>使用价值</b>（物的自然属性）与<b>价值</b>（凝结的人类劳动）。它的来源是<b>劳动二重性</b>：具体劳动生产使用价值，抽象劳动形成价值——而抽象劳动是一种社会关系，这是"理解政治经济学的枢纽"。价值只能以物为镜显现自己，于是人与人的社会关系在人们面前采取了物与物的关系的虚幻形式——这就是<b>商品拜物教</b>。</p>
+  </div>
+  <div class="seminar">
+    <span class="tag">课堂研讨与课后作业</span>
+    <p>研讨：① 空气有价值吗？自家种的菜自己吃是商品吗？注意区分"有用""劳动产品""为交换而生产"三个层次。② "商品拜物教"和今天的品牌心态是同一回事吗？③ 试着向没读过这一讲的人解释：为什么抽象劳动是社会关系而不是生理学事实？</p>
+    <p>作业：精读第 1 章第 1、2、4 节；以一件身边的商品为例写三百字"二因素解剖"；读书笔记第 2 页：一句摘抄 + 一个你仍不同意的点。</p>
+  </div>
+  <div class="hook">下讲预告：货币——从"20 码麻布 = 1 件上衣"到金银。为什么超发的纸币一定带来通胀？比特币算不算货币？</div>
+</section>
+
+    </div>
+    <div class="navbar">
+      <button class="navbtn prev" id="prevBtn" disabled>← 上一张</button>
+      <div class="dots" id="dots"></div>
+      <button class="navbtn next" id="nextBtn">下一张 →</button>
+    </div>
+    <div class="hint-keys">← → 方向键翻页 · 点击左侧目录跳转</div>
+  </main>
+</div>
+<script>
+(function () {
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const tocItems = Array.from(document.querySelectorAll('#tocList li'));
+  const dotsBox = document.getElementById('dots');
+  const bar = document.getElementById('bar');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const viewport = document.getElementById('viewport');
+  let cur = 0;
+  cards.forEach((_, i) => {
+    const d = document.createElement('span');
+    d.className = 'dot' + (i === 0 ? ' on' : '');
+    d.addEventListener('click', () => go(i));
+    dotsBox.appendChild(d);
+  });
+  const dots = Array.from(dotsBox.children);
+  function go(i) {
+    cur = Math.max(0, Math.min(cards.length - 1, i));
+    cards.forEach((c, k) => c.classList.toggle('show', k === cur));
+    tocItems.forEach((t, k) => t.classList.toggle('active', k === cur));
+    dots.forEach((d, k) => d.classList.toggle('on', k === cur));
+    bar.style.width = ((cur + 1) / cards.length * 100) + '%';
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === cards.length - 1;
+    viewport.scrollTop = 0;
+  }
+  prevBtn.addEventListener('click', () => go(cur - 1));
+  nextBtn.addEventListener('click', () => go(cur + 1));
+  tocItems.forEach(t => t.addEventListener('click', () => go(+t.dataset.i)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+  go(0);
+})();
+</script>
+<script src="/focus-reader/site/bridge.js"></script>
+</body>
+</html>

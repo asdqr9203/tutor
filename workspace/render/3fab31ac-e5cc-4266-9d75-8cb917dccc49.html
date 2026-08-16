@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 7 讲 · 工资 — 《资本论》精读教学卡片</title>
+<style>
+  :root {
+    --pine: #1f3d33; --pine-deep: #152b23; --parchment: #f2ead6;
+    --ink: #24211b; --ink-soft: #57503f; --ink-faint: #8a7f66;
+    --gold: #a8842c; --gold-bright: #c9a94f; --oxblood: #6e2b25;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --mono: "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: var(--serif); color: var(--ink); overflow: hidden; background: var(--parchment); }
+  .layout { display: flex; height: 100vh; }
+  .toc {
+    width: 300px; flex-shrink: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 18px),
+      linear-gradient(180deg, var(--pine), var(--pine-deep));
+    border-right: 3px solid var(--gold);
+    display: flex; flex-direction: column; padding: 30px 24px; color: #e8dfc6;
+  }
+  .toc .series { font-size: 11px; letter-spacing: .35em; color: var(--gold-bright); }
+  .toc .book { font-size: 15px; letter-spacing: .2em; color: #d8cba0; margin-top: 6px; }
+  .toc .lecture {
+    font-size: 24px; font-weight: 700; margin-top: 14px; line-height: 1.45; color: #f4ecd6;
+    border-top: 1px solid rgba(201,169,79,.5); border-bottom: 1px solid rgba(201,169,79,.5); padding: 14px 0;
+  }
+  .toc .lecture small { display: block; font-size: 12px; color: #b3a67f; font-weight: 400; margin-top: 6px; letter-spacing: .12em; }
+  .toc ol { list-style: none; margin-top: 20px; flex: 1; overflow-y: auto; }
+  .toc li { display: flex; align-items: baseline; gap: 10px; padding: 9px 10px; cursor: pointer; border-radius: 4px; font-size: 13.5px; color: #cfc4a4; transition: background .2s, color .2s; }
+  .toc li .no { font-family: var(--mono); font-size: 11px; color: var(--gold-bright); min-width: 26px; }
+  .toc li:hover { background: rgba(201,169,79,.12); }
+  .toc li.active { background: var(--gold); color: #1c1a12; font-weight: 700; }
+  .toc li.active .no { color: #4d3d10; }
+  .toc .foot { font-size: 11px; color: #9a8f6f; margin-top: 14px; line-height: 1.8; border-top: 1px dashed rgba(201,169,79,.4); padding-top: 10px; }
+  .stage { flex: 1; display: flex; flex-direction: column; position: relative; }
+  .progress { height: 3px; background: rgba(36,33,27,.07); }
+  .progress .bar { height: 100%; width: 0; background: var(--gold); transition: width .5s cubic-bezier(.4,0,.2,1); }
+  .viewport { flex: 1; overflow-y: auto; padding: 40px 48px 24px; scroll-behavior: smooth; }
+  .card { display: none; max-width: 760px; margin: 0 auto; }
+  .card.show { display: block; animation: rise .4s cubic-bezier(.22,1,.36,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 11.5px; letter-spacing: .35em; color: var(--gold); font-weight: 700; }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: rgba(168,132,44,.35); }
+  .card h1 { font-size: 29px; margin: 14px 0 8px; letter-spacing: .02em; line-height: 1.4; }
+  .card .subtitle { color: var(--ink-faint); font-size: 13px; margin-bottom: 30px; letter-spacing: .06em; border-bottom: 1px solid #d8cba6; padding-bottom: 18px; }
+  .card h2 { font-size: 18.5px; margin: 36px 0 14px; padding-left: 12px; line-height: 1.5; border-left: 3px solid var(--gold); }
+  .card p { font-size: 16.5px; line-height: 2.25; margin: 16px 0; text-align: justify; }
+  .card p b { color: var(--pine-deep); }
+  .card ol { margin: 12px 0 16px 26px; }
+  .card li { font-size: 16px; line-height: 2.15; margin: 8px 0; text-align: justify; }
+  .card li b { color: var(--pine-deep); }
+  .quote { margin: 22px 0 22px 4px; padding: 2px 0 2px 24px; border-left: 2px solid var(--gold); }
+  .quote p { font-size: 17px; line-height: 2.3; color: #38331f; margin: 6px 0; text-indent: 0; }
+  .quote p b { color: var(--pine-deep); }
+  .quote .src { font-size: 12px; color: var(--ink-faint); text-align: right; letter-spacing: .08em; margin-top: 6px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .3em; color: var(--oxblood); margin: 30px 0 4px; }
+  .archive { margin: 24px 0; border-top: 2px solid var(--ink); }
+  .archive .dateline { font-family: var(--mono); font-size: 12.5px; color: var(--oxblood); margin: 16px 0 0; font-weight: 700; letter-spacing: .05em; }
+  .archive p { font-size: 15.5px; line-height: 2.1; margin: 4px 0 0; }
+  .archive .end { border-bottom: 1px solid var(--ink); margin-top: 18px; }
+  .versus { display: flex; gap: 28px; margin: 24px 0; padding: 20px 0; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; }
+  .versus .col { flex: 1; }
+  .versus .cap { font-size: 15px; font-weight: 700; color: var(--pine-deep); margin-bottom: 8px; }
+  .versus .col.right .cap { color: var(--oxblood); }
+  .versus p { font-size: 15px; line-height: 2.1; margin: 6px 0; }
+  .seminar { margin-top: 28px; padding: 18px 22px; border: 1px dashed rgba(31,61,51,.45); }
+  .seminar .tag { color: var(--pine); font-weight: 700; letter-spacing: .25em; font-size: 12.5px; }
+  .seminar p { font-size: 15.5px; line-height: 2.15; margin: 8px 0; }
+  .recap { margin-top: 36px; padding-top: 18px; border-top: 2.5px solid var(--pine); }
+  .recap .tag { color: var(--gold); letter-spacing: .3em; font-size: 12px; font-weight: 700; }
+  .recap p { font-size: 16px; line-height: 2.25; margin-top: 10px; }
+  .recap p b { color: var(--pine-deep); }
+  .timeline { margin: 18px 0; }
+  .timeline .row { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px dotted #c9bd9b; font-size: 14.5px; line-height: 1.9; }
+  .timeline .yr { font-family: var(--mono); font-weight: 700; color: var(--oxblood); min-width: 92px; flex-shrink: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th { background: none; color: var(--pine-deep); padding: 8px 12px; text-align: left; font-weight: 700; letter-spacing: .05em; border-bottom: 2px solid var(--pine); }
+  td { padding: 10px 12px; border-bottom: 1px solid #ddd2b4; vertical-align: top; line-height: 1.85; }
+  .hook { margin-top: 32px; font-size: 15.5px; color: var(--ink-soft); border-top: 1px solid #d8cba6; padding-top: 16px; line-height: 2; }
+  .hook b { color: var(--oxblood); }
+  .navbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 48px 20px; border-top: 1px solid #d8cba6; }
+  .navbtn { font-family: var(--serif); font-size: 15px; letter-spacing: .12em; background: none; border: 1.5px solid var(--pine); color: var(--pine); padding: 10px 26px; cursor: pointer; transition: all .25s; }
+  .navbtn:hover:not(:disabled) { background: var(--pine); color: #f2ead6; }
+  .navbtn:disabled { opacity: .3; cursor: default; }
+  .navbtn.next { background: var(--pine); border-color: var(--pine-deep); color: #f2ead6; }
+  .navbtn.next:hover:not(:disabled) { background: var(--pine-deep); }
+  .dots { display: flex; gap: 10px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(36,33,27,.16); cursor: pointer; transition: all .3s; }
+  .dot.on { background: var(--gold); transform: scale(1.4); }
+  .hint-keys { font-size: 11px; color: var(--ink-faint); letter-spacing: .1em; text-align: center; }
+  .toc .home {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 16px 0 2px; padding: 9px 12px; border-radius: 4px;
+    border: 1px dashed rgba(201,169,79,.55); color: #d8cba0; text-decoration: none;
+    font-size: 12.5px; letter-spacing: .12em; transition: all .2s;
+  }
+  .toc .home:hover { background: rgba(201,169,79,.15); color: #f4ecd6; }
+  .teach { margin-top: 28px; padding: 12px 16px; border: 1px dashed #c9bd9b; font-size: 12.5px; color: var(--ink-faint); line-height: 1.95; }
+  .teach .t { color: var(--gold); font-weight: 700; letter-spacing: .18em; margin-right: 6px; }
+  .formula { margin: 22px 0; text-align: center; font-size: 17.5px; padding: 16px 10px; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; letter-spacing: .03em; }
+  .formula b { color: var(--oxblood); }
+  .formula .cap { display: block; font-size: 12px; color: var(--ink-faint); margin-top: 8px; letter-spacing: .1em; }
+  @media (max-width: 900px) {
+    .toc { display: none; } .viewport { padding: 24px 18px; }
+    .versus { flex-direction: column; gap: 14px; } .navbar { padding: 12px 16px; }
+  }
+</style>
+<style>
+html,body{height:auto!important;overflow:auto!important}
+body{overflow:visible!important}
+.layout{display:block!important;height:auto!important}
+.stage{display:block!important}
+.viewport{overflow:visible!important;height:auto!important;padding:36px 48px 80px}
+.card{display:block!important;margin-bottom:64px;border-bottom:1px dashed #d8cba6;padding-bottom:48px}
+.card:last-child{border-bottom:none}
+</style></head>
+<body>
+<div class="layout">
+  
+  <main class="stage">
+    
+    <div class="viewport" id="viewport">
+
+<!-- 卡片 0 导学 -->
+<section class="card show" id="card-0">
+  <div class="kicker">导 学</div>
+  <h1 data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b0">"多劳多得"这句话有问题吗</h1>
+  <div class="subtitle">第 7 讲 · 工资——剥削关系如何被"看不见" ｜ 原著第 19—22 章 ｜ 建议学时 2.5 小时</div>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b1">打开任意一个外卖骑手 App，都能看到类似的激励话术："多劳多得，上不封顶。"这句话听起来天经地义。再想想办公室里的版本："你的工资就是你劳动的报酬。"这一讲要论证一个反直觉的命题：<b>"工资是劳动的报酬"这个看似最朴素的常识，恰恰是剥削关系最坚固的掩护。</b></p>
+  <h2 data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b2">本讲地图</h2>
+  <table data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b3">
+    <tbody><tr><th style="width:60px">卡片</th><th>论证步骤</th><th style="width:110px">掌握要求</th></tr>
+    <tr><td>一</td><td>工资不是劳动的价格——一个概念陷阱</td><td>精读</td></tr>
+    <tr><td>二</td><td>工资形式如何消灭有偿与无偿的界线</td><td>精读</td></tr>
+    <tr><td>三</td><td>计时工资与计件工资：两种管理策略</td><td>掌握</td></tr>
+    <tr><td>四</td><td>工资的国民差异：比较的方法论</td><td>理解</td></tr>
+    <tr><td>五</td><td>百年之后：计件制的数字复活与薪酬透明化</td><td>理解</td></tr>
+  </tbody></table>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b4">前三讲我们已经知道，工人一天中只有部分时间为自己劳动；但工资形式让全部劳动时间看上去都得到了支付。遮板是如何安装的？拆开它，需要澄清一个连古典经济学大师都没能绕开的概念混淆。</p>
+</section>
+
+<!-- 卡片 1 概念陷阱 -->
+<section class="card" id="card-1">
+  <div class="kicker">第 一 步 · 概 念 陷 阱</div>
+  <h1 data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b5">工资不是劳动的价格</h1>
+  <div class="subtitle">第 19 章 · "劳动的价值"是虚幻的用语</div>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b6">日常语言说"劳动的价值"，但马克思证明这是一个虚幻的用语。道理可以用两步推出来。第一步：商品的价值由劳动决定——说"劳动的价值由劳动决定"，是同义反复。第二步：如果劳动是商品，它必须在出卖之前就独立存在——但劳动恰恰只存在于它被使用的过程之中。工人出卖的只能是他<b>能劳动的能力</b>，即劳动力。马克思的结论斩钉截铁：</p>
+  <div class="quote" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b7">
+    <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b8">劳动是价值的实体和内在尺度，但是它本身<b>没有价值</b>。</p>
+    <div class="src">第 19 章</div>
+  </div>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b9">因此，工人出卖的从来不是劳动，而是劳动力；工资从来不是劳动的价格，而是<b>劳动力价值（或价格）的转化形式</b>。马克思说，工资"不是它表面上呈现的那种东西"——它是劳动力价格的隐蔽形式。</p>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b10">这个辨析为什么重要？因为只有站稳这一点，才能看清工资形式的独特功能：它不是中性的支付方式，而是一个具有掩盖作用的<b>形式</b>。</p>
+  <div class="hook" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b11">工资形式究竟掩盖了什么？——<b>一条界线的消失。</b></div>
+</section>
+
+<!-- 卡片 2 掩盖作用 -->
+<section class="card" id="card-2">
+  <div class="kicker">第 二 步 · 遮 板</div>
+  <h1 data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b12">界线是如何消失的</h1>
+  <div class="subtitle">第 19 章 · 三种制度的对照</div>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b13">马克思做了一个思想史上的对照。在徭役劳动下，农奴每周三天为自己干活、三天为领主干活——<b>有偿与无偿的界线在空间和时间上都清晰可见</b>，不需要任何理论就能看见剥削。在奴隶制下则相反：奴隶的全部劳动都表现为无酬的，因为主人在形式上"拥有"他整个人。</p>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b14">雇佣劳动的特殊性在于：<b>界线消失了</b>。工人为自己劳动的六小时和为资本家白干的六小时，混在同一个十二小时里，没有一道可见的缝。而工资按"天"或按"小时"支付的形式，让整个过程表现为全部劳动都得到了报酬——六小时的报酬被平均摊到十二小时的头上。马克思说，正是这种工资形式，消灭了工作日分为必要劳动和剩余劳动的一切痕迹，"工人的全部劳动都表现为有偿劳动"。</p>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b15">请注意这里发生了一件结构上的大事：<b>剥削不再依靠任何欺骗，而是依靠形式本身</b>。不需要资本家说谎，不需要账房做假——只要"按工时计酬"这个形式正常运转，无偿劳动的部分就自动隐形。这就是为什么《资本论》要用专门一篇处理工资：前三讲揭开的剩余价值，如果穿不过工资形式这层转化，就无法解释工人们在日常生活中为什么"看不见"它。</p>
+  <div class="hook" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b16">这层遮板有两种基本安装方式——<b>计时与计件。它们各自配合着不同的榨取策略。</b></div>
+</section>
+
+<!-- 卡片 3 两种形式 -->
+<section class="card" id="card-3">
+  <div class="kicker">第 三 步 · 两 种 形 式</div>
+  <h1 data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b17">计时与计件：两种管理策略</h1>
+  <div class="subtitle">第 20—21 章 · 工资的基本形式</div>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b18"><b>计时工资</b>按劳动时间支付——日工资、周工资、月薪。它的算盘在于：劳动力日价值不变时，工作日越长，每小时的"劳动价格"就越低——加班不加价，正是计时形式为绝对剩余价值生产留出的通道。</p>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b19"><b>计件工资</b>按产品数量支付——每缝一件多少钱，每送一单多少钱。马克思称之为"最适合资本主义生产方式的工资形式"，原因值得细读：计件制让工人<b>自己监督自己</b>——想要体面收入就得拼命提高强度，监督成本几乎归零；它按"合格品"计酬，质量克扣有了天然借口；它按个人产出付酬，在工人之间<b>制造竞争</b>，瓦解联合；它还天然地掩盖剥削——收入看似完全由"个人的勤奋"决定，与资本的榨取无关。</p>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b20">把两种形式放在一起，就能看到工资史的真相：<b>形式的选择从来不是中性的技术问题，而是围绕剩余劳动榨取方式的管理策略</b>。计时制配合着延长工作日（第 5 讲的绝对剩余价值），计件制配合着提高强度（第 6 讲的相对剩余价值）。</p>
+  <div class="hook" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b21">还有一个常被忽略的问题——<b>跨国比较工资时，数字本身就是陷阱。</b></div>
+</section>
+
+<!-- 卡片 4 国民差异 -->
+<section class="card" id="card-4">
+  <div class="kicker">第 四 步 · 比 较 的 方 法 论</div>
+  <h1 data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b22">工资的国民差异</h1>
+  <div class="subtitle">第 22 章 · 数字不是起点</div>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b23">马克思提醒，比较各国工资不能只看数字。名义工资高的国家，实际购买力未必高；日工作时间短的国家，强度可能大得多。比较时必须同时比较劳动生产率、劳动强度，以及劳动力价值中那个"历史的和道德的因素"——第 4 讲讲过的弹性空间，在这里落到实处。</p>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b24">还要区分<b>名义工资与实际工资</b>：前者是货币数量，后者是这些货币能买到的生活资料。名义工资上涨而实际工资下降，是通胀年代最常见的戏法——这也正是第 3 讲纸币规律的用武之地。</p>
+  <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b25">这条方法论提示放到今天依然锋利：跨国比较工资水平时，汇率数字是最不可靠的起点；"月入过万"在不同城市、不同工时强度下，是完全不同的处境。</p>
+  <div class="hook" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b26">这套十九世纪的工资分析，在今天的骑手 App 里经历了什么？——<b>计件制的数字复活。</b></div>
+</section>
+
+<!-- 卡片 5 百年之后 -->
+<section class="card" id="card-5">
+  <div class="kicker">第 五 步 · 百 年 之 后</div>
+  <h1 data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b27">计件制的数字复活</h1>
+  <div class="subtitle">从缝纫女工到外卖骑手</div>
+  <div class="archive">
+    <p class="dateline" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b28">19 世纪 · 马克思笔下</p>
+    <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b29">计件工资对应缝纫女工与手工织工——"最适合资本主义生产方式的工资形式"。</p>
+    <p class="dateline" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b30">20 世纪 · 制度化博弈</p>
+    <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b31">最低工资立法、工资集体协商成为全球通例——印证工资不是天经地义的市价，而是阶级力量对比的结果。</p>
+    <p class="dateline" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b32">2010s 至今 · 平台经济</p>
+    <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b33">"每单五元""每公里两元"：平台把计件制做到秒级计时、动态定价的精度；自我监督、按件克扣、制造竞争——马克思列举的计件制优点在算法系统里全部自动实现。</p>
+    <p class="dateline" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b34">近年 · 薪酬透明化运动</p>
+    <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b35">一些国家立法要求企业公开薪酬带——在制度层面拆工资形式的台。</p>
+    <div class="end"></div>
+  </div>
+  <div class="versus">
+    <div class="col" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b36">
+      <div class="cap">应验的一面</div>
+      <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b37">计件制以算法形式复活；工资的博弈属性被制度化承认；薪酬透明化像在拆工资形式的台。"多劳多得"正是计件制掩盖功能的当代版本——定价权始终握在平台手中。</p>
+    </div>
+    <div class="col right" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b38">
+      <div class="cap">受挑战的一面</div>
+      <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b39">员工持股与股权激励让部分雇员也成了股东，"雇佣—剥削"的二分似乎模糊了。辩护者提醒：股权收入在普通员工总收入中占比通常微不足道，决定其处境的仍是那份工资——形式创新尚未改变结构本身。</p>
+    </div>
+  </div>
+  <div class="hook" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b40">剩余价值生产出来、伪装完毕，故事还差最后一环——<b>资本家把到手的剩余价值怎么办？</b>下一讲，上卷的最高潮：资本的积累。</div>
+</section>
+
+<!-- 卡片 6 小结 -->
+<section class="card" id="card-6">
+  <div class="kicker">小 结</div>
+  <h1 data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b41">回顾 · 研讨 · 作业</h1>
+  <div class="subtitle">第 7 讲 · 工资——剥削关系如何被"看不见"</div>
+  <div class="recap">
+    <span class="tag">本 讲 回 顾</span>
+    <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b42">工资不是劳动的价格，而是<b>劳动力价值的转化形式</b>——"劳动的价值"是虚幻的用语。工资形式消灭了必要劳动与剩余劳动的界线，让全部劳动表现为有偿劳动——剥削依靠形式本身隐形，而非依靠欺骗。计时制配合延长工作日，计件制配合提高强度；工资不是市价而是博弈。今天，计件制在算法中复活，薪酬透明化在拆它的台。</p>
+  </div>
+  <div class="seminar" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b43">
+    <span class="tag">课堂研讨与课后作业</span>
+    <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b44">研讨：① "按劳分配"的直觉哪里出了问题？用徭役、奴隶制、雇佣劳动的三方对照回答。② 外卖骑手的"每单五元"与十九世纪计件工资有何异同？③ 辩论：员工持股是否模糊了雇佣关系？双方各引本讲一处原文。</p>
+    <p data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b45">作业：精读第 19 章；用"劳动力价值 vs 劳动价格"的辨析改写一条你见过的招聘话术（二百字），指出哪个词完成了掩盖；读书笔记第 7 页。</p>
+  </div>
+  <div class="hook" data-anchor="3fab31ac-e5cc-4266-9d75-8cb917dccc49:b46">下讲预告：资本的积累——产业后备军、"在一极是财富的积累，在另一极是贫困的积累"，以及那个著名的预言：<b>"剥夺者就要被剥夺了。"</b></div>
+</section>
+
+    </div>
+    
+    
+  </main>
+</div>
+
+
+
+</body></html>

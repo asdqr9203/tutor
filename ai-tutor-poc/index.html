@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 助教 · 学习页 POC（MVP-I1 概念验证）</title>
+<style>
+  :root{
+    --pine:#1f3d33; --pine-deep:#152b23; --parchment:#f2ead6; --card:#faf5e7;
+    --ink:#24211b; --ink-soft:#57503f; --ink-faint:#8a7f66;
+    --gold:#a8842c; --gold-bright:#c9a94f; --oxblood:#6e2b25; --line:#d8cba6;
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    --mono:Consolas,"SFMono-Regular",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--serif);color:var(--ink);background:var(--parchment);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  /* ── 顶栏 ── */
+  header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--pine);color:#e8dfc6;flex-shrink:0}
+  header .logo{font-size:15px;letter-spacing:.14em;color:var(--gold-bright);font-weight:700}
+  header .sub{font-size:11px;color:#b3a67f;letter-spacing:.2em}
+  header .spacer{flex:1}
+  .btn{font-family:var(--serif);font-size:13px;letter-spacing:.08em;border:1px solid rgba(201,169,79,.6);background:transparent;color:#e8dfc6;padding:7px 14px;cursor:pointer;transition:all .2s}
+  .btn:hover{background:rgba(201,169,79,.2)}
+  .btn.gold{background:var(--gold);color:#1c1a12;border-color:var(--gold)}
+  .btn.gold:hover{background:var(--gold-bright)}
+  #status{font-size:12px;color:#cfc4a4}
+  /* ── 主体三栏 ── */
+  .layout{display:flex;flex:1;min-height:0}
+  /* 左：教材导航 */
+  nav.side{width:250px;flex-shrink:0;background:linear-gradient(180deg,var(--pine),var(--pine-deep));color:#e8dfc6;display:flex;flex-direction:column;padding:18px 14px;overflow-y:auto}
+  nav.side h3{font-size:11px;letter-spacing:.3em;color:var(--gold-bright);margin-bottom:10px;font-weight:700}
+  nav.side .lecture{padding:9px 10px;border-radius:4px;cursor:pointer;font-size:13.5px;color:#cfc4a4;border:1px solid transparent;margin-bottom:4px;transition:all .2s}
+  nav.side .lecture:hover{background:rgba(201,169,79,.12)}
+  nav.side .lecture.active{background:var(--gold);color:#1c1a12;font-weight:700}
+  nav.side .lecture .no{font-family:var(--mono);font-size:11px;color:var(--gold-bright);margin-right:8px}
+  nav.side .lecture.active .no{color:#4d3d10}
+  nav.side .traces{margin-top:18px;border-top:1px dashed rgba(201,169,79,.4);padding-top:12px}
+  nav.side .trace-item{font-size:12px;color:#b3a67f;padding:5px 4px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  nav.side .trace-item:hover{color:var(--gold-bright)}
+  nav.side .empty{font-size:12px;color:#9a8f6f;font-style:italic;padding:6px 4px}
+  /* 中：阅读区（iframe 保真渲染） */
+  main.reader{flex:1;background:#fff;position:relative;min-width:0;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  main.reader iframe{width:100%;height:100%;border:0}
+  main.reader .hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(31,61,51,.92);color:#e8dfc6;font-size:12px;padding:6px 14px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:5}
+  main.reader .hint.show{opacity:1}
+  /* 右：AI 助教面板（占位） */
+  aside.ai{width:310px;flex-shrink:0;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto}
+  aside.ai .tabs{display:flex;border-bottom:1px solid var(--line);flex-shrink:0}
+  aside.ai .tab{flex:1;padding:10px 0;text-align:center;font-size:14px;letter-spacing:.1em;cursor:pointer;color:var(--ink-faint);border-bottom:2px solid transparent}
+  aside.ai .tab.active{color:var(--pine);border-bottom-color:var(--gold);font-weight:700}
+  aside.ai .ctxbar{padding:10px 14px;background:rgba(168,132,44,.1);font-size:12.5px;color:var(--ink-soft);border-bottom:1px solid var(--line);line-height:1.7}
+  aside.ai .ctxbar b{color:var(--oxblood)}
+  aside.ai .chat{padding:14px;font-size:13px;color:var(--ink-faint);line-height:1.9;flex:1}
+  aside.ai .ctxpreview{margin:14px;padding:12px;background:#1c1a12;color:#c9c2ab;font-family:var(--mono);font-size:11px;line-height:1.7;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow-y:auto;border-radius:4px;display:none}
+  aside.ai .ctxpreview.show{display:block}
+  aside.ai .label{font-size:10.5px;letter-spacing:.25em;color:var(--gold);font-weight:700;margin:6px 14px 0}
+  /* 底部：掌握度占位 */
+  footer.bar{flex-shrink:0;display:flex;align-items:center;gap:14px;padding:8px 20px;background:#efe7d0;border-top:1px solid var(--line);font-size:12px;color:var(--ink-soft)}
+  footer.bar .dots{letter-spacing:2px;color:var(--gold);font-size:14px}
+  /* 浮动操作条 */
+  .floatbar{position:fixed;display:none;gap:6px;background:var(--pine);border:1px solid rgba(201,169,79,.6);border-radius:6px;padding:6px;z-index:999;box-shadow:0 8px 24px -8px rgba(0,0,0,.4)}
+  .floatbar.show{display:flex}
+  .floatbar button{font-family:var(--serif);font-size:12.5px;border:0;background:rgba(201,169,79,.15);color:#e8dfc6;padding:6px 12px;cursor:pointer;border-radius:3px;letter-spacing:.05em}
+  .floatbar button:hover{background:var(--gold);color:#1c1a12}
+  /* 划线高亮 */
+  .hl-ask{background:rgba(168,132,44,.28);outline:1px solid rgba(168,132,44,.5)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AI 助教 · 学习页 POC</div>
+  <div class="sub">MVP-I1 概念验证 · 教材渲染 / 锚点 / 划线</div>
+  <div class="spacer"></div>
+  <span id="status">未加载教材</span>
+  <label class="btn" style="display:inline-block">上传教材<input type="file" id="fileInput" accept=".html,.htm" style="display:none"></label>
+  <button class="btn gold" id="loadSample">加载内置样例《资本论》</button>
+</header>
+
+<div class="layout">
+  <nav class="side">
+    <h3>课程地图</h3>
+    <div id="lectureList"><div class="empty">（未加载教材）</div></div>
+    <div class="traces">
+      <h3>学习痕迹</h3>
+      <div id="traceList"><div class="empty">划线/提问记录将显示在这里</div></div>
+    </div>
+  </nav>
+
+  <main class="reader">
+    <div class="hint" id="hint">锚点注入完成 ✓（块级 id 已生成）</div>
+    <iframe id="readerFrame" title="教材阅读区"></iframe>
+  </main>
+
+  <aside class="ai">
+    <div class="tabs">
+      <div class="tab active" data-mode="text">文字 AI</div>
+      <div class="tab" data-mode="voice">语音 AI</div>
+    </div>
+    <div class="ctxbar" id="ctxbar">🔖 上下文状态条：<b>尚未锚定</b><br>选中教材文字后，这里会显示 AI "正在看哪里"</div>
+    <div class="chat" id="chatBox">POC 阶段说明：<br>① 划线选中文字 → 浮动条【问 AI】<br>② 查看"注入上下文包"预览——这就是未来发给 AI 引擎的锚点上下文（L1+L2 注入预算）<br>③ AI 流式回答/回链高亮属 MVP-I2，本 POC 不实现</div>
+    <div class="label">注入上下文包预览（L1+L2）</div>
+    <div class="ctxpreview" id="ctxPreview"></div>
+  </aside>
+</div>
+
+<footer class="bar">
+  <span>本讲掌握度（占位）：</span><span class="dots">●○○○○</span>
+  <span id="anchorStat" style="margin-left:auto">锚点数：0</span>
+</footer>
+
+<div class="floatbar" id="floatbar">
+  <button data-act="ask">问 AI</button>
+  <button data-act="mark">标记不懂</button>
+  <button data-act="hl">高亮重点</button>
+</div>
+
+<script>
+/* ═══════════ POC 状态 ═══════════ */
+let textbook = null;      // {title, lectures:[{no,title,file}]}
+let currentLecture = null; // {no,title,file,anchorCount}
+const traces = [];        // {type, text, anchor, at}
+
+/* ═══════════ 1. 教材导入：解析 index.html 的讲次链接 ═══════════ */
+function parseIndexHTML(html){
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const links = [...doc.querySelectorAll('a.lecture')];
+  return links.map(a => ({
+    no: (a.querySelector('.num')?.textContent || '').trim(),
+    title: (a.querySelector('h2')?.textContent || '').trim(),
+    file: a.getAttribute('href'),
+  }));
+}
+
+async function loadSample(){
+  const res = await fetch('samples/index.html');
+  const html = await res.text();
+  const lectures = parseIndexHTML(html);
+  textbook = { title: '《资本论》精读 · 上卷', lectures };
+  renderLectureList();
+  if (lectures.length) loadLecture(0);
+  setStatus(`已加载样例：${lectures.length} 讲`);
+}
+
+/* ═══════════ 2. 学习页导航 ═══════════ */
+function renderLectureList(){
+  const el = document.getElementById('lectureList');
+  el.innerHTML = '';
+  textbook.lectures.forEach((l, i) => {
+    const d = document.createElement('div');
+    d.className = 'lecture' + (i === currentIndex() ? ' active' : '');
+    d.innerHTML = `<span class="no">${l.no || (i+1)}</span>${l.title || l.file}`;
+    d.onclick = () => loadLecture(i);
+    el.appendChild(d);
+  });
+}
+function currentIndex(){ return textbook.lectures.findIndex(l => l === currentLecture); }
+
+async function loadLecture(i){
+  const l = textbook.lectures[i];
+  currentLecture = l;
+  renderLectureList();
+  const url = 'samples/' + encodeURIComponent(l.file);
+  const frame = document.getElementById('readerFrame');
+  frame.onload = () => { injectAnchors(); };
+  frame.src = url;
+  setStatus(`第 ${l.no || i+1} 讲 · ${l.title || l.file}`);
+  // 上下文状态条更新
+  document.getElementById('ctxbar').innerHTML =
+    `🔖 上下文状态条：<b>第${l.no || i+1}讲 · ${l.title || ''}</b><br>选中教材文字后，这里会显示 AI "正在看哪里"`;
+}
+
+/* ═══════════ 3. 锚点注入（核心验证点） ═══════════ */
+function injectAnchors(){
+  const frame = document.getElementById('readerFrame');
+  const d = frame.contentDocument;
+  if (!d) return;
+  const bookNo = textbook ? textbook.title : 'book';
+  let n = 0;
+  // 给内容块注入稳定 id（排除卡片自身的 toc 导航区）
+  const blocks = d.querySelectorAll('h1, h2, .quote, p, li, .formula, .seminar, table, .archive p, .versus .col');
+  blocks.forEach(el => {
+    if (el.closest('.toc') || el.closest('ol, ul')) return; // 跳过左侧目录
+    if (!el.textContent.trim()) return;
+    el.setAttribute('data-anchor', `${bookNo}/lecture-${currentLecture.no || ''}/block-${n}`);
+    n++;
+  });
+  currentLecture.anchorCount = n;
+  document.getElementById('anchorStat').textContent = `锚点数：${n}`;
+  // 提示动画
+  const hint = document.getElementById('hint');
+  hint.classList.add('show');
+  setTimeout(() => hint.classList.remove('show'), 1600);
+  // 在 iframe 内监听文字选择 → 划线
+  d.addEventListener('mouseup', onSelectInFrame);
+  d.addEventListener('keyup', onSelectInFrame);
+  // 跨 iframe 边界的高亮样式
+  injectHighlightStyle(d);
+}
+
+function injectHighlightStyle(d){
+  const st = d.createElement('style');
+  st.textContent = '.poc-hl{background:rgba(168,132,44,.3);cursor:pointer}';
+  d.head.appendChild(st);
+}
+
+/* ═══════════ 4. 划线 → 浮动操作条 ═══════════ */
+let lastSelection = null;
+function onSelectInFrame(e){
+  const frame = document.getElementById('readerFrame');
+  const win = frame.contentWindow;
+  const sel = win.getSelection();
+  const text = sel.toString().trim();
+  const floatbar = document.getElementById('floatbar');
+  if (text.length > 1 && text.length < 500){
+    const anchorNode = sel.anchorNode;
+    const blockEl = anchorNode && anchorNode.parentElement
+      ? anchorNode.parentElement.closest('[data-anchor]') : null;
+    lastSelection = {
+      text,
+      anchor: blockEl ? blockEl.getAttribute('data-anchor') : null,
+      blockText: blockEl ? blockEl.textContent.trim().slice(0, 80) : null,
+    };
+    // 浮动条定位：iframe 内坐标 + iframe 偏移
+    const rect = frame.getBoundingClientRect();
+    floatbar.style.left = (rect.left + e.clientX - rect.left) + 'px';
+    floatbar.style.top = (rect.top + e.clientY - rect.top - 46) + 'px';
+    floatbar.classList.add('show');
+  } else {
+    floatbar.classList.remove('show');
+  }
+}
+
+document.getElementById('floatbar').addEventListener('click', e => {
+  const act = e.target.dataset.act;
+  if (!act || !lastSelection) return;
+  const s = lastSelection;
+  if (act === 'ask') showContextPreview(s);
+  else if (act === 'mark' || act === 'hl') {
+    traces.unshift({ type: act === 'mark' ? '标记不懂' : '高亮重点', text: s.text.slice(0, 24), anchor: s.anchor, at: new Date().toLocaleTimeString() });
+    renderTraces();
+    // 高亮 iframe 内选中
+    const frame = document.getElementById('readerFrame');
+    const sel = frame.contentWindow.getSelection();
+    if (sel.rangeCount && act === 'hl'){
+      const range = sel.getRangeAt(0);
+      const span = frame.contentDocument.createElement('span');
+      span.className = 'poc-hl';
+      span.textContent = s.text;
+      range.surroundContents(span);
+    }
+  }
+  document.getElementById('floatbar').classList.remove('show');
+});
+
+/* ═══════════ 5. 注入上下文包组装（L1+L2，05-textbook-format §2.3） ═══════════ */
+function showContextPreview(s){
+  const pack = {
+    meta: { L: "L1+L2 注入预算（≤5K tokens）" },
+    L1_book: { title: textbook.title, lectures: textbook.lectures.length },
+    L1_concepts: "(POC 占位：概念表将在此注入，来自 concepts.yaml)",
+    L2_anchor: {
+      anchorId: s.anchor,
+      selectedText: s.text,
+      blockText: s.blockText,
+      lecture: currentLecture ? `第${currentLecture.no}讲 ${currentLecture.title}` : null,
+    },
+    message: "【学生提问】……（用户在输入框中的消息）",
+  };
+  const pre = document.getElementById('ctxPreview');
+  pre.textContent = JSON.stringify(pack, null, 2);
+  pre.classList.add('show');
+  const bar = document.getElementById('ctxbar');
+  bar.innerHTML = `🔖 AI 正在看：<b>${pack.L2_anchor.lecture}</b><br>锚点：<b>${s.anchor || '未知'}</b><br>选中：「${s.text.slice(0, 30)}${s.text.length>30?'…':''}」`;
+  // 记录痕迹
+  traces.unshift({ type: '提问', text: s.text.slice(0, 24), anchor: s.anchor, at: new Date().toLocaleTimeString() });
+  renderTraces();
+}
+
+function renderTraces(){
+  const el = document.getElementById('traceList');
+  if (!traces.length){ el.innerHTML = '<div class="empty">划线/提问记录将显示在这里</div>'; return; }
+  el.innerHTML = '';
+  traces.slice(0, 20).forEach(t => {
+    const d = document.createElement('div');
+    d.className = 'trace-item';
+    d.textContent = `${t.at} [${t.type}] ${t.text}`;
+    el.appendChild(d);
+  });
+}
+
+/* ═══════════ 6. 上传（单文件 HTML） ═══════════ */
+document.getElementById('fileInput').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const html = await file.text();
+  // 尝试按 index（含 a.lecture 链接）解析，否则作为单讲卡片直接渲染
+  const lectures = parseIndexHTML(html);
+  if (lectures.length){
+    textbook = { title: file.name.replace(/\.html?$/,''), lectures };
+    renderLectureList();
+    setStatus(`上传成功：识别到 ${lectures.length} 讲（链接指向的文件需在 samples/ 下）`);
+  } else {
+    textbook = { title: file.name.replace(/\.html?$/,''), lectures: [{ no: 1, title: file.name, file: '__upload__' }] };
+    renderLectureList();
+    const frame = document.getElementById('readerFrame');
+    frame.srcdoc = html;
+    frame.onload = injectAnchors;
+    currentLecture = textbook.lectures[0];
+    setStatus(`上传成功：${file.name}（单讲，锚点注入后划线可用）`);
+  }
+});
+
+function setStatus(t){ document.getElementById('status').textContent = t; }
+
+/* ═══════════ 7. 语音 tab（占位） ═══════════ */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const chat = document.getElementById('chatBox');
+    chat.innerHTML = tab.dataset.mode === 'voice'
+      ? '语音 AI（MVP-I3 实现）<br>POC 占位：语音球 / ASR / TTS 链路将在 I3 迭代打通。<br>设计要点：语音轮次与文字会话共享锚点与上下文。'
+      : 'POC 阶段说明：<br>① 划线选中文字 → 浮动条【问 AI】<br>② 查看"注入上下文包"预览——这就是未来发给 AI 引擎的锚点上下文（L1+L2 注入预算）<br>③ AI 流式回答/回链高亮属 MVP-I2，本 POC 不实现';
+  };
+});
+
+/* 启动 */
+loadSample();
+</script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 4 讲 · 货币转化为资本 — 《资本论》精读教学卡片</title>
+<style>
+  :root {
+    --pine: #1f3d33; --pine-deep: #152b23; --parchment: #f2ead6;
+    --ink: #24211b; --ink-soft: #57503f; --ink-faint: #8a7f66;
+    --gold: #a8842c; --gold-bright: #c9a94f; --oxblood: #6e2b25;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --mono: "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: var(--serif); color: var(--ink); overflow: hidden; background: var(--parchment); }
+  .layout { display: flex; height: 100vh; }
+  .toc {
+    width: 300px; flex-shrink: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 18px),
+      linear-gradient(180deg, var(--pine), var(--pine-deep));
+    border-right: 3px solid var(--gold);
+    display: flex; flex-direction: column; padding: 30px 24px; color: #e8dfc6;
+  }
+  .toc .series { font-size: 11px; letter-spacing: .35em; color: var(--gold-bright); }
+  .toc .book { font-size: 15px; letter-spacing: .2em; color: #d8cba0; margin-top: 6px; }
+  .toc .lecture {
+    font-size: 24px; font-weight: 700; margin-top: 14px; line-height: 1.45; color: #f4ecd6;
+    border-top: 1px solid rgba(201,169,79,.5); border-bottom: 1px solid rgba(201,169,79,.5); padding: 14px 0;
+  }
+  .toc .lecture small { display: block; font-size: 12px; color: #b3a67f; font-weight: 400; margin-top: 6px; letter-spacing: .12em; }
+  .toc ol { list-style: none; margin-top: 20px; flex: 1; overflow-y: auto; }
+  .toc li { display: flex; align-items: baseline; gap: 10px; padding: 9px 10px; cursor: pointer; border-radius: 4px; font-size: 13.5px; color: #cfc4a4; transition: background .2s, color .2s; }
+  .toc li .no { font-family: var(--mono); font-size: 11px; color: var(--gold-bright); min-width: 26px; }
+  .toc li:hover { background: rgba(201,169,79,.12); }
+  .toc li.active { background: var(--gold); color: #1c1a12; font-weight: 700; }
+  .toc li.active .no { color: #4d3d10; }
+  .toc .foot { font-size: 11px; color: #9a8f6f; margin-top: 14px; line-height: 1.8; border-top: 1px dashed rgba(201,169,79,.4); padding-top: 10px; }
+  .stage { flex: 1; display: flex; flex-direction: column; position: relative; }
+  .progress { height: 3px; background: rgba(36,33,27,.07); }
+  .progress .bar { height: 100%; width: 0; background: var(--gold); transition: width .5s cubic-bezier(.4,0,.2,1); }
+  .viewport { flex: 1; overflow-y: auto; padding: 40px 48px 24px; scroll-behavior: smooth; }
+  .card { display: none; max-width: 760px; margin: 0 auto; }
+  .card.show { display: block; animation: rise .4s cubic-bezier(.22,1,.36,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 11.5px; letter-spacing: .35em; color: var(--gold); font-weight: 700; }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: rgba(168,132,44,.35); }
+  .card h1 { font-size: 29px; margin: 14px 0 8px; letter-spacing: .02em; line-height: 1.4; }
+  .card .subtitle { color: var(--ink-faint); font-size: 13px; margin-bottom: 30px; letter-spacing: .06em; border-bottom: 1px solid #d8cba6; padding-bottom: 18px; }
+  .card h2 { font-size: 18.5px; margin: 36px 0 14px; padding-left: 12px; line-height: 1.5; border-left: 3px solid var(--gold); }
+  .card p { font-size: 16.5px; line-height: 2.25; margin: 16px 0; text-align: justify; }
+  .card p b { color: var(--pine-deep); }
+  .card ol { margin: 12px 0 16px 26px; }
+  .card li { font-size: 16px; line-height: 2.15; margin: 8px 0; text-align: justify; }
+  .card li b { color: var(--pine-deep); }
+  .quote { margin: 22px 0 22px 4px; padding: 2px 0 2px 24px; border-left: 2px solid var(--gold); }
+  .quote p { font-size: 17px; line-height: 2.3; color: #38331f; margin: 6px 0; text-indent: 0; }
+  .quote p b { color: var(--pine-deep); }
+  .quote .src { font-size: 12px; color: var(--ink-faint); text-align: right; letter-spacing: .08em; margin-top: 6px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .3em; color: var(--oxblood); margin: 30px 0 4px; }
+  .archive { margin: 24px 0; border-top: 2px solid var(--ink); }
+  .archive .dateline { font-family: var(--mono); font-size: 12.5px; color: var(--oxblood); margin: 16px 0 0; font-weight: 700; letter-spacing: .05em; }
+  .archive p { font-size: 15.5px; line-height: 2.1; margin: 4px 0 0; }
+  .archive .end { border-bottom: 1px solid var(--ink); margin-top: 18px; }
+  .versus { display: flex; gap: 28px; margin: 24px 0; padding: 20px 0; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; }
+  .versus .col { flex: 1; }
+  .versus .cap { font-size: 15px; font-weight: 700; color: var(--pine-deep); margin-bottom: 8px; }
+  .versus .col.right .cap { color: var(--oxblood); }
+  .versus p { font-size: 15px; line-height: 2.1; margin: 6px 0; }
+  .seminar { margin-top: 28px; padding: 18px 22px; border: 1px dashed rgba(31,61,51,.45); }
+  .seminar .tag { color: var(--pine); font-weight: 700; letter-spacing: .25em; font-size: 12.5px; }
+  .seminar p { font-size: 15.5px; line-height: 2.15; margin: 8px 0; }
+  .recap { margin-top: 36px; padding-top: 18px; border-top: 2.5px solid var(--pine); }
+  .recap .tag { color: var(--gold); letter-spacing: .3em; font-size: 12px; font-weight: 700; }
+  .recap p { font-size: 16px; line-height: 2.25; margin-top: 10px; }
+  .recap p b { color: var(--pine-deep); }
+  .timeline { margin: 18px 0; }
+  .timeline .row { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px dotted #c9bd9b; font-size: 14.5px; line-height: 1.9; }
+  .timeline .yr { font-family: var(--mono); font-weight: 700; color: var(--oxblood); min-width: 92px; flex-shrink: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th { background: none; color: var(--pine-deep); padding: 8px 12px; text-align: left; font-weight: 700; letter-spacing: .05em; border-bottom: 2px solid var(--pine); }
+  td { padding: 10px 12px; border-bottom: 1px solid #ddd2b4; vertical-align: top; line-height: 1.85; }
+  .hook { margin-top: 32px; font-size: 15.5px; color: var(--ink-soft); border-top: 1px solid #d8cba6; padding-top: 16px; line-height: 2; }
+  .hook b { color: var(--oxblood); }
+  .navbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 48px 20px; border-top: 1px solid #d8cba6; }
+  .navbtn { font-family: var(--serif); font-size: 15px; letter-spacing: .12em; background: none; border: 1.5px solid var(--pine); color: var(--pine); padding: 10px 26px; cursor: pointer; transition: all .25s; }
+  .navbtn:hover:not(:disabled) { background: var(--pine); color: #f2ead6; }
+  .navbtn:disabled { opacity: .3; cursor: default; }
+  .navbtn.next { background: var(--pine); border-color: var(--pine-deep); color: #f2ead6; }
+  .navbtn.next:hover:not(:disabled) { background: var(--pine-deep); }
+  .dots { display: flex; gap: 10px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(36,33,27,.16); cursor: pointer; transition: all .3s; }
+  .dot.on { background: var(--gold); transform: scale(1.4); }
+  .hint-keys { font-size: 11px; color: var(--ink-faint); letter-spacing: .1em; text-align: center; }
+  .toc .home {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 16px 0 2px; padding: 9px 12px; border-radius: 4px;
+    border: 1px dashed rgba(201,169,79,.55); color: #d8cba0; text-decoration: none;
+    font-size: 12.5px; letter-spacing: .12em; transition: all .2s;
+  }
+  .toc .home:hover { background: rgba(201,169,79,.15); color: #f4ecd6; }
+  .teach { margin-top: 28px; padding: 12px 16px; border: 1px dashed #c9bd9b; font-size: 12.5px; color: var(--ink-faint); line-height: 1.95; }
+  .teach .t { color: var(--gold); font-weight: 700; letter-spacing: .18em; margin-right: 6px; }
+  .formula { margin: 22px 0; text-align: center; font-size: 17.5px; padding: 16px 10px; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; letter-spacing: .03em; }
+  .formula b { color: var(--oxblood); }
+  .formula .cap { display: block; font-size: 12px; color: var(--ink-faint); margin-top: 8px; letter-spacing: .1em; }
+  @media (max-width: 900px) {
+    .toc { display: none; } .viewport { padding: 24px 18px; }
+    .versus { flex-direction: column; gap: 14px; } .navbar { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc">
+    <div class="series">KAPITAL · LECTURE 04</div>
+    <div class="book">《资本论》精读 · 上卷</div>
+    <div class="lecture">第 4 讲 · 货币转化为资本<small>自由得一无所有 · 教学卡片</small></div>
+    <ol id="tocList">
+      <li data-i="0" class="active"><span class="no">导学</span>注册即个体户</li>
+      <li data-i="1"><span class="no">一</span>为买而卖与为卖而买</li>
+      <li data-i="2"><span class="no">二</span>总公式的矛盾</li>
+      <li data-i="3"><span class="no">三</span>劳动力成为商品</li>
+      <li data-i="4"><span class="no">四</span>劳动力的价值与使用价值</li>
+      <li data-i="5"><span class="no">五</span>百年之后：雇佣劳动的胜利</li>
+      <li data-i="6"><span class="no">小结</span>回顾 · 研讨 · 作业</li>
+    </ol>
+    <div class="foot">原典精读卡片 · 共 7 张<br>建议使用 ← → 方向键翻页<br>读本：人民出版社 2004 年版第一卷</div>
+  </nav>
+  <main class="stage">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="viewport" id="viewport">
+
+<!-- 卡片 0 导学 -->
+<section class="card show" id="card-0">
+  <div class="kicker">导 学</div>
+  <h1>注册即"个体户"</h1>
+  <div class="subtitle">第 4 讲 · 货币转化为资本——"自由得一无所有" ｜ 原著第 4—6 章 ｜ 建议学时 2.5 小时</div>
+  <p>上一讲结束时，货币还只是交换的媒介；这一讲，它要开始变身。两个问题是全讲的骨架：<b>劳动力怎么变成了可以买卖的商品？购买劳动力的那笔货币，又是怎么摇身一变成为"资本"的？</b></p>
+  <h2>本讲地图</h2>
+  <table>
+    <tr><th style="width:60px">卡片</th><th>论证步骤</th><th style="width:110px">掌握要求</th></tr>
+    <tr><td>一</td><td>两个流通公式：W—G—W 与 G—W—G′</td><td>精读</td></tr>
+    <tr><td>二</td><td>总公式的矛盾：等价交换 vs 价值增殖</td><td>精读</td></tr>
+    <tr><td>三</td><td>劳动力成为商品的两个条件</td><td>精读</td></tr>
+    <tr><td>四</td><td>劳动力的价值与使用价值：矛盾的解决</td><td>精读</td></tr>
+    <tr><td>五</td><td>百年之后：雇佣劳动的全球胜利与"人力资本"挑战</td><td>理解</td></tr>
+  </table>
+  <p>先看一个发生在你身边的变化。一个外卖骑手注册平台时，签署的可能不是劳动合同，而是"合作协议"——在法律文本上，他不是雇员，而是"个体工商户"，是平台的"合作伙伴"。他"自由"地决定上线时间，"自由"地接单，没有底薪，没有社保，收入按单结算。这个文本魔术值得玩味：他明明在为别人的平台工作，法律身份却是"自己的老板"。而他出售的东西，和一百七十年前曼彻斯特的纺纱工人出售的是同一个——<b>自己的劳动力</b>。</p>
+</section>
+
+<!-- 卡片 1 两个公式 -->
+<section class="card" id="card-1">
+  <div class="kicker">第 一 步 · 两 个 公 式</div>
+  <h1>为买而卖与为卖而买</h1>
+  <div class="subtitle">第 4 章 · 流通的两种形式</div>
+  <p>马克思先摆出两个公式。一个是简单商品流通：W—G—W，商品—货币—商品，卖出麻布买进上衣。它是"为买而卖"——货币只是桥梁，运动的终点是某种使用价值落进手里。另一个是资本的流通：G—W—G，货币—商品—货币，买进商品再卖出。它是"为卖而买"——货币是起点也是终点。</p>
+  <p>第二个公式初看荒谬：用一百元买货再卖成一百元，等于货币换货币，毫无意义。所以完整的公式必须是 G—W—G′，其中 G′ = G + ΔG——<b>终点要比起点多</b>。马克思把这个多出来的部分命名为<b>剩余价值</b>。而投入这种运动、并能带回增殖额的货币，就不再是单纯的货币——它成了<b>资本</b>。</p>
+  <p>这一对比给出一个极重要的辨析：<b>货币与资本的区别不在物的形态，而在运动的形式</b>。同一笔钞票，在 W—G—W 中是流通手段，在 G—W—G′ 中是资本。资本不是"很多钱"，而是"处在增殖运动中的价值"。</p>
+  <div class="hook">但麻烦立刻来了——等价交换的市场上，<b>怎么可能长出增殖？</b></div>
+</section>
+
+<!-- 卡片 2 总公式矛盾 -->
+<section class="card" id="card-2">
+  <div class="kicker">第 二 步 · 矛 盾</div>
+  <h1>总公式的矛盾</h1>
+  <div class="subtitle">第 4 章 · 全书的第一个理论关口</div>
+  <p>G—W—G′ 要能运转，ΔG 必须有出处；而商品交换遵循等价原则——市场上你买我卖，价值不多不少。等价交换怎么可能生出增殖？</p>
+  <p>马克思把各种逃路一一堵死。说贱买贵卖？可每个卖者同时是买者，你占的便宜正是别人的损失，总价值不变。说有人只买不卖？那消费者的钱从哪来，追问下去还是要回到生产者身上。说流通本身创造价值？可交换改变的只是价值的分配，不是价值的总量。结论冷酷而清晰：<b>剩余价值不能从流通中产生</b>。但它同样不能离开流通——没有交换，就没有 ΔG 可言。于是：</p>
+  <div class="quote">
+    <p>资本不能从流通中产生，又不能不从流通中产生。它必须<b>既在流通中又不在流通中产生</b>。</p>
+    <div class="src">第 4 章第 3 节</div>
+  </div>
+  <p>矛盾必须在"等价交换"的条件下解决——这是马克思给自己立的规矩，也是他比一切"利润来自低买高卖"的通俗解释高明的地方。解决的方向已经隐含在表述里：到流通领域去找一种<b>特殊的商品</b>，它的使用价值本身具有创造价值的属性。这种商品存在吗？</p>
+  <div class="hook">存在。它叫<b>劳动力</b>——但它成为商品，需要两个苛刻的历史条件。</div>
+</section>
+
+<!-- 卡片 3 劳动力成为商品 -->
+<section class="card" id="card-3">
+  <div class="kicker">第 三 步 · 关 键 商 品</div>
+  <h1>劳动力成为商品</h1>
+  <div class="subtitle">第 4 章第 3 节 · "自由的双重意义"</div>
+  <p>劳动力——人的劳动能力，存在于活的身体中的脑力和体力的总和——成为商品，在历史上是极晚近、条件苛刻的事件。马克思给出两个条件，缺一不可。第一，工人必须是法律上的自由人，能把劳动力当作自己的商品支配——他不能像奴隶那样连同人身一起被卖掉，只能一次一次地出让劳动力。第二，他必须"自由"到一无所有——不占有生产资料，除了出卖劳动力别无活路。</p>
+  <div class="quote">
+    <p>一方面，工人是自由人，能够把自己的劳动力当作自己的商品来支配，另一方面，他没有别的商品可以出卖，<b>自由得一无所有</b>，没有任何实现自己的劳动力所必需的东西。</p>
+    <div class="src">第 4 章第 3 节</div>
+  </div>
+  <p>这就是著名的"自由的双重意义"。法律面前的平等与自由是真实的——雇佣关系确实是两个自由商品所有者之间的契约；但这种自由同时是强制——<b>不出卖劳动力就饿死</b>。马克思在本章结尾留下一段文学性场景，值得全文精读：</p>
+  <div class="quote">
+    <p>劳动力的买和卖是在流通领域或商品交换领域的界限以内进行的，这个领域确实是天赋人权的真正伊甸园。那里占统治地位的只是自由、平等、所有权和边沁。……一离开这个简单流通领域，我们的剧中人的面貌已经起了某些变化。原来的货币占有者作为资本家，昂首前行；劳动力占有者作为他的工人，尾随于后。一个笑容满面，雄心勃勃；一个战战兢兢，畏缩不前，像在市场上出卖了自己的皮一样，只有一个前途——让人家来鞣。</p>
+    <div class="src">第 4 章第 3 节</div>
+  </div>
+  <p>市场上一片平等，工厂里另有一套秩序——这个结构上的落差，是理解后面三讲（剩余价值、工作日、工资）的总钥匙。</p>
+  <div class="hook">劳动力是商品——那么按第 2 讲的二因素解剖它：<b>它的价值是多少？它的使用价值又是什么？</b>答案将解开总公式的矛盾。</div>
+</section>
+
+<!-- 卡片 4 劳动力的价值与使用价值 -->
+<section class="card" id="card-4">
+  <div class="kicker">第 四 步 · 矛 盾 的 解 决</div>
+  <h1>劳动力的价值与使用价值</h1>
+  <div class="subtitle">第 6 章 · 等价交换下的增殖</div>
+  <p>劳动力的价值如何决定？同一切商品一样，由生产和再生产它所必需的劳动时间决定——即维持工人及其家庭生存、并培训合格后代所需生活资料的价值。注意，这里包含一个<b>历史的和道德的因素</b>：不同国家、不同时代的"必要生活资料"不同。这是马克思理论中少有的弹性空间，第 7 讲还会用到。</p>
+  <p>它的使用价值才是解开矛盾的钥匙。劳动力的使用价值就是<b>劳动本身</b>——而劳动是价值的源泉。资本家按劳动力的价值把它买来（等价交换，无可指摘），然后使用它：工人半天就再生产出相当于自己工资的价值，剩下半天白干。多出来的部分，正是 ΔG。<b>等价交换的原则没有被违反，增殖却发生了</b>——剩余价值不在流通中产生（它产生于劳动力的使用过程），又不能离开流通（不买卖劳动力，一切无从谈起）。</p>
+  <p>于是可以修正一个最普遍的误读：剥削的秘密不在于"资本家克扣工资"，不在于市场上的任何欺诈；它发生在<b>完全遵守等价交换规则</b>的前提下。马克思要证明的不是资本家欺骗了工人，而是制度在正常、合法、平等地运转时，增殖就从结构中源源不断地流出。</p>
+  <div class="hook">这个一百七十年前的范畴，今天还有解释力吗？<b>雇佣劳动制本身经历了什么？</b>——看检验专栏。</div>
+</section>
+
+<!-- 卡片 5 百年之后 -->
+<section class="card" id="card-5">
+  <div class="kicker">第 五 步 · 百 年 之 后</div>
+  <h1>雇佣劳动的全球胜利与它的挑战者</h1>
+  <div class="subtitle">从例外到常态，再到概念上的挑战</div>
+  <div class="archive">
+    <p class="dateline">19 世纪 · 马克思写作的年代</p>
+    <p>世界上大部分人还不是雇佣劳动者——全球人口的主体是自耕农、农奴、手工业者，英国工人阶级只是少数。</p>
+    <p class="dateline">20 世纪 · 雇佣劳动制全球化</p>
+    <p>从纽约到深圳，绝大多数人以出卖劳动力为生，"找工作"成为人生默认设置。劳动力成为商品，从例外变成全球常态——近乎完全的应验。</p>
+    <p class="dateline">20 世纪后期 · "人力资本"理论兴起</p>
+    <p>教育被视为投资，技能被视为资产——劳动者似乎也成了"资本家"？</p>
+    <p class="dateline">2010s 至今 · 平台用工</p>
+    <p>注册即成"个体工商户"：劳动力买卖被拆散成"合作协议"，在劳动法上变得难以指认。</p>
+    <div class="end"></div>
+  </div>
+  <div class="versus">
+    <div class="col">
+      <div class="cap">挑战的声音</div>
+      <p>"人力资本"概念兴起：劳动者握有随身资产，劳动力商品理论过时了？平台"合作"消解了雇佣关系，"资本—劳动"框架失效了？</p>
+    </div>
+    <div class="col right">
+      <div class="cap">理论的回应</div>
+      <p>辩护者回应：人力资本的"所有者"依然只能靠出让劳动时间换取收入——骑手再熟练，也无法靠"睡后收入"生活。平台用工究竟证明理论过时，还是证明"自由得一无所有"找到了更精致的实现形式？</p>
+    </div>
+  </div>
+  <p>这留给你在研讨中判断。</p>
+  <div class="hook">劳动力买来了，接下来发生什么？下一讲我们走进工厂大门，看剩余价值如何被生产出来——以及围绕<b>工作日的长度</b>，劳资双方打了一场怎样的百年战争。</div>
+</section>
+
+<!-- 卡片 6 小结 -->
+<section class="card" id="card-6">
+  <div class="kicker">小 结</div>
+  <h1>回顾 · 研讨 · 作业</h1>
+  <div class="subtitle">第 4 讲 · 货币转化为资本——"自由得一无所有"</div>
+  <div class="recap">
+    <span class="tag">本 讲 回 顾</span>
+    <p>W—G—W 是为买而卖，G—W—G′ 是为卖而买；资本不是"很多钱"，而是<b>处在增殖运动中的价值</b>。总公式的矛盾——等价交换与价值增殖并存——既不能从流通中解决，也不能离开流通解决。钥匙是<b>劳动力成为商品</b>：它要求工人"自由得一无所有"；它的使用价值（劳动）能创造大于自身价值的价值。剥削发生在完全遵守等价交换规则的前提下——增殖从结构中流出，而非来自欺诈。</p>
+  </div>
+  <div class="seminar">
+    <span class="tag">课堂研讨与课后作业</span>
+    <p>研讨：① 为什么说工人"自由得一无所有"？这种"自由"与平台骑手"想干就干"的自由有何区别？② 复述总公式矛盾的解法：为什么"低买高卖"不是答案？③ "我的技能就是我的资本"——他错了吗，还是说出了什么新东西？</p>
+    <p>作业：精读第 4 章第 3 节，特别是"伊甸园"与"鞣皮"两段；画一张 G—W—G′ 流程图，标出矛盾在哪里、在哪里解决；读书笔记第 4 页。</p>
+  </div>
+  <div class="hook">下讲预告：剩余价值的生产——不变资本与可变资本的划分、剩余价值率的精确算法，以及<b>工作日的战争</b>。</div>
+</section>
+
+    </div>
+    <div class="navbar">
+      <button class="navbtn prev" id="prevBtn" disabled>← 上一张</button>
+      <div class="dots" id="dots"></div>
+      <button class="navbtn next" id="nextBtn">下一张 →</button>
+    </div>
+    <div class="hint-keys">← → 方向键翻页 · 点击左侧目录跳转</div>
+  </main>
+</div>
+<script>
+(function () {
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const tocItems = Array.from(document.querySelectorAll('#tocList li'));
+  const dotsBox = document.getElementById('dots');
+  const bar = document.getElementById('bar');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const viewport = document.getElementById('viewport');
+  let cur = 0;
+  cards.forEach((_, i) => {
+    const d = document.createElement('span');
+    d.className = 'dot' + (i === 0 ? ' on' : '');
+    d.addEventListener('click', () => go(i));
+    dotsBox.appendChild(d);
+  });
+  const dots = Array.from(dotsBox.children);
+  function go(i) {
+    cur = Math.max(0, Math.min(cards.length - 1, i));
+    cards.forEach((c, k) => c.classList.toggle('show', k === cur));
+    tocItems.forEach((t, k) => t.classList.toggle('active', k === cur));
+    dots.forEach((d, k) => d.classList.toggle('on', k === cur));
+    bar.style.width = ((cur + 1) / cards.length * 100) + '%';
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === cards.length - 1;
+    viewport.scrollTop = 0;
+  }
+  prevBtn.addEventListener('click', () => go(cur - 1));
+  nextBtn.addEventListener('click', () => go(cur + 1));
+  tocItems.forEach(t => t.addEventListener('click', () => go(+t.dataset.i)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+  go(0);
+})();
+</script>
+<script src="/focus-reader/site/bridge.js"></script>
+</body>
+</html>

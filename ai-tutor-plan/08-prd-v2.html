@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD v2 · 教材阅读器 + AI 助教</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="doc-header">
+  <div class="container">
+    <span class="doc-badge">产品需求文档 · v2.0 定稿</span>
+    <h1>教材阅读器 + AI 助教<br>PRD v2</h1>
+    <p class="lead">以教材为产品本体、AI 教学为智能层的个性化学习系统。本文定稿取代 02-prd.md 与 07-mvp-prd.md，是后续所有开发的基础。定位演进：v1"AI 家教对话平台"在实践中未能与主流 AI 工具区分 → v2 重定义为教材阅读器。</p>
+    <div class="meta">
+      <span>📅 2026-08-15</span>
+      <span>📁 ai-tutor-plan/08-prd-v2</span>
+      <span>📋 v2.0</span>
+      <span>🧭 用户角色视角撰写</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="toc" style="margin-top:24px">
+    <strong>目录</strong>
+    <ol>
+      <li><a href="#s1">产品定位（含 v1→v2 演进）</a></li>
+      <li><a href="#s2">核心体验规格</a></li>
+      <li><a href="#s3">新基座技术决策 D-1~D-10</a></li>
+      <li><a href="#s4">用户角色视角 UX 优化意见（15 项）</a></li>
+      <li><a href="#s5">MVP 功能范围 v2（含新增功能）</a></li>
+      <li><a href="#s6">功能规格（用户故事 + 契约）</a></li>
+      <li><a href="#s7">数据设计</a></li>
+      <li><a href="#s8">里程碑与验收</a></li>
+    </ol>
+  </div>
+
+  <section class="section" id="s1">
+    <span class="section-label">01 / Positioning</span>
+    <h2>产品定位</h2>
+
+    <div class="highlight">
+      <strong>一句话定位：</strong>教材阅读器 + AI 助教——以教材为产品本体、AI 教学为智能层的个性化学习系统。用户上传或创建教材，在教材上划线选中文字即可直接提问，文字/语音双模式教学全程锚定在教材范围内。
+    </div>
+
+    <h3>定位公式</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon blue">🧩</div><h4>模型 + Harness + 教学插件</h4><p>= AI 助教。引擎能力由 DeepSeek Harness 承载，教学能力以插件接入。</p></div>
+      <div class="card"><div class="card-icon purple">📚</div><h4>非标准文档 → 标准教材文档</h4><p>→ AI 高效阅读的教学场域。任意教材变成可锚定、可提问、可教学的结构化教材。</p></div>
+      <div class="card"><div class="card-icon amber">🎯</div><h4>核心差异</h4><p>Claude Code 服务编程、通用 AI 服务对话——本产品服务"学习一本教材"。AI 不是聊天框，是叠在教材上的智能层。</p></div>
+      <div class="card"><div class="card-icon green">🔓</div><h4>开放创作生态</h4><p>闭源书城 → 开放创作生态。用户用 AI 直接生成标准教材；创作者产出"不一样的教材"（教学化重写），而非教材原文。</p></div>
+    </div>
+
+    <h3>数据飞轮双引擎（核心优势，本版定稿）</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon blue">引擎一</div><h4>创作者教材生态</h4><p>开源生态让创作者入驻，创造自己教学所用的教材——<strong>依托 DeepSeek 基座的能力</strong>（其本身就能创造教材，只需按我们的规范格式产出）。</p></div>
+      <div class="card"><div class="card-icon green">引擎二</div><h4>学生数据资产</h4><p>学生的所有学习数据（锚点/标注/提问/掌握度/记忆排期）在平台内沉淀，逐日累积。</p></div>
+    </div>
+    <div class="highlight">
+      <strong>战略定调：</strong>功能层面我们只是在 DeepSeek 现有能力基座之上，加上<strong>教材展示 + AI 讲解</strong>两个功能；<strong>数据资产的沉淀才是应该抓住的核心</strong>——庞大双数据资产形成的数据飞轮，才是平台与其他人差异化的最终要点。
+    </div>
+
+    <h3>与微信读书的本质差异（本版新增，定位级）</h3>
+    <table>
+      <thead><tr><th></th><th>微信读书</th><th>本产品</th></tr></thead>
+      <tbody>
+        <tr><td>内容本质</td><td><strong>闭源书城</strong>——用户只能读书城里的<strong>教材原文</strong>（版权授权）</td><td><strong>开放创作生态</strong>——AI 生成 + 创作者自制 + 上传导入（三源）；创作者产出<strong>不一样的教材</strong>（教学化重写），而非教材原文</td></tr>
+        <tr><td>核心资产</td><td>版权库</td><td><strong>双数据飞轮</strong>：教材创作生态 + 学生学习数据</td></tr>
+        <tr><td>生态角色</td><td>读者</td><td><strong>读者 + 创作者 + AI 协同生成者</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="success-box">这一差异将"教材结构化管线"从"摄取工具"升格为"<strong>教材生产力平台</strong>"：同一主题可以存在多种教学化表达（精读版/图解版/应试版/苏格拉底对话版），由创作者与 AI 共同产出。</div>
+
+    <h3>v1 → v2 定位演进（为什么重定义）</h3>
+    <table>
+      <thead><tr><th></th><th>v1（AI 家教平台）</th><th>v2（教材阅读器）</th></tr></thead>
+      <tbody>
+        <tr><td>本体</td><td>对话</td><td><strong>教材</strong></td></tr>
+        <tr><td>入口</td><td>聊天框</td><td><strong>划线/选中</strong>（在教材上提问）</td></tr>
+        <tr><td>竞品</td><td>ChatGPT/豆包（对话心智正面冲突）</td><td>微信读书（泛读）/作业帮（作业）/豆包（对话）——各有错位</td></tr>
+        <tr><td>用户心智</td><td>"另一个 AI 聊天"</td><td>"我的教材变聪明了"</td></tr>
+        <tr><td>差异化</td><td>理念级（求本不求表）</td><td><strong>场景级</strong>（场景所有权：学一本教材的完整旅程）</td></tr>
+      </tbody>
+    </table>
+    <div class="warn-box">
+      <strong>v1 的教训写入文档：</strong>AI 助教对话功能本身无法与主流 AI 工具区分——差异化必须建立在"场景所有权"上，而非"对话质量"上。详细论证见 09-market-analysis.md。
+    </div>
+
+    <h3>三条体验主线（不可妥协）</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon blue">①</div><h4>教材即边界</h4><p>AI 助教的上下文永远锚定"当前教材 + 当前选中"——回答引经据典时，能回链到正文位置并高亮。</p></div>
+      <div class="card"><div class="card-icon amber">②</div><h4>划线即提问</h4><p>选中一段文字 = 产生一个"提问锚点"，无需打字描述"我在问什么"。</p></div>
+      <div class="card"><div class="card-icon green">③</div><h4>双模式一体</h4><p>文字 AI（教学法切换：苏格拉底式等）与语音 AI（一对一对话感）共享同一会话与教材锚点，随时切换，学习进度不断。</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="s2">
+    <span class="section-label">02 / Core Experience</span>
+    <h2>核心体验规格</h2>
+    <p>完整规格见 04-learning-page.md（四区布局/划线交互/双模式/锚点系统），本节为 PRD 级浓缩。</p>
+
+    <div class="info-box">
+      <strong>用户定调 + project01 讨论结果：</strong>学习页<strong>不体现掌握度</strong>——保持学习页面专注和干净的状态；掌握度统一在<strong>知识星图</strong>上体现。
+    </div>
+
+    <h3>学习页布局（专注与干净）</h3>
+    <table>
+      <thead><tr><th>区域</th><th>内容</th><th>关键设计</th></tr></thead>
+      <tbody>
+        <tr><td>① 左栏</td><td>课程地图 + 讲内目录 + 学习痕迹</td><td><strong>痕迹即导航</strong>——划线/疑问清单点击回跳原文</td></tr>
+        <tr><td>② 中栏</td><td>教材正文（核心承载）</td><td>结构化块渲染；选中→浮动操作条【问 AI】【标记不懂】【高亮重点】；TTS 朗读逐句高亮</td></tr>
+        <tr><td>③ 右栏</td><td>AI 助教面板</td><td>文字/语音双 tab；上下文状态条（"🔖 AI 正在看：第3讲 §2"）；SSE 流式对话；引用回链</td></tr>
+        <tr><td>掌握度</td><td><strong>不在学习页</strong></td><td>知识星图（P1）统一承载：概念级掌握度四态、薄弱点、复习入口</td></tr>
+      </tbody>
+    </table>
+
+    <h3>核心流水线（要走通的平台主干）</h3>
+    <div class="highlight">
+      <strong>用户定调：</strong>任何学习材料都可以被平台整理扩充，变成一份标准教材，沉淀到数据库，让用户学习——这是要走通的核心流水线。<br><br>
+      任何学习材料（PDF/HTML/主题/素材/已有教材）→ 平台整理扩充（摄取→结构化→锚点注入→教学化重写/概念层）→ 标准教材（符合规范格式）→ 沉淀到数据库（双数据飞轮之引擎一）→ 用户学习（划线提问/语音教学 → 学习数据沉淀，引擎二）
+    </div>
+    <p>MVP 以"HTML 上传导入"为流水线第一段走通入口；AI 教材生成（N-7）是第二段（P1）；PDF/扫描件摄取（Python 微服务 M3-1）是第三段。</p>
+
+    <h3>材料分级体系（任何学习材料的处理方案）</h3>
+    <div class="info-box">
+      <strong>设计原则：先可学，再深度。</strong>不是每份材料都值得生成完整教材——任何材料进来后先进入"可学习状态"（划线提问立即可用），深度整理异步进行。
+    </div>
+    <table>
+      <thead><tr><th>级别</th><th>触发</th><th>整理动作</th><th>耗时</th><th>渲染形态</th></tr></thead>
+      <tbody>
+        <tr><td><strong>L0 即贴即学</strong></td><td>粘贴文本 / 网页教程</td><td>纯文本分块 + 锚点注入</td><td>秒级</td><td>轻阅读页（单篇）</td></tr>
+        <tr><td><strong>L1 快速结构化</strong></td><td>上传考卷/清单/讲义/PDF</td><td>LLM 识别材料类型 → 按类型结构化</td><td>1–3 分钟（异步+进度条）</td><td>对应形态渲染</td></tr>
+        <tr><td><strong>L2 教材化</strong></td><td>选"生成完整教材" / 材料够大</td><td>章节 → 概念层 → 教学化重写 → 审校</td><td>后台流水线</td><td>标准教材学习页</td></tr>
+        <tr><td><strong>L3 AI 生成</strong></td><td>从主题/素材直接生成</td><td>完整生成管线（N-7）</td><td>后台流水线</td><td>标准教材学习页</td></tr>
+      </tbody>
+    </table>
+
+    <h3>材料类型 → 渲染形态映射（学生可能上传的一切）</h3>
+    <table>
+      <thead><tr><th>材料</th><th>识别特征</th><th>整理方式</th><th>渲染形态</th><th>学习体验</th></tr></thead>
+      <tbody>
+        <tr><td>考卷/习题集</td><td>题目编号+选项/填空</td><td>题目块结构化（题干/选项/答案/解析）</td><td><strong>题卷形态</strong>：逐题卡片+作答+AI 讲解+判题</td><td>做题即学，错题沉淀</td></tr>
+        <tr><td>知识要点清单</td><td>编号/项目符号</td><td>要点→概念节点（<strong>天然概念层</strong>）</td><td><strong>清单形态</strong>：要点列表+逐点 AI 讲解+掌握勾选</td><td>逐点攻克，最快建概念层</td></tr>
+        <tr><td>讲义/培训材料</td><td>章节标题+正文</td><td>轻量分节+分块</td><td>轻教材形态</td><td>阅读+划线提问</td></tr>
+        <tr><td>网页教程/文章</td><td>标题+段落</td><td>标题分节+块提取</td><td>文章形态</td><td>阅读+划线提问</td></tr>
+        <tr><td>完整教材/书</td><td>目录结构</td><td>完整教材管线</td><td>标准学习页</td><td>全流程学习</td></tr>
+        <tr><td>音频/视频</td><td>媒体文件</td><td>转写→文本</td><td>文章形态+时间轴锚点</td><td>听看结合</td></tr>
+      </tbody>
+    </table>
+
+    <div class="success-box">
+      <strong>统一底座：</strong>所有形态共享同一数据模型——块级锚点 + 划线提问 + AI 讲解 + 引用回链 + 学习痕迹 + 数据沉淀（引擎二）。渲染形态是"视图"，底层全是 Block/Anchor（05-textbook-format.md 扩展 block type 与 material_type 字段）。<br><br>
+      <strong>可升级路径（"整理扩充"的真正含义）：</strong>任何 L0/L1 材料都能升级为 L2 教材——材料是种子，学习数据是养料。一份讲义 + 学生的错题/疑问 → 一键生成完整教材。<strong>清单 = 概念层捷径</strong>：知识要点清单天然就是概念列表，L1 识别后直接生成概念层，是快速教材化的最优入口。
+    </div>
+
+    <h3>三大交互流</h3>
+    <table>
+      <thead><tr><th>流</th><th>用户动作</th><th>系统行为</th><th>用户得到</th></tr></thead>
+      <tbody>
+        <tr><td>A 划线提问</td><td>选中文字 → 点【问 AI】</td><td>锚点上下文注入 → 流式回答 → 引用可回链</td><td>不需复述问题，回答贴书可溯源</td></tr>
+        <tr><td>B 语音教学</td><td>打开语音球 → 说话提问/追问</td><td>S2S 全双工对话 → 正文跟读高亮 → 可打断</td><td>一对一真实对话感，眼睛跟着书走</td></tr>
+        <tr><td>C 星图复习</td><td>打开知识星图 → 看概念掌握度四态 → 定位薄弱概念</td><td>星图反查定位教材节 → 一键提问/出题 → 更新掌握度</td><td>学习状态全局可见；弱点多练</td></tr>
+      </tbody>
+    </table>
+
+    <h3>教材内容模型（锚点系统根基）</h3>
+    <div class="highlight">
+      <strong>Book（教材）→ Lecture（讲次）→ Section（节）→ Block（内容块，锚点最小单位）→ Annotation（用户标注）/ Anchor（提问锚点）</strong>——详见 05-textbook-format.md。
+    </div>
+  </section>
+
+  <section class="section" id="s3">
+    <span class="section-label">03 / Tech Decisions</span>
+    <h2>新基座技术决策（本版核心章节）</h2>
+
+    <div class="info-box">
+      <strong>原则（用户定稿）：</strong>project01 = 思考记录与已验证实践的仓库，不是权威。每个方案都问"在 DeepSeek Harness 基座上最优解是什么"。project01 方案按成熟度分级借鉴：已上线且生产验证的直接借鉴；设计态/实施中的只借教训与思路。
+    </div>
+
+    <h3>决策总表 D-1 ~ D-10</h3>
+    <table>
+      <thead><tr><th>#</th><th>决策点</th><th>v2 结论</th><th>project01 做法</th></tr></thead>
+      <tbody>
+        <tr><td>D-1</td><td><strong>注入策略</strong></td><td><strong>L0 轻量常注 + 工具按需取内容</strong></td><td>每轮 L1 预注入当前节（i19 设计态，未实现）</td></tr>
+        <tr><td>D-2</td><td><strong>语音会话模型</strong></td><td><strong>全双工真实对话（产品定调，不可妥协）</strong>：直接接入火山豆包 S2S（seeduplex）/ 千问 Qwen-Omni Realtime，同一会话 + voice 类型标记；核心课题 = token 成本控制（C-1~C-7）；A/B 验证</td><td>按 KP 独立成槽（i18 v3，实施中）；全双工 S2S 双通道已实网跑通</td></tr>
+        <tr><td>D-3</td><td><strong>锚点契约</strong></td><td>对齐 project01 v4 已上线契约：<code>{section_id, chapter_id, section_title, quote}</code>（2000 字截断）</td><td>v4 已上线 + v5 延续</td></tr>
+        <tr><td>D-4</td><td><strong>上传/导入</strong></td><td>直接借鉴 f6：task_id 异步轮询 + cancel 撤销 + card_import HTML 导入双路径</td><td>f6 v1.9 已上线</td></tr>
+        <tr><td>D-5</td><td><strong>学习页形态</strong></td><td>教材流式阅读（连续滚动、无翻页控件）</td><td>v5 方案 D 设计（未实现）；现行是 KP 卡片流</td></tr>
+        <tr><td>D-6</td><td><strong>壳层结构</strong></td><td>借鉴六容器 + 双屏（教材区 + 对话区）</td><td>fm-shell 已上线</td></tr>
+        <tr><td>D-7</td><td><strong>渲染技术</strong></td><td>iframe（POC 已验证）vs Shadow DOM（v5 设计）→ <strong>b1 说明书正式选型</strong></td><td>现行 iframe / v5 计划 Shadow DOM</td></tr>
+        <tr><td>D-8</td><td><strong>语音工具集</strong></td><td>映射 i18 七工具为 harness tools（read_current_card / get_current_position / navigate 等）</td><td>i18 v3 已设计</td></tr>
+        <tr><td>D-9</td><td><strong>S2S 教训与语音成本控制</strong></td><td>system_role 合并注入（3900 字符预算）；退出等 359 帧；语音控制台 key；<strong>token 成本控制策略 C-1~C-7 见下文</strong></td><td>i18 v3.2 实网证死</td></tr>
+        <tr><td>D-10</td><td><strong>引擎接口</strong></td><td><code>ask(anchorContext, message) → stream</code> 引擎无关抽象；首选 harness，兜底 DeepSeek 直连，接口不变</td><td>h1_chatflow_adapter（SSE 映射）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>三个关键决策详解</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon blue">D-1</div><h4>注入策略（否定 i19 的核心）</h4><p>i19 的分层预注入（每轮 2.2K 字符）是为省工具往返设计的——harness 上工具调用零额外负担，<code>read_section(anchor)</code> 按需取更干净。保留 i19 两个正确思想：① L0 常注稳定前缀最大化 context caching；② 注入必须标注"课程参考"条件使用指令（防喧宾夺主）。</p></div>
+      <div class="card"><div class="card-icon amber">D-2</div><h4>语音会话（修正 i18 分槽）</h4><p>产品需求（双模式一体）优先；工程风险（短句稀释）用类型标记+低权重注入控制；A/B 验证定最终形态。形态依据：ChatGPT 2025-11 语音并入文字窗口（行业共识）；全双工首音频 p95≤300ms 是生死线；Khanmigo 文本+TTS 已验证。</p></div>
+      <div class="card"><div class="card-icon green">D-10</div><h4>引擎可替换（生存设计）</h4><p>harness v0.1 是 preview、API 无兼容承诺。引擎接口抽象保证：最坏情况下换掉 harness 不重写前端与业务逻辑。这是"用 harness 但不对赌 harness"的底线。</p></div>
+    </div>
+
+    <h3>语音 token 成本控制策略（C-1 ~ C-7，全双工对话的核心课题）</h3>
+    <table>
+      <thead><tr><th>#</th><th>策略</th><th>内容</th><th>依据</th></tr></thead>
+      <tbody>
+        <tr><td>C-1</td><td><strong>S2S 按音频时长计费</strong></td><td>首选豆包 seeduplex / Qwen-Omni Realtime——端到端语音模型按音频时长计费，天然规避"语音转文字再转语音"的两次文本 token 成本</td><td>用户定调：直接接入火山/千问大模型</td></tr>
+        <tr><td>C-2</td><td>指令注入预算 3900 字符</td><td>system_role 合并注入（当前卡片 &gt; 语音记忆 &gt; 压缩上下文 &gt; 学员画像），优先级裁切</td><td>i18 实网教训：ChatRAGText 回注/TTS 安抚通道证死（502/500）</td></tr>
+        <tr><td>C-3</td><td>不注入 soul 全文</td><td>只注入"助教定位行 + voice_modifier 片段"——soul 全文诱导长篇结构化口播，输出成本失控</td><td>i18 人格保真度悖论</td></tr>
+        <tr><td>C-4</td><td>语音记忆轻量化</td><td>按锚点/概念独立记忆槽，只注入最近 ~10 轮原始轮次；口语短句不进文字压缩链</td><td>i18 F03（按 KP 独立语音记忆）</td></tr>
+        <tr><td>C-5</td><td>会话生命周期管控</td><td>空闲 3 分钟自动暂停（停上行保连接）；VOICE_SESSION_MAX_SECONDS 硬顶；离开学习页自动结束落库</td><td>i18 F13——空转是 S2S 按时间计费下的最大浪费源</td></tr>
+        <tr><td>C-6</td><td>L0 轻量常注 + 工具按需</td><td>语音轮次同样遵守 D-1 注入纪律：当前节内容经 read_section(anchor) 工具按需取，不预注入</td><td>D-1 决策统一适用</td></tr>
+        <tr><td>C-7</td><td>成本可观测</td><td>每次语音会话落库成本记录（token/音频时长/费用估算），面板可见"本次对话约消耗 X"</td><td>语音成本失控风险（市场分析风险 #7）的对冲</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" id="s4">
+    <span class="section-label">04 / UX Optimization</span>
+    <h2>用户角色视角 UX 优化意见（15 项）</h2>
+    <p>基于竞品最佳实践调研（NotebookLM/Perplexity/微信读书/Readwise/Khanmigo/Anki/墨墨/Duolingo/Speak，2026-08 检索）。每条 = 优化点 + 用户痛点 + 依据 + MVP 决策。</p>
+
+    <table>
+      <thead><tr><th>#</th><th>优化点</th><th>用户痛点</th><th>竞品/研究依据</th><th>MVP</th></tr></thead>
+      <tbody>
+        <tr><td>UX-1</td><td>划线即出 AI 操作条，答案在底部抽屉内多轮追问，不打断阅读心流</td><td>提问打断阅读节奏</td><td>微信读书 AI 问书；Readwise Ghostreader；Slax 抽屉</td><td>✅</td></tr>
+        <tr><td>UX-2</td><td><strong>引用三级渐进</strong>：内联角标 → hover 预览 → 点击跳原文高亮 → "返回对话"</td><td>回答可信度无法验证</td><td>NotebookLM；Perplexity；BibGenie 段落级引用</td><td>✅ 核心</td></tr>
+        <tr><td>UX-3</td><td>引用护栏：每个论断可溯源；回答仅基于教材（grounding 模式）</td><td>AI 幻觉毁信任</td><td>NotebookLM Source Grounding</td><td>✅</td></tr>
+        <tr><td>UX-4</td><td>划线↔对话双向关联；对话可保存到笔记且引用保留</td><td>笔记与问答割裂</td><td>NotebookLM save-to-note；MarginNote；Readwise</td><td>🟡 单向入 MVP</td></tr>
+        <tr><td>UX-5</td><td>一键生成教材级"学习指南"（大纲+自测题+术语表，可回链）</td><td>不知如何开始学一本书</td><td>NotebookLM Study Guide；微信读书 AI 大纲</td><td>✅</td></tr>
+        <tr><td>UX-6</td><td><strong>语音 = 全双工真实对话</strong>（用户定调：朗读跟随无意义，必须像真实一对一对话）；接入豆包 S2S / Qwen-Omni Realtime；核心课题 = token 成本控制（C-1~C-7）</td><td>对话式语音是语音助教的存在意义</td><td>用户产品定调；首音频 p95≤300ms 生死线（Hi Echo 反面教材）；打断区分五类事件</td><td>✅ 全双工+打断入 MVP</td></tr>
+        <tr><td>UX-7</td><td>AI 状态三态可见（听/想/说），thinking 用阶段文案</td><td>语音时不知 AI 在干嘛</td><td>语音 PRD 最佳实践</td><td>✅ 简化版</td></tr>
+        <tr><td>UX-8</td><td><strong>教学法显式开关：默认直接讲解，苏格拉底可切换</strong>；引导嵌入知识点而非开放式闲聊</td><td>纯苏格拉底式赶走低表现学生</td><td>NYT 对 Khanmigo 复盘；Etkin 2025 RCT；Khan Academy 2026 改嵌入练习（+6pp）</td><td>✅ 开关；自动路由后置</td></tr>
+        <tr><td>UX-9</td><td>掌握度双层呈现 + 单一视觉编码（教材级进度环 + 章节分档颜色）</td><td>分不清进度指章还是整本</td><td>Khan 双进度条歧义教训；Mastery Grids</td><td>🟡 基础版</td></tr>
+        <tr><td>UX-10</td><td>复习入口前置："今日 N 项 + 预估耗时"；按钮显示"X 天后再见"</td><td>Anki 四键 10% 用户误用毁算法</td><td>墨墨；Memdora 预测透明</td><td>🟡 随复习功能入</td></tr>
+        <tr><td>UX-11</td><td><strong>标注资产原生导出</strong>：Markdown 下载（含章节/页码/时间戳）</td><td>笔记被锁在 App 里的恐惧</td><td>Readwise 标杆；Markdown 社区事实标准；得到锁死的负面口碑</td><td>✅ 信任底线</td></tr>
+        <tr><td>UX-12</td><td>沉浸阅读：默认极简、滚动隐藏工具栏、会话中隐藏指标</td><td>学习时被干扰</td><td>微信读书 2026-04 隐藏他人想法；心流研究</td><td>✅</td></tr>
+        <tr><td>UX-13</td><td>两级进度区分（整本% + 章内进度）；热力图放会话之间</td><td>进度条指代不明</td><td>SimplyE 研究；GitHub 热力图标准</td><td>🟡 两级进度入 MVP</td></tr>
+        <tr><td>UX-14</td><td><strong>学习单元按 1–3 分钟设计；首页给"今天最该做什么"</strong></td><td>学习 App 80% 用户 30 天内流失、中位时长&lt;3 分钟</td><td>政大 LOOM 研究；Khan 剂量研究（仅 9% 达推荐剂量）</td><td>✅</td></tr>
+        <tr><td>UX-15</td><td>遗忘曲线对比 + streak 与学习目标解耦</td><td>看不到"记住和遗忘"</td><td>墨墨曲线；Duolingo A/B（D14 留存+3.3%）</td><td>🟡 后置</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" id="s5">
+    <span class="section-label">05 / MVP Scope v2</span>
+    <h2>MVP 功能范围 v2</h2>
+
+    <h3>原 MVP 功能（微调）</h3>
+    <table>
+      <thead><tr><th>编号</th><th>功能</th><th>迭代</th><th>本版变化</th></tr></thead>
+      <tbody>
+        <tr><td>F0</td><td>教材导入（HTML 上传 + 样例 + 锚点注入）——<strong>核心流水线第一段</strong>：任何学习材料 → 标准教材 → 沉淀数据库</td><td>I1</td><td>上传契约对齐 f6（D-4）；数据模型为 AI 教材生成（N-7）预留</td></tr>
+        <tr><td>F1</td><td>学习页渲染（四区 + 保真 + 痕迹）</td><td>I1</td><td>壳层借鉴六容器（D-6）；融入 UX-12/13</td></tr>
+        <tr><td>F2</td><td>划线提问链路（浮动条→注入→流式→回链）</td><td>I2</td><td>锚点对齐 v4（D-3）；L0+工具（D-1）；引擎抽象（D-10）；融入 UX-1~4</td></tr>
+        <tr><td>F3</td><td>语音助教</td><td>I3</td><td><strong>全双工真实对话（D-2 定调）</strong>：接豆包 S2S / Qwen-Omni；voice 标记会话；<strong>成本控制 C-1~C-7</strong>；七工具（D-8）；三态（UX-7）</td></tr>
+        <tr><td>F4</td><td>最小学习痕迹</td><td>I2</td><td>融入 UX-11 标注导出</td></tr>
+      </tbody>
+    </table>
+
+    <h3>新增功能建议（调研后定稿）</h3>
+    <table>
+      <thead><tr><th>#</th><th>新增功能</th><th>用户价值</th><th>成本</th><th>MVP 决策</th></tr></thead>
+      <tbody>
+        <tr><td>N-1</td><td><strong>教材级"学习指南"一键生成</strong>（大纲+自测题+术语表，可回链）</td><td>"从教材到学习闭环"第一块跳板；不会自学者的入口</td><td>低</td><td>✅ 入 MVP（I2 后）</td></tr>
+        <tr><td>N-2</td><td>引用回链闭环增强（hover 预览 + 返回回程 + 保存到笔记保留引用）</td><td>信任核心；后续功能的数据基础</td><td>低-中</td><td>✅ 入 MVP（F2 内）</td></tr>
+        <tr><td>N-3</td><td>标注资产 Markdown 导出（章节/页码/时间戳）</td><td>消除"被锁在 App 里"顾虑</td><td>极低</td><td>✅ 入 MVP（F4 内）</td></tr>
+        <tr><td>N-4</td><td>"今日复习"入口（复习队列：今日 N 项+预估耗时；卡片来自划线/讲解/自测错题）</td><td>把掌握度驱动复习变成可见闭环；留存钩子</td><td>中</td><td>🟡 建议 I4 迭代（轻量版不依赖完整掌握度算法）</td></tr>
+        <tr><td>N-5</td><td>学习日历热力图 + 周报</td><td>习惯养成</td><td>低</td><td>🟡 后置</td></tr>
+        <tr><td>N-6</td><td>划线沉淀复习卡（Readwise Mastery 模式）</td><td>标注资产持续再消费</td><td>中</td><td>🟡 后置</td></tr>
+        <tr><td>N-7</td><td><strong>AI 教材生成</strong>（用户用 AI 直接生成标准教材：教学化重写的新教材——精读版/图解版/应试版/苏格拉底对话版等"不一样的教材"，而非教材原文）</td><td><strong>开放创作生态的核心落点</strong>：与微信读书"闭源书城只读原文"的本质差异；创作者生产力工具</td><td>中-高（依赖标准教材包完整化 + 内容生成流水线 M2-4）</td><td>🟡 P1（MVP 后第一批功能；数据模型从 MVP 起预留）</td></tr>
+        <tr><td>N-8</td><td><strong>多形态材料导入（L0/L1 分级）</strong>：粘贴文本/网页教程即学（L0）；考卷/知识要点清单/讲义识别与形态渲染（L1）</td><td><strong>"任何学习材料都能学"的快捷体验</strong>：学生随手一份考卷/清单/讲义都能立即进入学习</td><td>L0 低（纯文本分块）；L1 中（类型识别+形态渲染）</td><td>🟡 L0 入 MVP（I1 后期，粘贴即学）；L1 类型识别（清单形态优先——概念层捷径）紧随 MVP；题卷形态 P1</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <strong>明确排除（非 MVP，防范围蔓延）：</strong>掌握度算法、智能出题、课程小结、错题本、认证/多用户/计费、PDF/扫描件摄取（Python 微服务）、标准教材包完整化（概念层/AI 视图）、harness 全面迁移（M1–M4）、分享/社交。<strong>AI 教材生成（N-7）为 P1 首批功能——MVP 期间仅为它预留数据模型与接口。</strong>
+    </div>
+  </section>
+
+  <section class="section" id="s6">
+    <span class="section-label">06 / Specs</span>
+    <h2>功能规格（用户故事 + 契约）</h2>
+
+    <h3>用户故事（MVP 验收场景）</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon blue">US-1</div><h4>阅读教材</h4><p>我上传《资本论（上篇）》后，在学习页看到完整课程地图和讲次内容，目录可定位，正文连续滚动，样式与原始设计一致。</p></div>
+      <div class="card"><div class="card-icon amber">US-2</div><h4>划线提问</h4><p>我选中"货币是交换过程的必然产物"，点【问 AI】。AI 回答基于该段上下文，流式返回；回答提到"价值形式"时我点击它，正文对应位置高亮。</p></div>
+      <div class="card"><div class="card-icon green">US-3</div><h4>语音对话</h4><p>我打开语音球说"什么是剩余价值率"，AI 以语音回答，正文同步高亮讲解段落；打断后再问，对话延续；切回文字 tab 语音轮次完整可见。</p></div>
+      <div class="card"><div class="card-icon purple">US-4</div><h4>痕迹回看</h4><p>我在左栏"标注"清单看到今天的划线与提问记录，点击任意一条跳回原文对应位置。</p></div>
+    </div>
+
+    <h3>划线提问链路契约（F2，按 D-3 重写）</h3>
+    <pre style="background:var(--paper-warm);padding:16px;border-radius:8px;font-size:0.85rem;overflow-x:auto"><code>// 选中提问锚点包（对齐 project01 v4 契约）
+interface AnchorContext {
+  section_id: string;        // 节锚点
+  chapter_id: string;        // 章锚点
+  section_title: string;     // 节标题
+  quote: string;             // 选中原文（≤2000 字符截断）
+  block_id?: string;         // 块级锚点（MVP 保留）
+}
+// 引擎接口（D-10，引擎无关）
+ask(anchor: AnchorContext, message: string): AsyncIterable&lt;AskEvent&gt;
+// AskEvent = { type:'thinking'|'content'|'tool_call'|'citation'|'done'|'error', ... }
+// 引用回链：回答中 [[block_id]] 标记 → 渲染层解析 → 正文高亮滚动</code></pre>
+
+    <h3>语音链路契约（F3，按 D-2/UX-6 重写）</h3>
+    <pre style="background:var(--paper-warm);padding:16px;border-radius:8px;font-size:0.85rem;overflow-x:auto"><code>// 会话消息（harness 会话日志）
+interface Message {
+  role: 'user'|'assistant'|'system'|'tool';
+  type: 'text'|'voice';        // D-2：同会话、类型标记
+  content: string;
+  anchor?: AnchorContext;      // 语音轮次同样携带锚点
+  voiceMeta?: { transcript?: string; ttsAudio?: string; interrupted?: boolean };
+}
+// 语音形态（UX-6，用户定调）：全双工真实对话
+// 通道：豆包 S2S（seeduplex，volcengine 二进制帧）/ Qwen-Omni Realtime（DashScope，OpenAI Realtime 协议适配）
+// 输入：实时音频流（PCM）→ S2S 模型直出音频；转写落库为 type:'voice' 文本消息
+// 质量生死线：首音频 p95≤300ms；打断（barge-in）区分五类事件，思考停顿不当作抢话
+// 状态三态（UX-7）：聆听中 / 正在组织讲解 / 讲话中
+// 成本控制（C-1~C-7）：S2S 按音频时长计费；指令预算 3900 字符；语音记忆最近 10 轮；
+//   空闲 3min 自动暂停；VOICE_SESSION_MAX_SECONDS 硬顶；会话落库成本记录
+// 豆包通道纪律（D-9）：system_role 合并注入；退出等 359 帧；语音控制台 key</code></pre>
+
+    <h3>上传契约（F0，按 D-4 借鉴 f6）</h3>
+    <pre style="background:var(--paper-warm);padding:16px;border-radius:8px;font-size:0.85rem;overflow-x:auto"><code>interface UploadResult {
+  status: 'success'|'warning'|'blocked'|'reference_existing';
+  task_id: string;             // 异步解析任务（轮询 GET /tasks/{id}）
+  textbook_id: string;
+  // card_import 路径（HTML 已结构化）：只登记 + 锚点注入，不解析不分块
+}</code></pre>
+  </section>
+
+  <section class="section" id="s7">
+    <span class="section-label">07 / Data Design</span>
+    <h2>数据设计（最小集，接口预留 PostgreSQL）</h2>
+    <table>
+      <thead><tr><th>实体</th><th>字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>textbook</td><td>id, title, source, htmlBlob|blocks, createdAt, status</td><td>教材</td></tr>
+        <tr><td>anchor</td><td>blockId, bookId, sectionId, chapterId, sectionTitle</td><td>锚点</td></tr>
+        <tr><td>annotation</td><td>id, blockId, text, type[question|mark|highlight], color?, createdAt</td><td>标注（含提问记录）</td></tr>
+        <tr><td>conversation</td><td>id, bookId, createdAt</td><td>会话</td></tr>
+        <tr><td>message</td><td>id, conversationId, role, type[text|voice], content, anchor?, createdAt</td><td>消息（voice 标记）</td></tr>
+      </tbody>
+    </table>
+    <p>MVP 可用文件/SQLite 起步，接口按此模型设计（后续切 PostgreSQL 不返工）。教材/痕迹存储接口预留对象存储抽象（借鉴 project01 s18）。</p>
+  </section>
+
+  <section class="section" id="s8">
+    <span class="section-label">08 / Milestones</span>
+    <h2>里程碑与验收</h2>
+
+    <h3>迭代划分（沿用 06-execution.md）</h3>
+    <div class="phase-grid">
+      <div class="phase-card"><div class="ph-num">I1</div><h4>学习页 + 教材导入</h4><ul><li>学习页骨架 + f6 契约</li><li>锚点注入 + 保真渲染</li><li>沉浸阅读（UX-12）</li></ul></div>
+      <div class="phase-card"><div class="ph-num">I2</div><h4>划线提问全链路</h4><ul><li>D-3 锚点 + D-10 引擎接口</li><li>引用三级 + 回链（UX-2/3）</li><li>学习指南（N-1）+ 痕迹导出（N-3）</li></ul></div>
+      <div class="phase-card"><div class="ph-num">I3</div><h4>语音助教</h4><ul><li>文字先行+朗读跟随（UX-6）</li><li>voice 标记会话（D-2）</li><li>A/B 验证出结论</li></ul></div>
+      <div class="phase-card"><div class="ph-num">后续</div><h4>引擎正式化</h4><ul><li>harness 全面接入</li><li>03-modules.md 迁移路线</li><li>复习队列（N-4）</li></ul></div>
+    </div>
+
+    <h3>MVP 验收总纲</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon blue">①</div><h4>故事验收</h4><p>US-1~US-4 全部可演示；《资本论》8 讲全渲染、锚点完整。</p></div>
+      <div class="card"><div class="card-icon amber">②</div><h4>划线质量</h4><p>划线提问 20 轮：回答基于锚点上下文，引用回链 ≥80% 可定位。</p></div>
+      <div class="card"><div class="card-icon green">③</div><h4>语音质量</h4><p>语音 10 轮：转写→回答→TTS 闭环，打断正常，切换延续；A/B 出结论。</p></div>
+      <div class="card"><div class="card-icon purple">④</div><h4>引擎可换</h4><p>引擎接口可切换（harness ↔ DeepSeek 直连）无需改前端。</p></div>
+      <div class="card"><div class="card-icon red">⑤</div><h4>预算纪律</h4><p>单次提问注入 ≤ 2K tokens（L0 常注 + 按需工具）。</p></div>
+    </div>
+
+    <h3>非功能要求</h3>
+    <table>
+      <thead><tr><th>项</th><th>要求</th></tr></thead>
+      <tbody>
+        <tr><td>流式体验</td><td>首字 &lt; 1.5s，SSE 无卡顿</td></tr>
+        <tr><td>注入预算</td><td>L0 常注 ≤ 500 tokens；单次提问总注入 ≤ 2K（工具结果除外）</td></tr>
+        <tr><td>首屏</td><td>学习页首屏 &lt; 2s（本地教材）</td></tr>
+        <tr><td>网络</td><td>全部依赖国内可用（语音/模型走火山/阿里/DeepSeek）</td></tr>
+        <tr><td>兼容</td><td>Chrome/Edge 桌面优先</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" id="appendix">
+    <span class="section-label">Appendix</span>
+    <h2>与旧文档的继承关系</h2>
+    <table>
+      <thead><tr><th>旧文档</th><th>继承/取代</th></tr></thead>
+      <tbody>
+        <tr><td>02-prd.md（v1 完整 PRD）</td><td>产品理念/里程碑框架被继承；定位与功能范围被本文取代</td></tr>
+        <tr><td>07-mvp-prd.md（MVP 初稿）</td><td>用户故事/验收框架被继承；契约按 D-1~D-10 更新</td></tr>
+        <tr><td>04 / 05 / 06</td><td>继续有效（学习页规格/教材格式/执行顺序）</td></tr>
+      </tbody>
+    </table>
+    <div class="success-box"><strong>本版新增：</strong>§3 新基座技术决策（D-1~D-10）、§4 UX 优化意见（15 项）、§5.2 新增功能建议（N-1~N-6）。</div>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 1 讲 · 导论 — 《资本论》精读教学卡片</title>
+<style>
+  :root {
+    --pine: #1f3d33; --pine-deep: #152b23; --parchment: #f2ead6;
+    --ink: #24211b; --ink-soft: #57503f; --ink-faint: #8a7f66;
+    --gold: #a8842c; --gold-bright: #c9a94f; --oxblood: #6e2b25;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --mono: "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: var(--serif); color: var(--ink); overflow: hidden; background: var(--parchment); }
+  .layout { display: flex; height: 100vh; }
+  .toc {
+    width: 300px; flex-shrink: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 18px),
+      linear-gradient(180deg, var(--pine), var(--pine-deep));
+    border-right: 3px solid var(--gold);
+    display: flex; flex-direction: column; padding: 30px 24px; color: #e8dfc6;
+  }
+  .toc .series { font-size: 11px; letter-spacing: .35em; color: var(--gold-bright); }
+  .toc .book { font-size: 15px; letter-spacing: .2em; color: #d8cba0; margin-top: 6px; }
+  .toc .lecture {
+    font-size: 24px; font-weight: 700; margin-top: 14px; line-height: 1.45; color: #f4ecd6;
+    border-top: 1px solid rgba(201,169,79,.5); border-bottom: 1px solid rgba(201,169,79,.5); padding: 14px 0;
+  }
+  .toc .lecture small { display: block; font-size: 12px; color: #b3a67f; font-weight: 400; margin-top: 6px; letter-spacing: .12em; }
+  .toc ol { list-style: none; margin-top: 20px; flex: 1; overflow-y: auto; }
+  .toc li { display: flex; align-items: baseline; gap: 10px; padding: 9px 10px; cursor: pointer; border-radius: 4px; font-size: 13.5px; color: #cfc4a4; transition: background .2s, color .2s; }
+  .toc li .no { font-family: var(--mono); font-size: 11px; color: var(--gold-bright); min-width: 26px; }
+  .toc li:hover { background: rgba(201,169,79,.12); }
+  .toc li.active { background: var(--gold); color: #1c1a12; font-weight: 700; }
+  .toc li.active .no { color: #4d3d10; }
+  .toc .foot { font-size: 11px; color: #9a8f6f; margin-top: 14px; line-height: 1.8; border-top: 1px dashed rgba(201,169,79,.4); padding-top: 10px; }
+  .stage { flex: 1; display: flex; flex-direction: column; position: relative; }
+  .progress { height: 3px; background: rgba(36,33,27,.07); }
+  .progress .bar { height: 100%; width: 0; background: var(--gold); transition: width .5s cubic-bezier(.4,0,.2,1); }
+  .viewport { flex: 1; overflow-y: auto; padding: 40px 48px 24px; scroll-behavior: smooth; }
+  .card { display: none; max-width: 760px; margin: 0 auto; }
+  .card.show { display: block; animation: rise .4s cubic-bezier(.22,1,.36,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 11.5px; letter-spacing: .35em; color: var(--gold); font-weight: 700; }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: rgba(168,132,44,.35); }
+  .card h1 { font-size: 29px; margin: 14px 0 8px; letter-spacing: .02em; line-height: 1.4; }
+  .card .subtitle { color: var(--ink-faint); font-size: 13px; margin-bottom: 30px; letter-spacing: .06em; border-bottom: 1px solid #d8cba6; padding-bottom: 18px; }
+  .card h2 { font-size: 18.5px; margin: 36px 0 14px; padding-left: 12px; line-height: 1.5; border-left: 3px solid var(--gold); }
+  .card p { font-size: 16.5px; line-height: 2.25; margin: 16px 0; text-align: justify; }
+  .card p b { color: var(--pine-deep); }
+  .card ol { margin: 12px 0 16px 26px; }
+  .card li { font-size: 16px; line-height: 2.15; margin: 8px 0; text-align: justify; }
+  .card li b { color: var(--pine-deep); }
+  .quote { margin: 22px 0 22px 4px; padding: 2px 0 2px 24px; border-left: 2px solid var(--gold); }
+  .quote p { font-size: 17px; line-height: 2.3; color: #38331f; margin: 6px 0; text-indent: 0; }
+  .quote p b { color: var(--pine-deep); }
+  .quote .src { font-size: 12px; color: var(--ink-faint); text-align: right; letter-spacing: .08em; margin-top: 6px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .3em; color: var(--oxblood); margin: 30px 0 4px; }
+  .archive { margin: 24px 0; border-top: 2px solid var(--ink); }
+  .archive .dateline { font-family: var(--mono); font-size: 12.5px; color: var(--oxblood); margin: 16px 0 0; font-weight: 700; letter-spacing: .05em; }
+  .archive p { font-size: 15.5px; line-height: 2.1; margin: 4px 0 0; }
+  .archive .end { border-bottom: 1px solid var(--ink); margin-top: 18px; }
+  .versus { display: flex; gap: 28px; margin: 24px 0; padding: 20px 0; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; }
+  .versus .col { flex: 1; }
+  .versus .cap { font-size: 15px; font-weight: 700; color: var(--pine-deep); margin-bottom: 8px; }
+  .versus .col.right .cap { color: var(--oxblood); }
+  .versus p { font-size: 15px; line-height: 2.1; margin: 6px 0; }
+  .seminar { margin-top: 28px; padding: 18px 22px; border: 1px dashed rgba(31,61,51,.45); }
+  .seminar .tag { color: var(--pine); font-weight: 700; letter-spacing: .25em; font-size: 12.5px; }
+  .seminar p { font-size: 15.5px; line-height: 2.15; margin: 8px 0; }
+  .recap { margin-top: 36px; padding-top: 18px; border-top: 2.5px solid var(--pine); }
+  .recap .tag { color: var(--gold); letter-spacing: .3em; font-size: 12px; font-weight: 700; }
+  .recap p { font-size: 16px; line-height: 2.25; margin-top: 10px; }
+  .recap p b { color: var(--pine-deep); }
+  .timeline { margin: 18px 0; }
+  .timeline .row { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px dotted #c9bd9b; font-size: 14.5px; line-height: 1.9; }
+  .timeline .yr { font-family: var(--mono); font-weight: 700; color: var(--oxblood); min-width: 92px; flex-shrink: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th { background: none; color: var(--pine-deep); padding: 8px 12px; text-align: left; font-weight: 700; letter-spacing: .05em; border-bottom: 2px solid var(--pine); }
+  td { padding: 10px 12px; border-bottom: 1px solid #ddd2b4; vertical-align: top; line-height: 1.85; }
+  .hook { margin-top: 32px; font-size: 15.5px; color: var(--ink-soft); border-top: 1px solid #d8cba6; padding-top: 16px; line-height: 2; }
+  .hook b { color: var(--oxblood); }
+  .navbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 48px 20px; border-top: 1px solid #d8cba6; }
+  .navbtn { font-family: var(--serif); font-size: 15px; letter-spacing: .12em; background: none; border: 1.5px solid var(--pine); color: var(--pine); padding: 10px 26px; cursor: pointer; transition: all .25s; }
+  .navbtn:hover:not(:disabled) { background: var(--pine); color: #f2ead6; }
+  .navbtn:disabled { opacity: .3; cursor: default; }
+  .navbtn.next { background: var(--pine); border-color: var(--pine-deep); color: #f2ead6; }
+  .navbtn.next:hover:not(:disabled) { background: var(--pine-deep); }
+  .dots { display: flex; gap: 10px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(36,33,27,.16); cursor: pointer; transition: all .3s; }
+  .dot.on { background: var(--gold); transform: scale(1.4); }
+  .hint-keys { font-size: 11px; color: var(--ink-faint); letter-spacing: .1em; text-align: center; }
+  .toc .home {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 16px 0 2px; padding: 9px 12px; border-radius: 4px;
+    border: 1px dashed rgba(201,169,79,.55); color: #d8cba0; text-decoration: none;
+    font-size: 12.5px; letter-spacing: .12em; transition: all .2s;
+  }
+  .toc .home:hover { background: rgba(201,169,79,.15); color: #f4ecd6; }
+  .teach { margin-top: 28px; padding: 12px 16px; border: 1px dashed #c9bd9b; font-size: 12.5px; color: var(--ink-faint); line-height: 1.95; }
+  .teach .t { color: var(--gold); font-weight: 700; letter-spacing: .18em; margin-right: 6px; }
+  .formula { margin: 22px 0; text-align: center; font-size: 17.5px; padding: 16px 10px; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; letter-spacing: .03em; }
+  .formula b { color: var(--oxblood); }
+  .formula .cap { display: block; font-size: 12px; color: var(--ink-faint); margin-top: 8px; letter-spacing: .1em; }
+  @media (max-width: 900px) {
+    .toc { display: none; } .viewport { padding: 24px 18px; }
+    .versus { flex-direction: column; gap: 14px; } .navbar { padding: 12px 16px; }
+  }
+</style>
+<style>
+html,body{height:auto!important;overflow:auto!important}
+body{overflow:visible!important}
+.layout{display:block!important;height:auto!important}
+.stage{display:block!important}
+.viewport{overflow:visible!important;height:auto!important;padding:36px 48px 80px}
+.card{display:block!important;margin-bottom:64px;border-bottom:1px dashed #d8cba6;padding-bottom:48px}
+.card:last-child{border-bottom:none}
+</style></head>
+<body>
+<div class="layout">
+  
+  <main class="stage">
+    
+    <div class="viewport" id="viewport">
+<section class="card show" id="card-0">
+  <div class="kicker">导 学</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b0">这门课怎么读</h1>
+  <div class="subtitle">第 1 讲 · 导论 —— 为什么今天还要读《资本论》 ｜ 建议学时 2.5 小时</div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b1">欢迎来到《资本论》精读课。在翻开正文之前，我们要先回答三个更根本的问题：<b>这本书研究什么？它用什么方法研究？一百五十年后的今天，为什么还要读它？</b>这一讲不急于进入任何经济学概念——弄清楚门在哪里，比急着进门更重要。</p>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b2">这门课的读法需要先说清楚。它不是一门刷考点的应试课，而是一门经典精读课。每一讲都遵循同一个节奏：从一个<b>当代的现实回声</b>进入问题，然后坐下来逐段精读原著——所有论断都要求回到文本依据；接着是开放的课堂研讨，鼓励不同立场交锋；最后以「百年之后」收尾，用一百五十年来的历史事件检验本讲的理论——<b>应验的如实讲，受挑战的也如实讲</b>。</p>
+
+  <h2 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b3">本讲地图</h2>
+  <table data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b4">
+    <tbody><tr><th style="width:60px">卡片</th><th>论证步骤</th><th style="width:110px">掌握要求</th></tr>
+    <tr><td>一</td><td>一个反常的现象：2008 年《资本论》脱销</td><td>了解</td></tr>
+    <tr><td>二</td><td>它研究的不是"经济学"，而是一个历史形态</td><td>理解</td></tr>
+    <tr><td>三</td><td>一个 1867 年的研究，凭什么有普遍性</td><td>理解</td></tr>
+    <tr><td>四</td><td>方法：抽象力 · 从抽象上升到具体 · 批判的辩证法</td><td>理解</td></tr>
+    <tr><td>五</td><td>四十年成书史与三卷地图</td><td>了解</td></tr>
+    <tr><td>六</td><td>复活曲线：一百五十年的应验与挑战</td><td>理解</td></tr>
+    <tr><td>七</td><td>两条阅读路径与笔记法</td><td>掌握</td></tr>
+  </tbody></table>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b5">卡片适合通读两遍：第一遍建立地图，第二遍对着研讨题自测——能引着原文把道理讲出来，才算学会。</p>
+</section>
+<section class="card" id="card-1">
+  <div class="kicker">第 一 步 · 现 象</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b6">一个反常的现象</h1>
+  <div class="subtitle">2008 年 9 月 · 雷曼兄弟倒闭那一周</div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b7">这门课从一个反常的现象讲起。2008 年 9 月 15 日，拥有一百五十八年历史的雷曼兄弟银行宣布破产，全球金融体系站到了悬崖边上。就在风暴席卷欧美之际，发生了一件让出版商措手不及的事：德国各地书店的《资本论》卖断了货。柏林的卡尔·迪茨出版社——《资本论》学术版的出版方——当年的销量达到上年的三倍，这是两德统一以来从未有过的行情。同一时期，漫画版《资本论》登上了日本书店的畅销榜；而在巴黎，有人拍到法国总统萨科齐手里也捧着一本《资本论》。</p>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b8">请停下来想一想这件事的反常之处。危机爆发的时候，人们不去读最新的金融工程教材，反而回头去翻一本 1867 年出版的德文旧书——<b>他们究竟在找什么？</b>一本被反复宣布"过时"的著作，为什么总在资本主义世界剧烈震动的时刻，被重新从书架上取下来？</p>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b9">这个问题没有标准答案，但它可以充当这门课的入口。要回答它，我们得先弄清三件事：这本书研究什么，它用什么方法研究，以及它在一百五十年里经历了什么。这正是本讲接下来的三段路程。</p>
+
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b10">我们从第一件事开始——<b>这本书到底研究什么？</b>答案可能会出乎你的意料。</div>
+</section>
+<section class="card" id="card-2">
+  <div class="kicker">第 二 步 · 研 究 对 象</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b11">它研究的不是"经济学"，而是一个历史形态</h1>
+  <div class="subtitle">第一版序言 · 选读</div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b12">先给出本讲的第一个论点：《资本论》研究的并不是一般意义上的"经济"，而是一个特定的历史形态。这不是后人的解读，而是马克思本人划定的边界——</p>
+
+  <div class="quote" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b13">
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b14">我要在本书研究的，是<b>资本主义生产方式</b>以及和它相适应的<b>生产关系和交换关系</b>。</p>
+    <div class="src">《资本论》第一卷 · 第一版序言</div>
+  </div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b15">这句话值得逐词咀嚼。马克思没有说自己研究的是"经济规律"，更不是"发财致富的学问"。他给出的是三个层层嵌套的概念：生产方式，说的是人们怎样组织生产；生产关系，说的是谁占有生产资料、谁不得不出卖劳动力；交换关系，说的是产品怎样流通和分配。而"资本主义"这个定语绝不是可有可无的装饰——它声明本书研究的不是一切社会的经济，而是<b>这一个特定历史阶段</b>的经济形态。</p>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b16">这意味着什么？意味着《资本论》的结论是<b>历史性的结论</b>：它描述的是一套有出生、有发展、有终结的制度，而不是什么永恒的自然秩序。马克思在同一篇序言里说，本书的最终目的是揭示现代社会的经济<b>运动</b>规律——请记住"运动"两个字，他研究的不是一张静态的结构图，而是一个正在生成、发展、并走向自我否定的过程。他紧接着补充，一个社会即使探索到了自身的运动规律，"还是既不能跳过也不能用法令取消自然的发展阶段。但是它能缩短和减轻分娩的痛苦"——前半句承认规律不以人的意志为转移，后半句又拒绝了消极等待的宿命论。两种最常见的误读，被作者本人在序言里提前堵住了。</p>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b17">被提前堵住的还有第三种误读：把这本书读成道德谴责大全。马克思明确说，"我决不用玫瑰色描绘资本家和地主的面貌。不过这里涉及的人，只是<b>经济范畴的人格化</b>，是一定的阶级关系和利益的承担者"。资本家剥削工人，不是因为心黑，而是位置决定行为；反过来，工人也并不因为道德高尚就天然正确。马克思分析的是结构，不是好人坏人的故事。</p>
+
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b18">理解了研究对象，一个自然的质疑立刻浮现——<b>1867 年的世界大部分地方还不是资本主义社会，这本书凭什么有普遍性？</b></div>
+</section>
+<section class="card" id="card-3">
+  <div class="kicker">第 三 步 · 普 遍 性</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b19">一个 1867 年的研究，凭什么有普遍性</h1>
+  <div class="subtitle">第一版序言 · 选读</div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b20">马克思预料到了这个疑问。他的回答是：资本主义生产方式的典型地点是英国，所以理论阐述主要用英国做例证；但这绝不意味着它只是一部英国经济史——</p>
+
+  <div class="quote" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b21">
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b22">工业较发达的国家向工业较不发达的国家所显示的，只是<b>后者未来的景象</b>。</p>
+    <div class="src">第一版序言</div>
+  </div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b23">当时的英国是唯一完成工业革命的国家——工厂制度、世界市场、产业无产阶级都在那里充分展开，是最好的解剖实验室。而工业落后的国家在英国身上看到的，不是别人的故事，<b>是自己的未来</b>。十九世纪的德国读者在这本书里读到德国的明天，二十世纪的中国读者同样在其中读到了自己。这就是它超越时代与国界的原因：它解剖的是"典型"，而典型总会被后来者一再经历。</p>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b24">所以，"一本 1867 年的书"这个质疑本身就站不住脚——只要它解剖的那种生产方式还在运转、还在向世界更多地方扩展，这本书的保质期就还在。真正的问题不是它"老不老"，而是<b>它解剖得对不对</b>。这个问题只能靠两样东西回答：它的方法是否可靠，以及它是否经得起历史的检验。</p>
+
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b25">先看方法——<b>马克思用什么来解剖这个形态？</b>他自己给出的答案，是一个著名的比喻。</div>
+</section>
+<section class="card" id="card-4">
+  <div class="kicker">第 四 步 · 方 法</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b26">它用什么方法解剖</h1>
+  <div class="subtitle">抽象力 · 从抽象上升到具体 · 辩证法</div>
+
+  <div class="quote" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b27">
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b28">分析经济形式，既不能用显微镜，也不能用化学试剂。二者都必须用<b>抽象力</b>来代替。而对资产阶级社会说来，劳动产品的商品形式，或者商品的价值形式，就是经济的<b>细胞形式</b>。</p>
+    <div class="src">第一版序言</div>
+  </div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b29">物理学研究有仪器可用，经济学没有——它的仪器是抽象力：从纷繁的现实中抽出最简单的规定，再一步步把复杂的规定加回来。而这个"最简单的规定"就是商品。正如生物学家从细胞开始解剖生命，马克思从商品开始解剖资本主义。全书为什么以商品开篇，道理就在这里。</p>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b30">到了第二版跋，这个方法被说得更完整。马克思区分了两条方向相反的路。<b>研究的路</b>是从具体到抽象——"研究必须充分地占有材料，分析它的各种发展形式，探寻这些形式的内在联系"，他自己就是这样扎进大英博物馆的工厂视察员报告和统计蓝皮书里，把材料吃透的。而<b>叙述的路</b>是从抽象到具体——写出来的时候，从"商品"这个最抽象的规定出发，一章一章上升到货币、资本、积累这些越来越具体、越来越接近现实表面的范畴。初读《资本论》的人常常惊讶：他怎么从这么简单的商品推出这么多东西？这正是"从抽象上升到具体"的叙述魔力，也是全书的建筑学。</p>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b31">与叙述方法相连的是全书的逻辑顺序。商品、货币、资本在书中的出场次序，既是逻辑推演的次序，也是历史发生的次序——先有简单的商品交换，后有货币，资本登场最晚。范畴的排列本身就是一部压缩的历史，这叫<b>逻辑与历史相统一</b>。</p>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b32">方法的背后是世界观。马克思公开承认自己是黑格尔的学生，同时声明把黑格尔的辩证法"倒转过来"——观念不是世界的创造主，"观念的东西不外是移入人的头脑并在人的头脑中改造过的物质的东西而已"。倒转之后的辩证法是什么脾气？</p>
+
+  <div class="quote" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b33">
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b34">辩证法不崇拜任何东西，按其本质来说，它是<b>批判的和革命的</b>。</p>
+    <div class="src">第二版跋</div>
+  </div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b35">译成大白话：资本主义不是永恒的自然秩序，而是一种有出生、有死亡的历史形态。书中对每一个范畴的分析，都同时包含着对它历史暂时性的分析——承认它此刻的合理性，同时指出它必然灭亡的命运。这就是这本书让一百多年来的卫道士始终坐立不安的原因。</p>
+
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b36">对象清楚了，方法也清楚了。那么——<b>这样一本书，是在什么处境下、用多长时间写出来的？</b></div>
+</section>
+<section class="card" id="card-5">
+  <div class="kicker">第 五 步 · 成 书 史</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b37">这本书是怎么写成的</h1>
+  <div class="subtitle">从大英博物馆到汉堡出版社 · 四十年</div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b38">马克思 1843 年在巴黎开始研究政治经济学，那一年他二十五岁。定居伦敦之后，他成了大英博物馆阅览室的常客，为这本书准备了二十四年。然而 1867 年第一卷出版之后，他再也没能出版任何一卷——1883 年他逝世时，桌上堆着的是大量未完成的手稿。</p>
+
+  <div class="timeline">
+    <div class="row"><span class="yr">1843</span><span>马克思开始研究政治经济学（巴黎时期）</span></div>
+    <div class="row"><span class="yr">1850</span><span>定居伦敦，大英博物馆研读，留下数十本笔记</span></div>
+    <div class="row"><span class="yr">1857–58</span><span>《政治经济学批判大纲》——全书最早雏形</span></div>
+    <div class="row"><span class="yr">1867.9.14</span><span><b>《资本论》第一卷在汉堡出版</b>，首印一千册</span></div>
+    <div class="row"><span class="yr">1883</span><span>马克思逝世，留下大量未完成手稿</span></div>
+    <div class="row"><span class="yr">1885</span><span>恩格斯整理出版第二卷（资本的流通过程）</span></div>
+    <div class="row"><span class="yr">1894</span><span>恩格斯整理出版第三卷（资本主义生产的总过程）</span></div>
+    <div class="row"><span class="yr">1905–10</span><span>考茨基整理《剩余价值理论》（常称"第四卷"）</span></div>
+  </div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b39">这段历史留下三个必须知道的事实。其一，<b>马克思生前只出版了第一卷</b>——我们在上卷里读到的每一个字都经过作者本人反复打磨，而中、下卷带有程度不同的编辑介入。其二，<b>这本书是在贫困中写成的</b>，马克思一家靠恩格斯从曼彻斯特寄来的钱维生；一个研究了一辈子资本的人，自己最缺的就是资本。其三，<b>这本书是未完成的</b>——《资本论》不是一座封闭的神殿，而是一处开放的工地。</p>
+
+  <h2 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b40">三卷地图</h2>
+  <table data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b41">
+    <tbody><tr><th>卷次</th><th>标题</th><th>回答的问题</th></tr>
+    <tr><td>第一卷（本课程）</td><td>资本的生产过程</td><td>剩余价值<b>从哪里来</b>？</td></tr>
+    <tr><td>第二卷（中卷课程）</td><td>资本的流通过程</td><td>剩余价值<b>如何实现</b>？</td></tr>
+    <tr><td>第三卷（下卷课程）</td><td>资本主义生产的总过程</td><td>剩余价值<b>如何分割</b>？</td></tr>
+  </tbody></table>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b42">记法很简单：上卷进工厂，中卷上市场，下卷入账房。第一卷共七篇二十五章，主线只有一条：<b>追踪剩余价值</b>——从商品这个细胞出发，找到它的源泉，看清它的生产，拆穿它的伪装，最后看它的滚雪球。此后每一讲，都是在这条主线上向前推进一步。</p>
+
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b43">书写成了，也留下了未完成的工地。那么它出版之后的命运如何——<b>它在一百五十年里经历了什么？</b>这就回到了本讲开场那个反常的现象。</div>
+</section>
+<section class="card" id="card-6">
+  <div class="kicker">第 六 步 · 百 年 之 后</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b44">它后来经历了什么</h1>
+  <div class="subtitle">复活曲线：一部著作的命运，贴着危机周期起伏</div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b45">把《资本论》出版后一百五十年的命运画成一条曲线，一个耐人寻味的规律就浮现出来。</p>
+
+  <div class="archive">
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b46">1867 · 汉堡</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b47">第一卷出版，起初几乎无人问津。马克思自嘲写书所得不够付写作期间抽掉的雪茄钱。</p>
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b48">1871 · 巴黎公社</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b49">销量第一次抬头。</p>
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b50">1930s · 大萧条</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b51">第一次全球性阅读潮，各国译本纷纷涌现。</p>
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b52">1968 · 五月风暴</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b53">欧洲学生运动的案头书。</p>
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b54">1989–91 · 苏东剧变</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b55">"过时论"达到顶点，"历史终结"的说法大行其道。</p>
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b56">2008 · 金融危机</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b57">德国销量三倍，日本漫画版畅销，萨科齐摆拍阅读。</p>
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b58">2013 · 巴黎</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b59">第一卷 1867 年汉堡首版入选联合国教科文组织《世界记忆名录》。</p>
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b60">2020s · 贫富分化与平台经济</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b61">新一轮年轻的读者。</p>
+    <div class="end"></div>
+  </div>
+
+  <div class="versus">
+    <div class="col" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b62">
+      <div class="cap">应验的一面</div>
+      <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b63">本书预言自己研究的对象会产生周期性危机，而它自身的命运曲线恰好贴着危机周期起伏——一个奇特的"元应验"。每逢危机，主流经济学忙于解释"这次不一样"，《资本论》的读者却在读"为什么每次都一样"。</p>
+    </div>
+    <div class="col right" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b64">
+      <div class="cap">受挑战的一面</div>
+      <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b65">"复活"也可能只说明它是情绪慰藉品——人们愤怒时需要一部表达愤怒的经典。何况被引用得多不等于被验证得多：危机与贫困化的具体机制是否预言准确，要在第 5、8 讲用史实逐条检验，不能靠销量曲线论证。</p>
+    </div>
+  </div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b66">我们把这个问题先记下来——它会在课程后半程得到真正的回答。一部被反复"宣布死亡又复活"的著作，至少值得我们花八次课弄清它<b>到底说了什么</b>，而不是只听说它说了什么。</p>
+
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b67">那么，最后剩一个实际问题——<b>这么厚的书，我们从哪儿读起？</b></div>
+</section>
+<section class="card" id="card-7">
+  <div class="kicker">第 七 步 · 阅 读 策 略</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b68">我们怎么读这本书</h1>
+  <div class="subtitle">作者的预警 · 两条路径 · 笔记法 ｜ 附研讨与作业</div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b69">先听作者本人的预警：</p>
+
+  <div class="quote" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b70">
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b71">万事开头难，每门科学都是如此。所以本书第一章，特别是分析商品的部分，是<b>最难理解的</b>。</p>
+    <div class="src">第一版序言</div>
+  </div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b72">开头最难，这是马克思亲口承认的。围绕怎么开头，历来有两条路径，按自己的体质自选：</p>
+
+  <div class="versus">
+    <div class="col" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b73">
+      <div class="cap">路径 A · 顺序精读派</div>
+      <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b74">从第一章硬啃，地基牢靠，但许多人倒在价值形式分析那一节。马克思本人的劝告是：这一节篇幅很小，初读时不妨先放过去，读到后面再回头。</p>
+    </div>
+    <div class="col right" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b75">
+      <div class="cap">路径 B · 历史切入派</div>
+      <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b76">推荐给零基础听众：先读叙事性强的章节——"工作日""原始积累"——那里有血有肉、有故事有冲突，先建立兴趣和问题意识，再回头攻打第一章的概念高地。</p>
+    </div>
+  </div>
+
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b77">本课程的整体编排就按第二条路径的精神设计：每一个概念难点，都配有现实回声做引子。无论走哪条路径，课程统一要求一种笔记法：每讲一页，只记两样东西——<b>一句原文摘抄</b>（注明章节），和<b>一个你仍然不同意的点</b>。八讲下来，结业论文将从这八页笔记里长出来。</p>
+
+  <div class="recap">
+    <span class="tag">本 讲 回 顾</span>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b78">《资本论》研究的是<b>资本主义生产方式及其生产关系、交换关系</b>——一个历史形态，不是永恒自然；它批判的是关系与结构，人是"经济范畴的人格化"；它的方法是用<b>抽象力</b>代替显微镜，在叙述上<b>从抽象上升到具体</b>，在世界观上认定辩证法是<b>批判的和革命的</b>。而它出版后一百五十年的复活曲线紧贴危机周期起伏——这个现象本身，就是我们留给自己的第一道研讨题。</p>
+  </div>
+
+  <div class="seminar" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b79">
+    <span class="tag">课堂研讨与课后作业</span>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b80">研讨：① 回到开场的现象——如果这本书研究的是"生产方式"，那么只要这种生产方式还在，它的保质期是否就还在？② 《资本论》是经济学著作、哲学著作，还是政治纲领？三选一，并用本讲引过的原文辩护。</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b81">作业：写下你来读这门课的<b>三个疑问</b>（结业研讨时回头看）；精读第一版序言、第二版跋全文；从中摘一句最打动你的原文，写一百字理由，记入读书笔记第一页。</p>
+  </div>
+
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b82">下一讲进入正文第一章——商品。我们将解剖一双贴牌球鞋，弄清"使用价值"与"价值"这对全书最基础的概念，并回答：<b>商品交换的背后，交换的到底是什么？</b></div>
+</section>
+    </div>
+    <div class="navbar">
+      <button class="navbtn prev" id="prevBtn" disabled="">← 上一张</button>
+      <div class="dots" id="dots"></div>
+      <button class="navbtn next" id="nextBtn">下一张 →</button>
+    </div>
+    <div class="hint-keys">← → 方向键翻页 · 点击左侧目录跳转</div>
+  </main>
+</div>
+
+
+
+</body></html>

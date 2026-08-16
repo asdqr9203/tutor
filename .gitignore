@@ -1,0 +1,16 @@
+# ── 各插件/服务/上游有独立 git 仓库，不纳入本「项目主仓库」 ──
+ai-tutor/
+deepseek-harness/
+focus-reader/
+tutor-voice/
+voice-service/
+
+# ── 工具缓存 / 依赖 ──
+.playwright-mcp/
+.remember/
+node_modules/
+
+# ── 根级临时产物（日志 / 截图 / 试验文件） ──
+/*.log
+/*.png
+/.bisect-*.yml

@@ -1,0 +1,15 @@
+{
+  "bookId": "kapital-vol1",
+  "title": "《资本论》精读 · 上卷",
+  "entry": "index.html",
+  "chapters": [
+    { "id": "lecture-1", "title": "第 1 讲 · 为什么今天还要读《资本论》", "file": "第1讲教学卡片.html" },
+    { "id": "lecture-2", "title": "第 2 讲 · 商品：资本主义社会的细胞", "file": "第2讲教学卡片.html" },
+    { "id": "lecture-3", "title": "第 3 讲 · 货币", "file": "第3讲教学卡片.html" },
+    { "id": "lecture-4", "title": "第 4 讲 · 资本", "file": "第4讲教学卡片.html" },
+    { "id": "lecture-5", "title": "第 5 讲 · 剩余价值", "file": "第5讲教学卡片.html" },
+    { "id": "lecture-6", "title": "第 6 讲 · 机器", "file": "第6讲教学卡片.html" },
+    { "id": "lecture-7", "title": "第 7 讲 · 工资", "file": "第7讲教学卡片.html" },
+    { "id": "lecture-8", "title": "第 8 讲 · 积累", "file": "第8讲教学卡片.html" }
+  ]
+}

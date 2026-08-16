@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 5 讲 · 剩余价值的生产 — 《资本论》精读教学卡片</title>
+<style>
+  :root {
+    --pine: #1f3d33; --pine-deep: #152b23; --parchment: #f2ead6;
+    --ink: #24211b; --ink-soft: #57503f; --ink-faint: #8a7f66;
+    --gold: #a8842c; --gold-bright: #c9a94f; --oxblood: #6e2b25;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --mono: "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: var(--serif); color: var(--ink); overflow: hidden; background: var(--parchment); }
+  .layout { display: flex; height: 100vh; }
+  .toc {
+    width: 300px; flex-shrink: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 18px),
+      linear-gradient(180deg, var(--pine), var(--pine-deep));
+    border-right: 3px solid var(--gold);
+    display: flex; flex-direction: column; padding: 30px 24px; color: #e8dfc6;
+  }
+  .toc .series { font-size: 11px; letter-spacing: .35em; color: var(--gold-bright); }
+  .toc .book { font-size: 15px; letter-spacing: .2em; color: #d8cba0; margin-top: 6px; }
+  .toc .lecture {
+    font-size: 24px; font-weight: 700; margin-top: 14px; line-height: 1.45; color: #f4ecd6;
+    border-top: 1px solid rgba(201,169,79,.5); border-bottom: 1px solid rgba(201,169,79,.5); padding: 14px 0;
+  }
+  .toc .lecture small { display: block; font-size: 12px; color: #b3a67f; font-weight: 400; margin-top: 6px; letter-spacing: .12em; }
+  .toc ol { list-style: none; margin-top: 20px; flex: 1; overflow-y: auto; }
+  .toc li { display: flex; align-items: baseline; gap: 10px; padding: 9px 10px; cursor: pointer; border-radius: 4px; font-size: 13.5px; color: #cfc4a4; transition: background .2s, color .2s; }
+  .toc li .no { font-family: var(--mono); font-size: 11px; color: var(--gold-bright); min-width: 26px; }
+  .toc li:hover { background: rgba(201,169,79,.12); }
+  .toc li.active { background: var(--gold); color: #1c1a12; font-weight: 700; }
+  .toc li.active .no { color: #4d3d10; }
+  .toc .foot { font-size: 11px; color: #9a8f6f; margin-top: 14px; line-height: 1.8; border-top: 1px dashed rgba(201,169,79,.4); padding-top: 10px; }
+  .stage { flex: 1; display: flex; flex-direction: column; position: relative; }
+  .progress { height: 3px; background: rgba(36,33,27,.07); }
+  .progress .bar { height: 100%; width: 0; background: var(--gold); transition: width .5s cubic-bezier(.4,0,.2,1); }
+  .viewport { flex: 1; overflow-y: auto; padding: 40px 48px 24px; scroll-behavior: smooth; }
+  .card { display: none; max-width: 760px; margin: 0 auto; }
+  .card.show { display: block; animation: rise .4s cubic-bezier(.22,1,.36,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 11.5px; letter-spacing: .35em; color: var(--gold); font-weight: 700; }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: rgba(168,132,44,.35); }
+  .card h1 { font-size: 29px; margin: 14px 0 8px; letter-spacing: .02em; line-height: 1.4; }
+  .card .subtitle { color: var(--ink-faint); font-size: 13px; margin-bottom: 30px; letter-spacing: .06em; border-bottom: 1px solid #d8cba6; padding-bottom: 18px; }
+  .card h2 { font-size: 18.5px; margin: 36px 0 14px; padding-left: 12px; line-height: 1.5; border-left: 3px solid var(--gold); }
+  .card p { font-size: 16.5px; line-height: 2.25; margin: 16px 0; text-align: justify; }
+  .card p b { color: var(--pine-deep); }
+  .card ol { margin: 12px 0 16px 26px; }
+  .card li { font-size: 16px; line-height: 2.15; margin: 8px 0; text-align: justify; }
+  .card li b { color: var(--pine-deep); }
+  .quote { margin: 22px 0 22px 4px; padding: 2px 0 2px 24px; border-left: 2px solid var(--gold); }
+  .quote p { font-size: 17px; line-height: 2.3; color: #38331f; margin: 6px 0; text-indent: 0; }
+  .quote p b { color: var(--pine-deep); }
+  .quote .src { font-size: 12px; color: var(--ink-faint); text-align: right; letter-spacing: .08em; margin-top: 6px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .3em; color: var(--oxblood); margin: 30px 0 4px; }
+  .archive { margin: 24px 0; border-top: 2px solid var(--ink); }
+  .archive .dateline { font-family: var(--mono); font-size: 12.5px; color: var(--oxblood); margin: 16px 0 0; font-weight: 700; letter-spacing: .05em; }
+  .archive p { font-size: 15.5px; line-height: 2.1; margin: 4px 0 0; }
+  .archive .end { border-bottom: 1px solid var(--ink); margin-top: 18px; }
+  .versus { display: flex; gap: 28px; margin: 24px 0; padding: 20px 0; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; }
+  .versus .col { flex: 1; }
+  .versus .cap { font-size: 15px; font-weight: 700; color: var(--pine-deep); margin-bottom: 8px; }
+  .versus .col.right .cap { color: var(--oxblood); }
+  .versus p { font-size: 15px; line-height: 2.1; margin: 6px 0; }
+  .seminar { margin-top: 28px; padding: 18px 22px; border: 1px dashed rgba(31,61,51,.45); }
+  .seminar .tag { color: var(--pine); font-weight: 700; letter-spacing: .25em; font-size: 12.5px; }
+  .seminar p { font-size: 15.5px; line-height: 2.15; margin: 8px 0; }
+  .recap { margin-top: 36px; padding-top: 18px; border-top: 2.5px solid var(--pine); }
+  .recap .tag { color: var(--gold); letter-spacing: .3em; font-size: 12px; font-weight: 700; }
+  .recap p { font-size: 16px; line-height: 2.25; margin-top: 10px; }
+  .recap p b { color: var(--pine-deep); }
+  .timeline { margin: 18px 0; }
+  .timeline .row { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px dotted #c9bd9b; font-size: 14.5px; line-height: 1.9; }
+  .timeline .yr { font-family: var(--mono); font-weight: 700; color: var(--oxblood); min-width: 92px; flex-shrink: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th { background: none; color: var(--pine-deep); padding: 8px 12px; text-align: left; font-weight: 700; letter-spacing: .05em; border-bottom: 2px solid var(--pine); }
+  td { padding: 10px 12px; border-bottom: 1px solid #ddd2b4; vertical-align: top; line-height: 1.85; }
+  .hook { margin-top: 32px; font-size: 15.5px; color: var(--ink-soft); border-top: 1px solid #d8cba6; padding-top: 16px; line-height: 2; }
+  .hook b { color: var(--oxblood); }
+  .navbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 48px 20px; border-top: 1px solid #d8cba6; }
+  .navbtn { font-family: var(--serif); font-size: 15px; letter-spacing: .12em; background: none; border: 1.5px solid var(--pine); color: var(--pine); padding: 10px 26px; cursor: pointer; transition: all .25s; }
+  .navbtn:hover:not(:disabled) { background: var(--pine); color: #f2ead6; }
+  .navbtn:disabled { opacity: .3; cursor: default; }
+  .navbtn.next { background: var(--pine); border-color: var(--pine-deep); color: #f2ead6; }
+  .navbtn.next:hover:not(:disabled) { background: var(--pine-deep); }
+  .dots { display: flex; gap: 10px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(36,33,27,.16); cursor: pointer; transition: all .3s; }
+  .dot.on { background: var(--gold); transform: scale(1.4); }
+  .hint-keys { font-size: 11px; color: var(--ink-faint); letter-spacing: .1em; text-align: center; }
+  .toc .home {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 16px 0 2px; padding: 9px 12px; border-radius: 4px;
+    border: 1px dashed rgba(201,169,79,.55); color: #d8cba0; text-decoration: none;
+    font-size: 12.5px; letter-spacing: .12em; transition: all .2s;
+  }
+  .toc .home:hover { background: rgba(201,169,79,.15); color: #f4ecd6; }
+  .teach { margin-top: 28px; padding: 12px 16px; border: 1px dashed #c9bd9b; font-size: 12.5px; color: var(--ink-faint); line-height: 1.95; }
+  .teach .t { color: var(--gold); font-weight: 700; letter-spacing: .18em; margin-right: 6px; }
+  .formula { margin: 22px 0; text-align: center; font-size: 17.5px; padding: 16px 10px; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; letter-spacing: .03em; }
+  .formula b { color: var(--oxblood); }
+  .formula .cap { display: block; font-size: 12px; color: var(--ink-faint); margin-top: 8px; letter-spacing: .1em; }
+  @media (max-width: 900px) {
+    .toc { display: none; } .viewport { padding: 24px 18px; }
+    .versus { flex-direction: column; gap: 14px; } .navbar { padding: 12px 16px; }
+  }
+</style>
+<style>
+html,body{height:auto!important;overflow:auto!important}
+body{overflow:visible!important}
+.layout{display:block!important;height:auto!important}
+.stage{display:block!important}
+.viewport{overflow:visible!important;height:auto!important;padding:36px 48px 80px}
+.card{display:block!important;margin-bottom:64px;border-bottom:1px dashed #d8cba6;padding-bottom:48px}
+.card:last-child{border-bottom:none}
+</style></head>
+<body>
+<div class="layout">
+  
+  <main class="stage">
+    
+    <div class="viewport" id="viewport">
+
+<!-- 卡片 0 导学 -->
+<section class="card show" id="card-0">
+  <div class="kicker">导 学</div>
+  <h1 data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b249">一场关于"几点下班"的争论</h1>
+  <div class="subtitle">第 5 讲 · 剩余价值的生产——工作日的战争 ｜ 原著第 7—11 章 ｜ 建议学时 2.5 小时</div>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b250">上一讲解决了矛盾的入口：资本家买到了劳动力。这一讲走进工厂大门，看生产过程本身——剩余价值究竟如何产生？剥削的程度能否精确计算？以及，围绕工作日长度展开的百年战争，给今天留下了什么。</p>
+  <h2 data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b251">本讲地图</h2>
+  <table data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b252">
+    <tbody><tr><th style="width:60px">卡片</th><th>论证步骤</th><th style="width:110px">掌握要求</th></tr>
+    <tr><td>一</td><td>劳动过程与价值增殖过程的二重统一</td><td>精读</td></tr>
+    <tr><td>二</td><td>不变资本、可变资本与剩余价值率</td><td>精读</td></tr>
+    <tr><td>三</td><td>工作日的界限：权利同权利相对抗</td><td>精读</td></tr>
+    <tr><td>四</td><td>争取正常工作日的斗争与工厂法</td><td>理解</td></tr>
+    <tr><td>五</td><td>百年之后：八小时工作制与 996</td><td>理解</td></tr>
+  </tbody></table>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b253">2019 年，中国互联网行业爆发了一场关于 996 的公开争论。争论中有个耐人寻味的细节：辩护的一方强调"奋斗""选择""高薪补偿"，反对的一方强调"身体""生活""制度"——双方很少意识到，他们争论的是一个有着精确理论名字的问题：<b>工作日的长度</b>。同一个问题，一百八十年前以远为残酷的形式摆在英国工人面前。马克思把第一卷最长的篇幅之一留给了它。</p>
+</section>
+
+<!-- 卡片 1 二重过程 -->
+<section class="card" id="card-1">
+  <div class="kicker">第 一 步 · 生 产 过 程</div>
+  <h1 data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b254">一个过程，两张面孔</h1>
+  <div class="subtitle">第 7 章 · 劳动过程与价值增殖过程</div>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b255">资本主义生产过程是<b>劳动过程与价值增殖过程的统一</b>。先看劳动过程这一面——它是任何社会共有的：劳动者运用劳动资料，作用于劳动对象，生产出使用价值。这一面纯粹是人与自然的关系，换一个社会形态也照样成立。</p>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b256">再看价值增殖过程这一面。资本家购买劳动力，看重的不是鞋或纱，而是劳动力的使用价值——劳动。工人的劳动执行着双重任务：一方面把棉花、纱锭磨损的价值<b>转移</b>到棉纱中，另一方面<b>新创造</b>价值。假定劳动力一天的价值等于六小时劳动，资本家按此价值足额支付——完全等价。但资本家买到的是劳动力一整天的使用权：他会让工人劳动十二小时。前六小时，工人再生产出自己的工资；后六小时，是没有任何等价物回报的劳动——<b>剩余劳动</b>，它凝结为<b>剩余价值</b>。</p>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b257">增殖的秘密全部揭开：剩余价值 = 工人创造的价值 − 劳动力自身的价值。马克思用一个形象的说法概括资本对剩余劳动的渴求：</p>
+  <div class="quote" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b258">
+    <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b259">资本是死劳动，它像吸血鬼一样，只有吮吸活劳动才有生命，<b>吮吸的活劳动越多，它的生命就越旺盛</b>。</p>
+    <div class="src">第 10 章第 1 节</div>
+  </div>
+  <div class="hook" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b260">看清了增殖的来源，就可以给资本内部做一次精确的外科手术——<b>剥削程度如何计算？</b></div>
+</section>
+
+<!-- 卡片 2 精确算法 -->
+<section class="card" id="card-2">
+  <div class="kicker">第 二 步 · 算 法</div>
+  <h1 data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b261">剥削的精确算法</h1>
+  <div class="subtitle">第 8—9 章 · 不变资本、可变资本、剩余价值率</div>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b262">资本家投下的货币分为两部分，在增殖中的作用完全不同：购买生产资料（机器、原料、厂房）的那部分，价值只是<b>转移</b>到产品中，量不变——称为<b>不变资本</b>，记作 c；支付工资的那部分，通过工人的劳动不仅再生产出来，而且带来增殖——称为<b>可变资本</b>，记作 v；增殖额即剩余价值，记作 m。</p>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b263">这个划分的直接后果是一个精确的比率。衡量剥削程度的，不是利润对全部资本的比率，而是：</p>
+  <div class="formula" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b264">
+    剩余价值率 <b>m′ ＝ m ÷ v ＝ 剩余劳动 ÷ 必要劳动</b>
+    <span class="cap">劳动力受资本剥削的程度的准确表现</span>
+  </div>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b265">举例：一个工厂预付资本 100 万元，其中工资 20 万（v），年终产品价值 130 万，则 m = 10 万，m′ = 50%——工人每为自己劳动一小时，就为资本家白干半小时。</p>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b266">注意一个常见的算法陷阱：用 m ÷ (c+v) 算出的 10% 是利润率的外观，它把生产资料也算进分母，<b>系统性地掩盖了剥削程度</b>——同样的数字，50% 与 10%，说的是同一件事，听感完全不同。这个陷阱在第 7 讲和下卷的利润篇还会以别的形式回来。</p>
+  <div class="hook" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b267">有了剩余价值率这把尺子，就能理解——<b>为什么工作日长度会成为战场。</b></div>
+</section>
+
+<!-- 卡片 3 工作日界限 -->
+<section class="card" id="card-3">
+  <div class="kicker">第 三 步 · 界 限</div>
+  <h1 data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b268">工作日的界限</h1>
+  <div class="subtitle">第 10 章 · 权利同权利相对抗</div>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b269">延长工作日，是增加剩余劳动最直接的办法——不必改进技术，不必提高强度，只要劳动时间从十小时变成十二小时，剩余劳动就凭空多出两小时。用这种方法生产的剩余价值，马克思称为<b>绝对剩余价值</b>。</p>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b270">那么工作日该有多长？这里出现了一个罕见的局面：买卖双方各自的权利都成立。资本家说：我按日购买了劳动力，它的使用权就归我一天，我要求尽可能长地使用它——这是买者的权利。工人说：劳动力存在于我的身体中，过度消耗会缩短它的寿命，我要求它的使用不超过正常限度——这是卖者的权利。马克思总结道：</p>
+  <div class="quote" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b271">
+    <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b272">这里出现了二律背反，权利同权利相对抗，而这两种权利都同样是商品交换规律所承认的。在平等的权利之间，<b>力量就起决定作用</b>。</p>
+    <div class="src">第 10 章第 2 节</div>
+  </div>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b273">工作日的长度，因此不是由任何经济公式决定，而是由<b>阶级斗争</b>决定。这是全书最具政治性的结论之一：在最"经济"的问题上，最后的裁决者是力量。</p>
+  <div class="hook" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b274">权利对抗权利，力量决定胜负——那么这场战争<b>实际是怎么打的？</b></div>
+</section>
+
+<!-- 卡片 4 百年战争 -->
+<section class="card" id="card-4">
+  <div class="kicker">第 四 步 · 战 争</div>
+  <h1 data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b275">一场百年的战争</h1>
+  <div class="subtitle">第 10 章 · 工厂视察员报告与工厂法</div>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b276">第十章的余下部分，是全书叙事性最强、也最适合先读的章节。马克思用工厂视察员的蓝皮书报告，记录了这场战争的实况：十九世纪英国的火柴厂、花边业、面包房中，十四小时、十六小时的劳动司空见惯，童工从五六岁开始上工。马克思辛辣地比喻：资本对剩余劳动的渴望，正如狼一般的贪欲，哪怕多吸一小时的血也决不放口。</p>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b277">工人一方则从个别怠工、联合反抗，走向有组织的政治斗争。战争的转折点是一系列<b>工厂法</b>：1833 年英国法令限制童工，1847 年十小时工作日法令通过。马克思把这些法令评价为工人阶级组织起来的首批重大成果——它们证明，工作日的界限不在市场之中，而在<b>政治</b>之中。</p>
+  <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b278">这一结论值得停下来体会：市场内部的等价交换规律解决不了工作日问题，它最终被市场之外的力量——立法与阶级斗争——所规定。这为后面理解福利国家、劳动法的出现埋下了伏笔。</p>
+  <div class="hook" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b279">这场十九世纪的战争，后来谁赢了？<b>八小时工作制的来路与 996 的今世</b>——看检验专栏。</div>
+</section>
+
+<!-- 卡片 5 百年之后 -->
+<section class="card" id="card-5">
+  <div class="kicker">第 五 步 · 百 年 之 后</div>
+  <h1 data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b280">八小时工作制与它的当代敌人</h1>
+  <div class="subtitle">一次几乎字面意义的应验，与一次战场的转移</div>
+  <div class="archive">
+    <p class="dateline" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b281">1847 · 英国</p>
+    <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b282">十小时工作日法令通过——马克思写作时的最新战果。</p>
+    <p class="dateline" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b283">1866 · 美国</p>
+    <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b284">美国工人代表大会把八小时工作制列为核心诉求。</p>
+    <p class="dateline" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b285">1886 · 芝加哥</p>
+    <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b286">干草市场事件把运动推向高潮，五一国际劳动节由此而来。</p>
+    <p class="dateline" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b287">1919 · 日内瓦</p>
+    <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b288">国际劳工组织第一号公约：八小时工作制成为国际标准。</p>
+    <p class="dateline" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b289">2019 · 中国互联网行业</p>
+    <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b290">996 之争：平等的权利再次相对抗，力量再次起决定作用——只是"工作日"被算法拆成了以分钟计的碎片。</p>
+    <div class="end"></div>
+  </div>
+  <div class="versus">
+    <div class="col" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b291">
+      <div class="cap">应验的一面</div>
+      <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b292">围绕工作日长度的斗争确实如马克思预言的那样成为工人运动的核心议题，并以立法形式固化——被整个二十世纪的劳动立法史反复证实。</p>
+    </div>
+    <div class="col right" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b293">
+      <div class="cap">需要分析的一面</div>
+      <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b294">发达国家法定工时持续缩短，部分国家试验四天工作制。但请注意两点：主战场转移到了劳动强度与技术（下一讲的相对剩余价值）；而绝对剩余价值从未消失，只是转移了地点——996、外卖配送时限、全球南方的血汗工厂。</p>
+    </div>
+  </div>
+  <div class="hook" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b295">延长工作日有生理的极限，更有立法的围栏。当"绝对"的路被堵死——<b>资本如何继续增加剩余劳动？</b>下一讲，相对剩余价值登场。</div>
+</section>
+
+<!-- 卡片 6 小结 -->
+<section class="card" id="card-6">
+  <div class="kicker">小 结</div>
+  <h1 data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b296">回顾 · 研讨 · 作业</h1>
+  <div class="subtitle">第 5 讲 · 剩余价值的生产——工作日的战争</div>
+  <div class="recap">
+    <span class="tag">本 讲 回 顾</span>
+    <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b297">资本主义生产过程是劳动过程与价值增殖过程的统一：工人的劳动既转移旧价值，又创造新价值，新价值中超出劳动力价值的部分就是<b>剩余价值</b>。资本按作用分为<b>不变资本 c</b>（只转移）与<b>可变资本 v</b>（能增殖），剥削程度由 <b>m′＝m/v</b> 精确表现。延长工作日生产的是<b>绝对剩余价值</b>；而工作日的界限不由经济公式决定——"在平等的权利之间，力量就起决定作用"。</p>
+  </div>
+  <div class="seminar" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b298">
+    <span class="tag">课堂研讨与课后作业</span>
+    <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b299">研讨：① 马克思时代工人争取八小时工作制，今天我们争论 996——是同一个问题吗？② "机器越先进，工人越轻松"——用 c/v 划分来看站得住脚吗？③ 数据演练：c=80 万，v=20 万，产品价值 130 万，计算 m、m′、m/(c+v)，后两个比率各讲述了什么不同的故事？</p>
+    <p data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b300">作业：精读第 10 章第 1、7 节；完成数据演练并写一百字说明为什么 m/(c+v) 不能表现剥削程度；读书笔记第 5 页。</p>
+  </div>
+  <div class="hook" data-anchor="4e021486-f2df-4da6-b25f-21adf65b74e9:b301">下讲预告：相对剩余价值——协作、分工与机器大工业。以及一个今天重新成为头条的争论：<b>机器究竟排挤工人，还是解放工人？</b></div>
+</section>
+
+    </div>
+    
+    <div class="hint-keys">← → 方向键翻页 · 点击左侧目录跳转</div>
+  </main>
+</div>
+
+
+
+</body></html>

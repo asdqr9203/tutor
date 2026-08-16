@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 6 讲 · 相对剩余价值 — 《资本论》精读教学卡片</title>
+<style>
+  :root {
+    --pine: #1f3d33; --pine-deep: #152b23; --parchment: #f2ead6;
+    --ink: #24211b; --ink-soft: #57503f; --ink-faint: #8a7f66;
+    --gold: #a8842c; --gold-bright: #c9a94f; --oxblood: #6e2b25;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --mono: "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: var(--serif); color: var(--ink); overflow: hidden; background: var(--parchment); }
+  .layout { display: flex; height: 100vh; }
+  .toc {
+    width: 300px; flex-shrink: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 18px),
+      linear-gradient(180deg, var(--pine), var(--pine-deep));
+    border-right: 3px solid var(--gold);
+    display: flex; flex-direction: column; padding: 30px 24px; color: #e8dfc6;
+  }
+  .toc .series { font-size: 11px; letter-spacing: .35em; color: var(--gold-bright); }
+  .toc .book { font-size: 15px; letter-spacing: .2em; color: #d8cba0; margin-top: 6px; }
+  .toc .lecture {
+    font-size: 24px; font-weight: 700; margin-top: 14px; line-height: 1.45; color: #f4ecd6;
+    border-top: 1px solid rgba(201,169,79,.5); border-bottom: 1px solid rgba(201,169,79,.5); padding: 14px 0;
+  }
+  .toc .lecture small { display: block; font-size: 12px; color: #b3a67f; font-weight: 400; margin-top: 6px; letter-spacing: .12em; }
+  .toc ol { list-style: none; margin-top: 20px; flex: 1; overflow-y: auto; }
+  .toc li { display: flex; align-items: baseline; gap: 10px; padding: 9px 10px; cursor: pointer; border-radius: 4px; font-size: 13.5px; color: #cfc4a4; transition: background .2s, color .2s; }
+  .toc li .no { font-family: var(--mono); font-size: 11px; color: var(--gold-bright); min-width: 26px; }
+  .toc li:hover { background: rgba(201,169,79,.12); }
+  .toc li.active { background: var(--gold); color: #1c1a12; font-weight: 700; }
+  .toc li.active .no { color: #4d3d10; }
+  .toc .foot { font-size: 11px; color: #9a8f6f; margin-top: 14px; line-height: 1.8; border-top: 1px dashed rgba(201,169,79,.4); padding-top: 10px; }
+  .stage { flex: 1; display: flex; flex-direction: column; position: relative; }
+  .progress { height: 3px; background: rgba(36,33,27,.07); }
+  .progress .bar { height: 100%; width: 0; background: var(--gold); transition: width .5s cubic-bezier(.4,0,.2,1); }
+  .viewport { flex: 1; overflow-y: auto; padding: 40px 48px 24px; scroll-behavior: smooth; }
+  .card { display: none; max-width: 760px; margin: 0 auto; }
+  .card.show { display: block; animation: rise .4s cubic-bezier(.22,1,.36,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 11.5px; letter-spacing: .35em; color: var(--gold); font-weight: 700; }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: rgba(168,132,44,.35); }
+  .card h1 { font-size: 29px; margin: 14px 0 8px; letter-spacing: .02em; line-height: 1.4; }
+  .card .subtitle { color: var(--ink-faint); font-size: 13px; margin-bottom: 30px; letter-spacing: .06em; border-bottom: 1px solid #d8cba6; padding-bottom: 18px; }
+  .card h2 { font-size: 18.5px; margin: 36px 0 14px; padding-left: 12px; line-height: 1.5; border-left: 3px solid var(--gold); }
+  .card p { font-size: 16.5px; line-height: 2.25; margin: 16px 0; text-align: justify; }
+  .card p b { color: var(--pine-deep); }
+  .card ol { margin: 12px 0 16px 26px; }
+  .card li { font-size: 16px; line-height: 2.15; margin: 8px 0; text-align: justify; }
+  .card li b { color: var(--pine-deep); }
+  .quote { margin: 22px 0 22px 4px; padding: 2px 0 2px 24px; border-left: 2px solid var(--gold); }
+  .quote p { font-size: 17px; line-height: 2.3; color: #38331f; margin: 6px 0; text-indent: 0; }
+  .quote p b { color: var(--pine-deep); }
+  .quote .src { font-size: 12px; color: var(--ink-faint); text-align: right; letter-spacing: .08em; margin-top: 6px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .3em; color: var(--oxblood); margin: 30px 0 4px; }
+  .archive { margin: 24px 0; border-top: 2px solid var(--ink); }
+  .archive .dateline { font-family: var(--mono); font-size: 12.5px; color: var(--oxblood); margin: 16px 0 0; font-weight: 700; letter-spacing: .05em; }
+  .archive p { font-size: 15.5px; line-height: 2.1; margin: 4px 0 0; }
+  .archive .end { border-bottom: 1px solid var(--ink); margin-top: 18px; }
+  .versus { display: flex; gap: 28px; margin: 24px 0; padding: 20px 0; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; }
+  .versus .col { flex: 1; }
+  .versus .cap { font-size: 15px; font-weight: 700; color: var(--pine-deep); margin-bottom: 8px; }
+  .versus .col.right .cap { color: var(--oxblood); }
+  .versus p { font-size: 15px; line-height: 2.1; margin: 6px 0; }
+  .seminar { margin-top: 28px; padding: 18px 22px; border: 1px dashed rgba(31,61,51,.45); }
+  .seminar .tag { color: var(--pine); font-weight: 700; letter-spacing: .25em; font-size: 12.5px; }
+  .seminar p { font-size: 15.5px; line-height: 2.15; margin: 8px 0; }
+  .recap { margin-top: 36px; padding-top: 18px; border-top: 2.5px solid var(--pine); }
+  .recap .tag { color: var(--gold); letter-spacing: .3em; font-size: 12px; font-weight: 700; }
+  .recap p { font-size: 16px; line-height: 2.25; margin-top: 10px; }
+  .recap p b { color: var(--pine-deep); }
+  .timeline { margin: 18px 0; }
+  .timeline .row { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px dotted #c9bd9b; font-size: 14.5px; line-height: 1.9; }
+  .timeline .yr { font-family: var(--mono); font-weight: 700; color: var(--oxblood); min-width: 92px; flex-shrink: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th { background: none; color: var(--pine-deep); padding: 8px 12px; text-align: left; font-weight: 700; letter-spacing: .05em; border-bottom: 2px solid var(--pine); }
+  td { padding: 10px 12px; border-bottom: 1px solid #ddd2b4; vertical-align: top; line-height: 1.85; }
+  .hook { margin-top: 32px; font-size: 15.5px; color: var(--ink-soft); border-top: 1px solid #d8cba6; padding-top: 16px; line-height: 2; }
+  .hook b { color: var(--oxblood); }
+  .navbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 48px 20px; border-top: 1px solid #d8cba6; }
+  .navbtn { font-family: var(--serif); font-size: 15px; letter-spacing: .12em; background: none; border: 1.5px solid var(--pine); color: var(--pine); padding: 10px 26px; cursor: pointer; transition: all .25s; }
+  .navbtn:hover:not(:disabled) { background: var(--pine); color: #f2ead6; }
+  .navbtn:disabled { opacity: .3; cursor: default; }
+  .navbtn.next { background: var(--pine); border-color: var(--pine-deep); color: #f2ead6; }
+  .navbtn.next:hover:not(:disabled) { background: var(--pine-deep); }
+  .dots { display: flex; gap: 10px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(36,33,27,.16); cursor: pointer; transition: all .3s; }
+  .dot.on { background: var(--gold); transform: scale(1.4); }
+  .hint-keys { font-size: 11px; color: var(--ink-faint); letter-spacing: .1em; text-align: center; }
+  .toc .home {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 16px 0 2px; padding: 9px 12px; border-radius: 4px;
+    border: 1px dashed rgba(201,169,79,.55); color: #d8cba0; text-decoration: none;
+    font-size: 12.5px; letter-spacing: .12em; transition: all .2s;
+  }
+  .toc .home:hover { background: rgba(201,169,79,.15); color: #f4ecd6; }
+  .teach { margin-top: 28px; padding: 12px 16px; border: 1px dashed #c9bd9b; font-size: 12.5px; color: var(--ink-faint); line-height: 1.95; }
+  .teach .t { color: var(--gold); font-weight: 700; letter-spacing: .18em; margin-right: 6px; }
+  .formula { margin: 22px 0; text-align: center; font-size: 17.5px; padding: 16px 10px; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; letter-spacing: .03em; }
+  .formula b { color: var(--oxblood); }
+  .formula .cap { display: block; font-size: 12px; color: var(--ink-faint); margin-top: 8px; letter-spacing: .1em; }
+  @media (max-width: 900px) {
+    .toc { display: none; } .viewport { padding: 24px 18px; }
+    .versus { flex-direction: column; gap: 14px; } .navbar { padding: 12px 16px; }
+  }
+</style>
+<style>
+html,body{height:auto!important;overflow:auto!important}
+body{overflow:visible!important}
+.layout{display:block!important;height:auto!important}
+.stage{display:block!important}
+.viewport{overflow:visible!important;height:auto!important;padding:36px 48px 80px}
+.card{display:block!important;margin-bottom:64px;border-bottom:1px dashed #d8cba6;padding-bottom:48px}
+.card:last-child{border-bottom:none}
+</style></head>
+<body>
+<div class="layout">
+  
+  <main class="stage">
+    
+    <div class="viewport" id="viewport">
+
+<!-- 卡片 0 导学 -->
+<section class="card show" id="card-0">
+  <div class="kicker">导 学</div>
+  <h1 data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b297">AI 来了，你会失业还是被解放</h1>
+  <div class="subtitle">第 6 讲 · 相对剩余价值——协作、分工与机器 ｜ 原著第 12—15 章 ｜ 建议学时 2.5 小时</div>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b298">2023 年以来，生成式 AI 的爆发让一个老问题重新成为头条：机器会不会取代人？有趣的是，争论双方使用的概念——"效率提升""岗位替代""人机协作"——几乎都能在一百六十年前的一章书里找到原型：《资本论》第十五章。AI 不是第一次技术冲击，只是最新的一次。要读懂今天的争论，最好的办法是回到第一次系统回答这个问题的文本。</p>
+  <h2 data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b299">本讲地图</h2>
+  <table data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b300">
+    <tbody><tr><th style="width:60px">卡片</th><th>论证步骤</th><th style="width:110px">掌握要求</th></tr>
+    <tr><td>一</td><td>工作日不变时，剩余劳动如何增加</td><td>精读</td></tr>
+    <tr><td>二</td><td>超额剩余价值：个别资本家的动机</td><td>掌握</td></tr>
+    <tr><td>三</td><td>协作 → 分工与工场手工业 → 机器大工业</td><td>理解</td></tr>
+    <tr><td>四</td><td>机器本身 vs 机器的资本主义使用</td><td>精读</td></tr>
+    <tr><td>五</td><td>百年之后：福特制、自动化与 AI 争论重开庭</td><td>理解</td></tr>
+  </tbody></table>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b301">在进入历史之前，先解决一个理论问题：上一讲说到，延长工作日这条路有生理与立法的双重围栏——那么在工作日不变的前提下，资本家如何增加剩余劳动？</p>
+</section>
+
+<!-- 卡片 1 概念 -->
+<section class="card" id="card-1">
+  <div class="kicker">第 一 步 · 概 念 转 换</div>
+  <h1 data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b302">工作日不变，剩余劳动如何增加</h1>
+  <div class="subtitle">第 12 章 · 相对剩余价值的概念</div>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b303">马克思的解法是整个第四篇的起点。一个十二小时的工作日，分为必要劳动（再生产工资的六小时）与剩余劳动（六小时）。工作日总长度动不了，但<b>两个部分的此消彼长</b>可以动：如果必要劳动从六小时缩到四小时，剩余劳动就自动从六小时涨到八小时。</p>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b304">怎样缩短必要劳动？必要劳动时间是再生产劳动力价值所需的时间，而劳动力的价值取决于维持工人生存的生活资料的价值。因此，只要<b>降低生活资料的价值</b>——提高生产生活资料部门的劳动生产率——劳动力价值就下降，必要劳动时间就缩短。马克思定义道：</p>
+  <div class="quote" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b305">
+    <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b306">通过缩短必要劳动时间、相应地改变工作日的两个组成部分的量的比例而生产的剩余价值，叫做<b>相对剩余价值</b>。</p>
+    <div class="src">第 12 章</div>
+  </div>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b307">与上一讲对照着记：绝对剩余价值靠延长工作日（加法），相对剩余价值靠改变工作日内部的比例（乘法）。一个受生理与法律限制，一个几乎不受限制——这就是为什么相对剩余价值成为资本主义成熟阶段的主要方法。</p>
+  <div class="hook" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b308">但这里有一个动机之谜——<b>个别资本家改进技术，主观上并不是为了"降低劳动力价值"。那他图什么？</b></div>
+</section>
+
+<!-- 卡片 2 超额剩余价值 -->
+<section class="card" id="card-2">
+  <div class="kicker">第 二 步 · 动 机</div>
+  <h1 data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b309">超额剩余价值的逻辑</h1>
+  <div class="subtitle">第 12 章 · 个别价值与社会价值</div>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b310">假设社会平均水平下一双鞋含一小时劳动。某厂率先改进设备，一小时产两双——它的个别价值低于社会价值，却仍按社会价值附近的价格出售，差额落入自己口袋。这就是<b>超额剩余价值</b>：率先创新者的超额回报。</p>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b311">但竞争会逼着所有同行跟进。新技术普及之后，鞋的社会价值整体下降，超额剩余价值消失；而当面包、衣物等生活资料部门都经历了同样的普及，劳动力价值随之下降，<b>相对剩余价值就在全社会实现了</b>。</p>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b312">这里有一个优雅的逻辑闭环，值得停下来体会：个别资本家的逐利冲动，无意识地完成了社会整体必要劳动时间的缩短。每个资本家都想跑赢同行，结果是把整个社会的生产率推上台阶——这是马克思笔下"看不见的手"的资本主义版本。技术进步不是资本家的慈善，而是竞争强制下的求生；但它的社会后果，却是整个阶级对剩余劳动的更深榨取。</p>
+  <div class="hook" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b313">这条逻辑不是抽象公式——它在历史上走过三个阶段，<b>每个阶段都改变了工人的命运。</b></div>
+</section>
+
+<!-- 卡片 3 三个阶段 -->
+<section class="card" id="card-3">
+  <div class="kicker">第 三 步 · 三 个 阶 段</div>
+  <h1 data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b314">协作、分工与机器</h1>
+  <div class="subtitle">第 13—15 章 · 相对剩余价值生产的历史展开</div>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b315"><b>简单协作</b>（第 13 章）。许多工人在同一时间、同一场所、为同一资本家协同劳动。协作本身创造了一种新的社会生产力：十个人一起抬一根木头，能完成的不是十份单人劳动的总和。马克思强调，协作中的工人感受到的"集体的力量"，形式上却是<b>资本的力量</b>——因为把他们组织起来的是资本。</p>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b316"><b>分工与工场手工业</b>（第 14 章）。协作的高级形态：一个产品被拆成几十道工序，每个工人终生重复一道。效率惊人——亚当·斯密笔下制针工场的传奇即属此类。但马克思立刻指出代价：工人被固定在单一操作上，<b>分工使工人畸形化</b>，原本完整的技艺被切割成碎片，人成了局部工具。</p>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b317"><b>机器大工业</b>（第 15 章）。质的飞跃。工具从人手中转移到机器机构中，人成了机器的附庸与看管者。马克思用一个对照概括这场转变的残酷性：在工场手工业中，工人是活机构的肢体；在工厂中，存在的是一个死机构，工人作为活的附属物并入其中。</p>
+  <div class="hook" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b318">三个阶段都指向同一个问题——<b>机器对工人到底意味着什么？</b>马克思的回答，需要先做一个关键区分。</div>
+</section>
+
+<!-- 卡片 4 机器 -->
+<section class="card" id="card-4">
+  <div class="kicker">第 四 步 · 关 键 区 分</div>
+  <h1 data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b319">机器的资本主义使用</h1>
+  <div class="subtitle">第 15 章 · 理解 AI 争论的钥匙</div>
+  <div class="quote" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b320">
+    <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b321">因为机器就其本身来说缩短劳动时间，而它的资本主义应用延长工作日；因为机器本身减轻劳动，而它的资本主义应用提高劳动强度；因为机器本身是人对自然力的胜利，而它的资本主义应用使人受自然力奴役……</p>
+    <div class="src">第 15 章第 3 节</div>
+  </div>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b322">这段话值得逐句读。机器作为生产力是中性的、甚至是解放性的——它能缩短劳动、减轻劳动；但在资本主义关系中使用，它服务于一个单一目的：<b>"机器是生产剩余价值的手段"</b>。于是出现悖论：机器越进步，工作日不缩短反而延长（机器昼夜不停，需要人轮班奉陪），劳动不减轻反而强化（流水线节拍由机器设定）。问题不在机器，在<b>谁拥有机器、机器为什么目的运转</b>。</p>
+  <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b323">由此自然引出那场著名的争论。工人阶级的直观反应是敌视机器——十九世纪初的卢德运动捣毁织机。马克思并不同情破坏机器，但他认真对待"机器排挤工人"的命题：纺纱机确实让手工纺纱者失业。资产阶级经济学家则以"补偿理论"回应：机器排挤的劳动会被新部门吸收。马克思承认补偿机制的存在，但指出它的限度与滞后——<b>被排挤的工人往往等不到补偿，就已被抛入产业后备军</b>（第 8 讲将继续追踪这支队伍）。</p>
+  <div class="hook" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b324">这场一百六十年前的争论，今天重新开庭——<b>从福特制到 ChatGPT，证据在谁一边？</b></div>
+</section>
+
+<!-- 卡片 5 百年之后 -->
+<section class="card" id="card-5">
+  <div class="kicker">第 五 步 · 百 年 之 后</div>
+  <h1 data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b325">从福特制到 ChatGPT</h1>
+  <div class="subtitle">一次大规模应验，一次性质未定的当代考验</div>
+  <div class="archive">
+    <p class="dateline" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b326">1913 · 底特律</p>
+    <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b327">福特流水线投产：装配线上的工人终身重复一个动作——"局部工人"的工业完成形态；泰勒制把劳动过程拆解为可测量的动作单元。</p>
+    <p class="dateline" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b328">20 世纪 · 全球制造业</p>
+    <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b329">整个世纪沿着"机器换人"的轨迹前进：汽车厂、电子厂的照片里处处是第十五章的插图。</p>
+    <p class="dateline" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b330">20 世纪后期 · 就业总量之谜</p>
+    <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b331">就业总量并未崩溃——被机器排挤的劳动被服务业、信息产业吸收，补偿机制部分成立。这是马克思低估的一点：技术创造新部门的能力。</p>
+    <p class="dateline" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b332">2023 至今 · 生成式 AI</p>
+    <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b333">自动化与 AI 开始同时覆盖体力劳动与脑力劳动，补偿机制面对无处可去的"双重排挤"——焦虑的实质正在于此。</p>
+    <div class="end"></div>
+  </div>
+  <div class="versus">
+    <div class="col" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b334">
+      <div class="cap">应验的一面</div>
+      <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b335">二十世纪的工业史几乎是这一讲的注脚：福特制、泰勒制、机器换人。马克思关于机器大工业的分析，在每一张工厂照片里都能找到插图。</p>
+    </div>
+    <div class="col right" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b336">
+      <div class="cap">悬而未决的一面</div>
+      <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b337">"机器排挤工人"在局部短期反复应验，长时段看就业总量未崩溃。但请注意：补偿的是数量，不是处境——从工厂出来的工人进入的是更不稳定、更低保障的岗位。AI 时代的判决尚未作出，但"机器本身 vs 机器的资本主义使用"依然是法庭上最清晰的陈词。</p>
+    </div>
+  </div>
+  <div class="hook" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b338">无论绝对还是相对，剩余价值都被生产出来了。但工人的工资条上看不到"剩余价值"四个字——下一讲，我们拆解剥削关系的最后一块遮板：<b>工资形式</b>。</div>
+</section>
+
+<!-- 卡片 6 小结 -->
+<section class="card" id="card-6">
+  <div class="kicker">小 结</div>
+  <h1 data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b339">回顾 · 研讨 · 作业</h1>
+  <div class="subtitle">第 6 讲 · 相对剩余价值——协作、分工与机器</div>
+  <div class="recap">
+    <span class="tag">本 讲 回 顾</span>
+    <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b340">工作日不变时，靠缩短必要劳动时间增加剩余劳动，生产的是<b>相对剩余价值</b>——它通过降低生活资料价值、进而降低劳动力价值来实现。个别资本家追逐<b>超额剩余价值</b>的逐利冲动，无意识地完成了全社会的这个过程。协作、分工、机器大工业是三个历史阶段；而理解机器的关键区分是：<b>机器本身 vs 机器的资本主义使用</b>——问题不在机器，在谁拥有机器、机器为什么目的运转。</p>
+  </div>
+  <div class="seminar">
+    <span class="tag">课堂研讨与课后作业</span>
+    <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b341">研讨：① 技术进步是资本家的"慈善"吗？用超额剩余价值的逻辑说明创新的真正动机。② 先用"机器本身 vs 机器的资本主义使用"重述"AI 会让人失业还是解放人类"，再给出你的立场。③ 各举一个"被技术排挤后被新部门吸收"和"未被吸收"的例子。</p>
+    <p data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b342">作业：精读第 15 章第 3、5 节；访谈一位劳动者，记录其岗位近十年被技术改变的方式（三百字，结业论文可能用到）；读书笔记第 6 页。</p>
+  </div>
+  <div class="hook" data-anchor="8f033953-8fe4-4a17-b38e-dd5f4fb459a9:b343">下讲预告：工资——为什么"多劳多得"这句话有问题？计件制如何在算法时代复活？</div>
+</section>
+
+    </div>
+    <div class="navbar">
+      <button class="navbtn prev" id="prevBtn" disabled="">← 上一张</button>
+      <div class="dots" id="dots"></div>
+      <button class="navbtn next" id="nextBtn">下一张 →</button>
+    </div>
+    <div class="hint-keys">← → 方向键翻页 · 点击左侧目录跳转</div>
+  </main>
+</div>
+
+
+
+</body></html>

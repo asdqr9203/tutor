@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灵动岛语音球 · 样式 Demo</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --card: rgba(255,255,255,.04);
+    --border: rgba(255,255,255,.10);
+    --text: #e8ebf2;
+    --muted: #8a92a6;
+    --brand: #4f8cff;
+    --brand2: #7c5cff;
+    --success: #3ddc97;
+    --gold: #ffb454;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "SF Pro", -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+    background: radial-gradient(1200px 800px at 20% 0%, #161b28 0%, var(--bg) 55%);
+    color: var(--text); min-height: 100vh; padding: 40px 32px;
+  }
+  h1 { font-size: 22px; font-weight: 600; letter-spacing: .02em; margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 32px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 18px;
+    cursor: pointer; transition: transform .2s, border-color .2s; position: relative; overflow: hidden;
+    min-height: 260px; justify-content: center;
+  }
+  .card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.2); }
+  .card .name { position: absolute; top: 14px; left: 16px; font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+  .card .state-tag { position: absolute; top: 14px; right: 16px; font-size: 11px; color: var(--muted); background: rgba(255,255,255,.06); padding: 3px 9px; border-radius: 20px; }
+  .hint { position: absolute; bottom: 12px; font-size: 11px; color: var(--muted); opacity: .7; }
+
+  /* ============ 样式 1：灵动岛药丸 ============ */
+  .island {
+    height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center;
+    transition: all .45s cubic-bezier(.4,0,.2,1); position: relative;
+    background: rgba(20,24,34,.85); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 8px 30px -6px rgba(0,0,0,.6);
+  }
+  .island.idle { width: 52px; }
+  .island.connecting { width: 64px; }
+  .island.listening, .island.speaking { width: 220px; }
+  .island.thinking { width: 130px; }
+  .island canvas { width: 100%; height: 28px; display: block; }
+
+  /* ============ 样式 2：Jarvis 径向频谱环 ============ */
+  .ring { position: relative; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; }
+  .ring canvas { position: absolute; inset: 0; }
+  .ring .core {
+    width: 46px; height: 46px; border-radius: 50%; z-index: 1;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #cfd6e6 100%);
+    box-shadow: 0 0 24px rgba(255,255,255,.25);
+    transition: transform .3s;
+  }
+  .ring.listening .core { animation: pulse-core 1.1s ease-in-out infinite; }
+  @keyframes pulse-core { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+  /* ============ 样式 3：玻璃流光胶囊 ============ */
+  .glass {
+    height: 56px; border-radius: 28px; display: flex; align-items: center; justify-content: center;
+    transition: all .45s cubic-bezier(.4,0,.2,1); position: relative; overflow: hidden;
+    background: linear-gradient(120deg, rgba(79,140,255,.16), rgba(124,92,255,.16));
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,.22);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 34px -8px rgba(79,140,255,.4);
+  }
+  .glass::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%);
+    background-size: 250% 100%; animation: flow 2.4s linear infinite;
+  }
+  @keyframes flow { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+  .glass.idle { width: 56px; }
+  .glass.listening, .glass.speaking { width: 230px; }
+  .glass.thinking { width: 120px; }
+  .glass canvas { width: 100%; height: 32px; display: block; position: relative; z-index: 1; }
+  .glass .dot { width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px rgba(255,255,255,.8); }
+
+  /* ============ 样式 4：全屏字幕蒙版 ============ */
+  .panel { width: 100%; max-width: 340px; text-align: center; }
+  .panel .mini-orb {
+    width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 16px;
+    background: radial-gradient(circle at 35% 30%, #fff, #b9c4e0);
+    box-shadow: 0 0 40px rgba(79,140,255,.5);
+    transition: all .4s;
+  }
+  .panel.listening .mini-orb { animation: breathe 1.2s ease-in-out infinite; box-shadow: 0 0 60px rgba(79,140,255,.7); }
+  .panel.speaking .mini-orb { animation: breathe 0.9s ease-in-out infinite; box-shadow: 0 0 60px rgba(61,220,151,.7); }
+  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .subtitle {
+    font-size: 15px; line-height: 2; color: var(--muted); min-height: 60px;
+    transition: color .3s;
+  }
+  .subtitle .active { color: var(--text); font-weight: 600; }
+  .subtitle .done { color: #565f74; }
+</style>
+</head>
+<body>
+  <h1>灵动岛语音球 · 4 种样式</h1>
+  <div class="sub">点击任意卡片切换六态：idle → connecting → listening → thinking → speaking → degraded → idle</div>
+
+  <div class="gallery">
+
+    <!-- 样式 1：灵动岛药丸 -->
+    <div class="card" data-style="island">
+      <div class="name">① 灵动岛药丸</div>
+      <div class="state-tag" data-tag></div>
+      <div class="island idle" data-orb><canvas></canvas></div>
+      <div class="hint">Dynamic Island · 横向展开</div>
+    </div>
+
+    <!-- 样式 2：Jarvis 径向频谱环 -->
+    <div class="card" data-style="ring">
+      <div class="name">② Jarvis 径向频谱环</div>
+      <div class="state-tag" data-tag></div>
+      <div class="ring idle" data-orb><canvas></canvas><div class="core"></div></div>
+      <div class="hint">24 柱径向 FFT · 环绕</div>
+    </div>
+
+    <!-- 样式 3：玻璃流光胶囊 -->
+    <div class="card" data-style="glass">
+      <div class="name">③ 玻璃流光胶囊</div>
+      <div class="state-tag" data-tag></div>
+      <div class="glass idle" data-orb><canvas></canvas></div>
+      <div class="hint">玻璃拟态 · 渐变流光</div>
+    </div>
+
+    <!-- 样式 4：全屏字幕蒙版 -->
+    <div class="card" data-style="panel">
+      <div class="name">④ 字幕蒙版面板</div>
+      <div class="state-tag" data-tag></div>
+      <div class="panel idle" data-orb>
+        <div class="mini-orb"></div>
+        <div class="subtitle" data-sub>你好，我是你的 AI 助教</div>
+      </div>
+      <div class="hint">全屏沉浸 · 字幕跟读</div>
+    </div>
+
+  </div>
+
+<script>
+const STATES = ['idle','connecting','listening','thinking','speaking','degraded'];
+const SUB_TEXT = '你好，我是你的 AI 助教，这一节讲的是商品的二重性。';
+const cards = [...document.querySelectorAll('.card')];
+
+// 每张卡片一个 canvas 频谱动画
+const anims = cards.map((card, idx) => {
+  const orb = card.querySelector('[data-orb]');
+  const canvas = orb.querySelector('canvas');
+  if (!canvas) return null;
+  const ctx = canvas.getContext('2d');
+  const DPR = window.devicePixelRatio || 1;
+  function size() {
+    const r = canvas.getBoundingClientRect();
+    canvas.width = r.width * DPR; canvas.height = r.height * DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  size();
+  window.addEventListener('resize', size);
+  return { card, orb, ctx, canvas, idx, size };
+});
+
+function drawBars(ctx, w, h, bars, color) {
+  ctx.clearRect(0,0,w,h);
+  const n = bars.length, gap = 2, bw = (w - gap*(n-1)) / n;
+  bars.forEach((v,i) => {
+    const bh = Math.max(3, v * h);
+    const x = i*(bw+gap), y = (h-bh)/2;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x, y, bw, bh, 2);
+    ctx.fill();
+  });
+}
+
+function drawRadial(ctx, w, h, bars, color) {
+  ctx.clearRect(0,0,w,h);
+  const cx = w/2, cy = h/2, R = Math.min(w,h)/2 - 10;
+  const n = bars.length;
+  bars.forEach((v,i) => {
+    const ang = (i/n)*Math.PI*2 - Math.PI/2;
+    const len = 6 + v*(R-14);
+    const x1 = cx + Math.cos(ang)*(R-len);
+    const y1 = cy + Math.sin(ang)*(R-len);
+    const x2 = cx + Math.cos(ang)*(R-2);
+    const y2 = cy + Math.sin(ang)*(R-2);
+    ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  });
+}
+
+function makeBars(n) { return Array.from({length:n}, () => 0.15 + Math.random()*0.2); }
+
+function tick() {
+  anims.forEach((a, i) => {
+    if (!a) return;
+    const card = a.card, orb = a.orb;
+    const state = orb.classList.contains('idle') ? 'idle'
+      : orb.classList.contains('listening') ? 'listening'
+      : orb.classList.contains('speaking') ? 'speaking'
+      : orb.classList.contains('thinking') ? 'thinking'
+      : orb.classList.contains('connecting') ? 'connecting' : 'degraded';
+    const w = a.canvas.width/DPR, h = a.canvas.height/DPR;
+
+    if (state === 'idle' || state === 'degraded' || state === 'connecting') {
+      a.ctx.clearRect(0,0,w,h);
+      return;
+    }
+    const color = state === 'listening' ? 'rgba(79,140,255,.9)' : 'rgba(61,220,151,.9)';
+    const n = a.card.dataset.style === 'ring' ? 24 : 32;
+    const bars = makeBars(n);
+    if (a.card.dataset.style === 'ring') drawRadial(a.ctx, w, h, bars, color);
+    else drawBars(a.ctx, w, h, bars, color);
+  });
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// 状态切换 + 字幕
+const SUB_WORDS = SUB_TEXT.split('');
+
+cards.forEach(card => {
+  let si = 0;
+  card.addEventListener('click', () => {
+    si = (si + 1) % STATES.length;
+    const s = STATES[si];
+    const orb = card.querySelector('[data-orb]');
+    orb.className = orb.className.split(' ')[0] + ' ' + s;
+    card.querySelector('[data-tag]').textContent = s;
+
+    // 样式 4 字幕跟读
+    if (card.dataset.style === 'panel') {
+      const sub = card.querySelector('[data-sub]');
+      if (s === 'speaking') {
+        let wi = 0;
+        clearInterval(card._subTimer);
+        card._subTimer = setInterval(() => {
+          if (wi > SUB_WORDS.length) { clearInterval(card._subTimer); return; }
+          const active = SUB_WORDS.slice(wi, wi+2).join('');
+          const done = SUB_WORDS.slice(0, wi).join('');
+          const rest = SUB_WORDS.slice(wi+2).join('');
+          sub.innerHTML = `<span class="done">${done}</span><span class="active">${active}</span><span>${rest}</span>`;
+          wi += 2;
+        }, 160);
+      } else {
+        clearInterval(card._subTimer);
+        sub.innerHTML = '你好，我是你的 AI 助教';
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>

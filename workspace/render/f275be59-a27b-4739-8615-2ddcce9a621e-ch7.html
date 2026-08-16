@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 8 讲 · 资本的积累 — 《资本论》精读教学卡片</title>
+<style>
+  :root {
+    --pine: #1f3d33; --pine-deep: #152b23; --parchment: #f2ead6;
+    --ink: #24211b; --ink-soft: #57503f; --ink-faint: #8a7f66;
+    --gold: #a8842c; --gold-bright: #c9a94f; --oxblood: #6e2b25;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --mono: "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: var(--serif); color: var(--ink); overflow: hidden; background: var(--parchment); }
+  .layout { display: flex; height: 100vh; }
+  .toc {
+    width: 300px; flex-shrink: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 18px),
+      linear-gradient(180deg, var(--pine), var(--pine-deep));
+    border-right: 3px solid var(--gold);
+    display: flex; flex-direction: column; padding: 30px 24px; color: #e8dfc6;
+  }
+  .toc .series { font-size: 11px; letter-spacing: .35em; color: var(--gold-bright); }
+  .toc .book { font-size: 15px; letter-spacing: .2em; color: #d8cba0; margin-top: 6px; }
+  .toc .lecture {
+    font-size: 24px; font-weight: 700; margin-top: 14px; line-height: 1.45; color: #f4ecd6;
+    border-top: 1px solid rgba(201,169,79,.5); border-bottom: 1px solid rgba(201,169,79,.5); padding: 14px 0;
+  }
+  .toc .lecture small { display: block; font-size: 12px; color: #b3a67f; font-weight: 400; margin-top: 6px; letter-spacing: .12em; }
+  .toc ol { list-style: none; margin-top: 20px; flex: 1; overflow-y: auto; }
+  .toc li { display: flex; align-items: baseline; gap: 10px; padding: 9px 10px; cursor: pointer; border-radius: 4px; font-size: 13.5px; color: #cfc4a4; transition: background .2s, color .2s; }
+  .toc li .no { font-family: var(--mono); font-size: 11px; color: var(--gold-bright); min-width: 26px; }
+  .toc li:hover { background: rgba(201,169,79,.12); }
+  .toc li.active { background: var(--gold); color: #1c1a12; font-weight: 700; }
+  .toc li.active .no { color: #4d3d10; }
+  .toc .foot { font-size: 11px; color: #9a8f6f; margin-top: 14px; line-height: 1.8; border-top: 1px dashed rgba(201,169,79,.4); padding-top: 10px; }
+  .stage { flex: 1; display: flex; flex-direction: column; position: relative; }
+  .progress { height: 3px; background: rgba(36,33,27,.07); }
+  .progress .bar { height: 100%; width: 0; background: var(--gold); transition: width .5s cubic-bezier(.4,0,.2,1); }
+  .viewport { flex: 1; overflow-y: auto; padding: 40px 48px 24px; scroll-behavior: smooth; }
+  .card { display: none; max-width: 760px; margin: 0 auto; }
+  .card.show { display: block; animation: rise .4s cubic-bezier(.22,1,.36,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 11.5px; letter-spacing: .35em; color: var(--gold); font-weight: 700; }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: rgba(168,132,44,.35); }
+  .card h1 { font-size: 29px; margin: 14px 0 8px; letter-spacing: .02em; line-height: 1.4; }
+  .card .subtitle { color: var(--ink-faint); font-size: 13px; margin-bottom: 30px; letter-spacing: .06em; border-bottom: 1px solid #d8cba6; padding-bottom: 18px; }
+  .card h2 { font-size: 18.5px; margin: 36px 0 14px; padding-left: 12px; line-height: 1.5; border-left: 3px solid var(--gold); }
+  .card p { font-size: 16.5px; line-height: 2.25; margin: 16px 0; text-align: justify; }
+  .card p b { color: var(--pine-deep); }
+  .card ol { margin: 12px 0 16px 26px; }
+  .card li { font-size: 16px; line-height: 2.15; margin: 8px 0; text-align: justify; }
+  .card li b { color: var(--pine-deep); }
+  .quote { margin: 22px 0 22px 4px; padding: 2px 0 2px 24px; border-left: 2px solid var(--gold); }
+  .quote p { font-size: 17px; line-height: 2.3; color: #38331f; margin: 6px 0; text-indent: 0; }
+  .quote p b { color: var(--pine-deep); }
+  .quote .src { font-size: 12px; color: var(--ink-faint); text-align: right; letter-spacing: .08em; margin-top: 6px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .3em; color: var(--oxblood); margin: 30px 0 4px; }
+  .archive { margin: 24px 0; border-top: 2px solid var(--ink); }
+  .archive .dateline { font-family: var(--mono); font-size: 12.5px; color: var(--oxblood); margin: 16px 0 0; font-weight: 700; letter-spacing: .05em; }
+  .archive p { font-size: 15.5px; line-height: 2.1; margin: 4px 0 0; }
+  .archive .end { border-bottom: 1px solid var(--ink); margin-top: 18px; }
+  .versus { display: flex; gap: 28px; margin: 24px 0; padding: 20px 0; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; }
+  .versus .col { flex: 1; }
+  .versus .cap { font-size: 15px; font-weight: 700; color: var(--pine-deep); margin-bottom: 8px; }
+  .versus .col.right .cap { color: var(--oxblood); }
+  .versus p { font-size: 15px; line-height: 2.1; margin: 6px 0; }
+  .seminar { margin-top: 28px; padding: 18px 22px; border: 1px dashed rgba(31,61,51,.45); }
+  .seminar .tag { color: var(--pine); font-weight: 700; letter-spacing: .25em; font-size: 12.5px; }
+  .seminar p { font-size: 15.5px; line-height: 2.15; margin: 8px 0; }
+  .recap { margin-top: 36px; padding-top: 18px; border-top: 2.5px solid var(--pine); }
+  .recap .tag { color: var(--gold); letter-spacing: .3em; font-size: 12px; font-weight: 700; }
+  .recap p { font-size: 16px; line-height: 2.25; margin-top: 10px; }
+  .recap p b { color: var(--pine-deep); }
+  .timeline { margin: 18px 0; }
+  .timeline .row { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px dotted #c9bd9b; font-size: 14.5px; line-height: 1.9; }
+  .timeline .yr { font-family: var(--mono); font-weight: 700; color: var(--oxblood); min-width: 92px; flex-shrink: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th { background: none; color: var(--pine-deep); padding: 8px 12px; text-align: left; font-weight: 700; letter-spacing: .05em; border-bottom: 2px solid var(--pine); }
+  td { padding: 10px 12px; border-bottom: 1px solid #ddd2b4; vertical-align: top; line-height: 1.85; }
+  .hook { margin-top: 32px; font-size: 15.5px; color: var(--ink-soft); border-top: 1px solid #d8cba6; padding-top: 16px; line-height: 2; }
+  .hook b { color: var(--oxblood); }
+  .navbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 48px 20px; border-top: 1px solid #d8cba6; }
+  .navbtn { font-family: var(--serif); font-size: 15px; letter-spacing: .12em; background: none; border: 1.5px solid var(--pine); color: var(--pine); padding: 10px 26px; cursor: pointer; transition: all .25s; }
+  .navbtn:hover:not(:disabled) { background: var(--pine); color: #f2ead6; }
+  .navbtn:disabled { opacity: .3; cursor: default; }
+  .navbtn.next { background: var(--pine); border-color: var(--pine-deep); color: #f2ead6; }
+  .navbtn.next:hover:not(:disabled) { background: var(--pine-deep); }
+  .dots { display: flex; gap: 10px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(36,33,27,.16); cursor: pointer; transition: all .3s; }
+  .dot.on { background: var(--gold); transform: scale(1.4); }
+  .hint-keys { font-size: 11px; color: var(--ink-faint); letter-spacing: .1em; text-align: center; }
+  .toc .home {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 16px 0 2px; padding: 9px 12px; border-radius: 4px;
+    border: 1px dashed rgba(201,169,79,.55); color: #d8cba0; text-decoration: none;
+    font-size: 12.5px; letter-spacing: .12em; transition: all .2s;
+  }
+  .toc .home:hover { background: rgba(201,169,79,.15); color: #f4ecd6; }
+  .teach { margin-top: 28px; padding: 12px 16px; border: 1px dashed #c9bd9b; font-size: 12.5px; color: var(--ink-faint); line-height: 1.95; }
+  .teach .t { color: var(--gold); font-weight: 700; letter-spacing: .18em; margin-right: 6px; }
+  .formula { margin: 22px 0; text-align: center; font-size: 17.5px; padding: 16px 10px; border-top: 1px solid #c9bd9b; border-bottom: 1px solid #c9bd9b; letter-spacing: .03em; }
+  .formula b { color: var(--oxblood); }
+  .formula .cap { display: block; font-size: 12px; color: var(--ink-faint); margin-top: 8px; letter-spacing: .1em; }
+  @media (max-width: 900px) {
+    .toc { display: none; } .viewport { padding: 24px 18px; }
+    .versus { flex-direction: column; gap: 14px; } .navbar { padding: 12px 16px; }
+  }
+</style>
+<style>
+html,body{height:auto!important;overflow:auto!important}
+body{overflow:visible!important}
+.layout{display:block!important;height:auto!important}
+.stage{display:block!important}
+.viewport{overflow:visible!important;height:auto!important;padding:36px 48px 80px}
+.card{display:block!important;margin-bottom:64px;border-bottom:1px dashed #d8cba6;padding-bottom:48px}
+.card:last-child{border-bottom:none}
+</style></head>
+<body>
+<div class="layout">
+  
+  <main class="stage">
+    
+    <div class="viewport" id="viewport">
+
+<!-- 卡片 0 导学 -->
+<section class="card show" id="card-0">
+  <div class="kicker">导 学</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b397">三个同时发生的画面</h1>
+  <div class="subtitle">第 8 讲 · 资本的积累——"剥夺者就要被剥夺了" ｜ 原著第 23—25 章 ｜ 建议学时 2.5 小时</div>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b398">请同时看三个画面。其一：过去二十年，互联网巨头掀起一轮又一轮并购潮，小到一个应用、大到一个行业，都被吸入少数几家平台。其二：城市里穿梭着庞大的骑手与网约车司机队伍，随时准备补充进任何缺人的岗位，也随时准备被算法抛回闲置。其三：在城中村拆迁的推土机前，农民失去宅基地，转身成为流水线上的工人。</p>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b399">这三个画面看似分属商业、就业与城市化三个话题，但在《资本论》第七篇里，它们是同一条逻辑链上的三个环节：资本的不断<b>集中</b>、产业<b>后备军</b>的形成、生产者与生产资料的<b>分离</b>。前面七讲追踪了剩余价值从哪里来、如何生产、如何伪装；这一讲回答它的最终去向，并抵达第一卷的历史结论。</p>
+  <h2 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b400">本讲地图</h2>
+  <table data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b401">
+    <tbody><tr><th style="width:60px">卡片</th><th>论证步骤</th><th style="width:110px">掌握要求</th></tr>
+    <tr><td>一</td><td>简单再生产的发现：谁养活了谁</td><td>理解</td></tr>
+    <tr><td>二</td><td>积累 = 剩余价值资本化</td><td>掌握</td></tr>
+    <tr><td>三</td><td>有机构成提高与产业后备军</td><td>精读</td></tr>
+    <tr><td>四</td><td>积累的一般规律：两极积累</td><td>精读</td></tr>
+    <tr><td>五</td><td>原始积累与"剥夺者就要被剥夺了"</td><td>精读</td></tr>
+    <tr><td>六</td><td>百年之后：上卷理论的总检验</td><td>理解</td></tr>
+  </tbody></table>
+</section>
+
+<!-- 卡片 1 再生产 -->
+<section class="card" id="card-1">
+  <div class="kicker">第 一 步 · 再 生 产</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b402">谁养活了谁</h1>
+  <div class="subtitle">第 23—24 章 · 简单再生产揭示的新事实</div>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b403">分析积累，马克思先回到最简单的情形：资本家把全部剩余价值吃光用光，生产按原规模重复——<b>简单再生产</b>。即使在这个"资本没有增长"的假定下，只要盯住"过程不断重复"这一事实，两个被流通假象掩盖的真相就会浮现。</p>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b404">第一个真相：<b>工资是工人自己生产的</b>。孤立的交换中，资本家似乎从自己的钱袋里掏钱养活了工人；但从再生产过程看，工人这一周期拿到的工资，正是他上一周期产品价值的一部分——是工人先生产了自己的工资，资本只是把其中一部分以货币形式还给了他。</p>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b405">第二个真相：经过若干周期的重复，资本家手里原有的资本会全部被他的消费吃掉，留在他手中的全部资本，都已经是由剩余价值转化而来的——<b>资本从头到脚都是积累起来的无酬劳动</b>。"谁养活了谁"的问题，在再生产的视角下被彻底颠倒过来。</p>
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b406">现实的资本家不会把剩余价值吃光——<b>他们把它投回生产。雪球开始滚动。</b></div>
+</section>
+
+<!-- 卡片 2 积累 -->
+<section class="card" id="card-2">
+  <div class="kicker">第 二 步 · 积 累</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b407">积累：剩余价值的资本化</h1>
+  <div class="subtitle">第 24 章 · 扩大再生产</div>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b408">资本家把剩余价值的一部分重新投入生产，购买更多生产资料、雇佣更多工人——这就是<b>资本积累</b>：剩余价值转化为资本。生产在扩大的规模上重复，是为扩大再生产。</p>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b409">积累的内在动力无需任何"节俭美德"来解释：竞争迫使每个资本家不断增大自己的资本，否则就被吞并。马克思说，竞争使资本主义生产方式的内在规律作为外在的强制规律支配着每一个资本家。<b>积累不是选择，而是生存。</b></p>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b410">古典经济学曾把积累赞美为资本家的"节欲"——马克思讥讽道，在积累面前谈节欲是多余的：资本家积累的越多，就越有能力积累，他的消费与积累可以同时扩大，二者并不矛盾。雪球一旦滚起来，节俭与否只是闲笔。</p>
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b411">雪球滚大的过程中，资本内部的构成悄悄发生变化——<b>这个变化，决定了工人的命运。</b></div>
+</section>
+
+<!-- 卡片 3 有机构成 -->
+<section class="card" id="card-3">
+  <div class="kicker">第 三 步 · 构 成</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b412">有机构成与产业后备军</h1>
+  <div class="subtitle">第 25 章 · 相对过剩人口</div>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b413">马克思区分了资本的两重构成：从物质方面看，资本分为生产资料与活的劳动力，其比例叫<b>技术构成</b>；从价值方面看，分为不变资本与可变资本（c:v），叫<b>价值构成</b>；二者的统一，称为<b>资本有机构成</b>。</p>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b414">积累过程中发生的关键变化是：随着劳动生产率的提高（第 6 讲的机器逻辑），同样多的工人推动越来越多的生产资料——<b>c 比 v 增长得更快</b>，有机构成不断提高。这意味着，资本增长对劳动力的需求不是同比例增长，而是相对递减。一部分工人被不断游离出来，形成<b>相对过剩人口</b>——马克思称之为<b>产业后备军</b>，并分出三种形态：流动的（随景气周期时而被吸收时而被排斥）、潜在的（农业中随时可涌入城市的部分）、停滞的（就业极不规则、报酬极低的底层）。</p>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b415">这支后备军不是经济的故障，而是资本积累的<b>必要构件</b>：它为资本的突然扩张提供现成的人力，它压在在业工人头上的竞争，又恰好把工资抑制在劳动力价值的水平。失业者与在岗者，是同一个积累过程的两个产品。</p>
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b416">后备军的逻辑推到尽头，就是第一卷最著名的结论——<b>积累的一般规律。</b></div>
+</section>
+
+<!-- 卡片 4 一般规律 -->
+<section class="card" id="card-4">
+  <div class="kicker">第 四 步 · 规 律</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b417">积累的一般规律</h1>
+  <div class="subtitle">第 25 章第 4 节 · 两极积累</div>
+  <div class="quote" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b418">
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b419">社会的财富即执行职能的资本越大，它的增长的规模和能力越大……产业后备军也就越大。……因此，<b>在一极是财富的积累</b>，同时在另一极，即在把自己的产品作为资本来生产的阶级方面，是<b>贫困、劳动折磨、受奴役、无知、粗野和道德堕落的积累</b>。</p>
+    <div class="src">第 25 章第 4 节</div>
+  </div>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b420">这就是资本主义积累的一般规律：财富在一极积累，贫困在另一极积累——两极不是巧合，而是同一个过程的两面。</p>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b421">如何理解"贫困的积累"，成为此后一百五十年争论的焦点：是<b>绝对贫困化</b>（工人的生活水平绝对下降），还是<b>相对贫困化</b>（工人在社会财富中的份额下降）？文本同时包含两种读法的种子——先把这个分歧记下，检验专栏将用一百五十年的史实来裁决。</p>
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b422">逻辑的分析到此闭环，但马克思没有停笔——他补上了一段历史：<b>资本最初从哪里来？</b></div>
+</section>
+
+<!-- 卡片 5 原始积累 -->
+<section class="card" id="card-5">
+  <div class="kicker">第 五 步 · 前 史 与 预 言</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b423">原始积累与"剥夺剥夺者"</h1>
+  <div class="subtitle">第 26—33 章 · 资本的前史与历史趋势</div>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b424">古典经济学讲过一个田园诗般的起源故事：远古时代有勤勉的人和懒惰的人，前者积蓄成为资本，后者沦为工人。马克思称之为"儿童读物"，并用英国史写下了完全不同的答案：</p>
+  <div class="quote" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b425">
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b426">所谓原始积累只不过是<b>生产者和生产资料分离</b>的历史过程。这个过程所以表现为"原始的"，因为它形成资本及与之相适应的生产方式的前史。</p>
+    <div class="src">第 26 章</div>
+  </div>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b427">圈地运动把农民从土地上赶走，使他们"自由得一无所有"；殖民掠夺、奴隶贸易、国债与税收制度，把财富集中到少数人手里。马克思的结论毫不含糊："资本来到世间，从头到脚，每个毛孔都滴着血和肮脏的东西。"原始积累一章的意义不止于史学：它说明第 4 讲那两个"自由的条件"——人身自由与一无所有——<b>不是自然的产物，而是暴力制造出来的历史前提</b>。</p>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b428">第七篇以一段预言收束全书。积累的过程造就了自己的掘墓人：生产资料的集中和劳动的社会化达到与资本主义外壳不能相容的地步——</p>
+  <div class="quote" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b429">
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b430">这个外壳就要炸毁了。资本主义私有制的丧钟就要响了。<b>剥夺者就要被剥夺了。</b></p>
+    <div class="src">第 32 章</div>
+  </div>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b431">这不是道德宣判，而是逻辑推演的终点：把生产者与生产资料分离的那个过程（原始积累），最终将由社会化大生产自身的逻辑重演一次——这一次被剥夺的，是剥夺者。如何评价这个预言，是本课程最重要的检验任务。</p>
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b432">一百五十年过去了——<b>这份成绩单上，应验与挑战各写下什么？</b>上卷理论的总检验。</div>
+</section>
+
+<!-- 卡片 6 百年之后 -->
+<section class="card" id="card-6">
+  <div class="kicker">第 六 步 · 百 年 之 后</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b433">上卷理论的总检验</h1>
+  <div class="subtitle">政治经济学史上最耐人寻味的成绩单</div>
+  <div class="archive">
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b434">20 世纪 · 资本集中</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b435">马克思写作时典型企业是几十人的工场；今天的跨国巨头与垄断平台，经济体量超过中等国家——集中的预言成为现实。</p>
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b436">1929 · 大萧条 ／ 2008 · 金融危机</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b437">危机周期性爆发，一再演示"生产扩张与消费不足"的结构性矛盾——资本积累越快，购买力相对越萎缩。</p>
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b438">20 世纪 · 福利国家与中产阶级壮大</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b439">发达国家工人实际工资长期上涨——绝对贫困化预言在字面上落空，这是对理论最实质的挑战。</p>
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b440">2014 · 皮凯蒂《21 世纪资本论》</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b441">用三百年数据证明 r &gt; g，贫富分化长期扩大——主流经济学内部的实证研究，与"两极积累"遥相呼应。</p>
+    <p class="dateline" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b442">2010s 至今 · 当代现场</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b443">灵活就业大军（产业后备军的新形态）、土地征收与数据圈占（原始积累是否是现在进行时）成为最活跃的理论议题。</p>
+    <div class="end"></div>
+  </div>
+  <div class="versus">
+    <div class="col" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b444">
+      <div class="cap">应验的证据</div>
+      <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b445">资本集中、产业后备军机制、危机周期性爆发、贫富分化长期扩大——几乎罗列不完。</p>
+    </div>
+    <div class="col right" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b446">
+      <div class="cap">挑战的证据</div>
+      <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b447">绝对贫困化在发达国家落空；辩护者转向相对贫困化读法（工资份额长期停滞），并指出福利国家本身就是工人斗争的战果而非规律的反例。但马克思没有预见国家干预与大众消费社会的深度，"剥夺剥夺者"的时间表也未按设想到来——这是事实。</p>
+    </div>
+  </div>
+  <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b448">理论的哪些部分是机制、哪些部分是预言？机制在哪里仍然运转、预言在哪里需要修正？——这正是结业研讨要你们自己回答的问题。</p>
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b449">上卷的旅程到此为止。最后一站：<b>结业研讨——理论检验研讨会</b>，每人八分钟陈述、七分钟质询。</div>
+</section>
+
+<!-- 卡片 7 小结 -->
+<section class="card" id="card-7">
+  <div class="kicker">小 结</div>
+  <h1 data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b450">回顾 · 研讨 · 结业开题</h1>
+  <div class="subtitle">第 8 讲 · 资本的积累——"剥夺者就要被剥夺了"</div>
+  <div class="recap">
+    <span class="tag">本 讲 回 顾</span>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b451">再生产的视角颠倒"谁养活谁"：工资是工人自己生产的，全部资本都是积累起来的无酬劳动。积累即剩余价值资本化，竞争使其成为生存强制。有机构成提高使资本对劳动力的需求相对递减，制造出<b>产业后备军</b>；于是<b>一极财富积累、一极贫困积累</b>。原始积累揭示了"自由得一无所有"的暴力起源，而"剥夺者就要被剥夺了"是全书的逻辑终点。一百五十年的总检验：机制多处应验，预言部分待修正。</p>
+  </div>
+  <div class="seminar" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b452">
+    <span class="tag">课堂研讨与课后作业</span>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b453">研讨：① "贫困化"指绝对还是相对？各举一项支持与反对的史实，然后给出你的裁决。② 原始积累是过去完成时还是现在进行时？从城中村拆迁、数据圈地、全球南方中任选一例分析。③ 危机理论应验的是"机制"还是"结论"？二者有何区别？</p>
+    <p data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b454">作业：精读第 25 章第 3—4 节与第 32 章；<b>确定结业论文选题</b>，提交三百字开题说明（选哪个范畴、分析哪个当代现象、用哪些史实检验）；整理全部八页读书笔记，标出你"仍不同意"的点——它们是论文的最佳出发点。</p>
+  </div>
+  <div class="hook" data-anchor="f275be59-a27b-4739-8615-2ddcce9a621e:b455">结业研讨见。中卷（资本的流通过程）与下卷（资本主义生产的总过程）的课程，将在你们完成这次检验之后开启。</div>
+</section>
+
+    </div>
+    <div class="navbar">
+      <button class="navbtn prev" id="prevBtn" disabled="">← 上一张</button>
+      <div class="dots" id="dots"></div>
+      <button class="navbtn next" id="nextBtn">下一张 →</button>
+    </div>
+    <div class="hint-keys">← → 方向键翻页 · 点击左侧目录跳转</div>
+  </main>
+</div>
+
+
+
+</body></html>
